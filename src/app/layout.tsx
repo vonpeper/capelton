@@ -62,10 +62,11 @@ export const metadata: Metadata = {
       "Fabricación, venta y renta de oficinas móviles, casetas y espacios móviles de rápida implementación en todo México.",
     images: [
       {
-        url: "https://capeltonmexico.com/images/CM_10M_Vista_01_cropped.png",
-        width: 1920,
-        height: 627,
-        alt: "Capelton México - Espacios Móviles y Casetas",
+        url: "https://capeltonmexico.com/images/og-capelton-hero.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Capelton México - Fabricación y Venta de Oficinas Móviles y Casetas",
+        type: "image/jpeg",
       },
     ],
   },
@@ -73,7 +74,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Capelton México | Casetas y Oficinas Móviles",
     description: "Fabricación, venta y renta de oficinas móviles y casetas en todo México.",
-    images: ["https://capeltonmexico.com/images/CM_10M_Vista_01_cropped.png"],
+    images: ["https://capeltonmexico.com/images/og-capelton-hero.jpg"],
   },
   robots: isNoIndex
     ? {

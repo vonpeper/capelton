@@ -19,10 +19,11 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://capeltonmexico.com/images/CM_10M_Vista_01_cropped.png",
-        width: 1920,
-        height: 627,
+        url: "https://capeltonmexico.com/images/og-capelton-hero.jpg",
+        width: 1200,
+        height: 630,
         alt: "Capelton México Planta de Fabricación",
+        type: "image/jpeg",
       },
     ],
   },
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Nosotros | Capelton México",
     description: "Ingeniería y manufactura de oficinas móviles y casetas en todo México.",
-    images: ["https://capeltonmexico.com/images/CM_10M_Vista_01_cropped.png"],
+    images: ["https://capeltonmexico.com/images/og-capelton-hero.jpg"],
   },
 };
 

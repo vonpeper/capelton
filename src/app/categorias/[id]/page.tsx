@@ -39,10 +39,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "website",
       images: [
         {
-          url: "https://capeltonmexico.com/images/CM_10M_Vista_01_cropped.png",
-          width: 1920,
-          height: 627,
+          url: "https://capeltonmexico.com/images/og-capelton-hero.jpg",
+          width: 1200,
+          height: 630,
           alt: `${category.name} - Capelton México`,
+          type: "image/jpeg",
         },
       ],
     },
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: `${category.name} | Capelton México`,
       description: category.tagline,
-      images: ["https://capeltonmexico.com/images/CM_10M_Vista_01_cropped.png"],
+      images: ["https://capeltonmexico.com/images/og-capelton-hero.jpg"],
     },
   };
 }

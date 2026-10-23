@@ -5,6 +5,9 @@ import Footer from "@/components/Footer";
 import WhatsAppBubble from "@/components/WhatsAppBubble";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { CMSProvider } from "@/context/CMSContext";
+import { PdfViewerProvider } from "@/context/PdfViewerContext";
+import { GOOGLE_CONFIG } from "@/config/google";
 
 const isNoIndex = process.env.NEXT_PUBLIC_NO_INDEX === "true";
 const siteDomain = process.env.NEXT_PUBLIC_SITE_DOMAIN || "capeltonmexico.com";
@@ -27,10 +30,10 @@ export const metadata: Metadata = {
     "dormitorios móviles",
     "casetas prefabricadas",
     "casetas móviles",
-    "contenedores de obra",
+    "minibodegas de obra",
     "comedores industriales móviles",
     "sanitarios móviles",
-    "arquitectura modular",
+    "espacios móviles",
     "Capelton México",
     "renta de casetas",
     "venta de oficinas móviles",
@@ -56,7 +59,7 @@ export const metadata: Metadata = {
       ? "Capelton México [Entorno de Revisión]"
       : "Capelton México | Casetas, Oficinas Móviles y Módulos Prefabricados",
     description:
-      "Fabricación, venta y renta de oficinas móviles, casetas y arquitectura modular de rápida implementación en todo México.",
+      "Fabricación, venta y renta de oficinas móviles, casetas y espacios móviles de rápida implementación en todo México.",
     images: [
       {
         url: "https://capeltonmexico.com/images/CM_10M_Vista_01_cropped.png",
@@ -108,6 +111,13 @@ export const metadata: Metadata = {
     ],
   },
   manifest: "/site.webmanifest",
+  ...(GOOGLE_CONFIG.searchConsoleVerification
+    ? {
+        verification: {
+          google: GOOGLE_CONFIG.searchConsoleVerification,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -175,7 +185,7 @@ export default function RootLayout({
           }
         ],
         "sameAs": [
-          "https://www.facebook.com/capeltonmexico",
+          "https://www.facebook.com/capeltonmexico/",
           "https://www.instagram.com/capeltonmexico"
         ]
       }
@@ -185,6 +195,19 @@ export default function RootLayout({
   return (
     <html lang="es" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                var p = new URLSearchParams(window.location.search);
+                var l = p.get('lang') || localStorage.getItem('capelton_lang');
+                if (l === 'en' || l === 'es') {
+                  document.documentElement.lang = l;
+                }
+              } catch(e) {}
+            `,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -219,63 +242,86 @@ export default function RootLayout({
         />
 
         {/* Google Tag Manager */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer','GTM-PLPC86J');
-            `,
-          }}
-        />
+        {GOOGLE_CONFIG.gtmId && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `
+                (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+                })(window,document,'script','dataLayer','${GOOGLE_CONFIG.gtmId}');
+              `,
+            }}
+          />
+        )}
 
-        {/* Google Ads (gtag.js) */}
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=AW-5928991403"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'AW-5928991403');
-            `,
-          }}
-        />
+        {/* Google Analytics 4 y Google Ads (gtag.js) */}
+        {(GOOGLE_CONFIG.googleAdsId || GOOGLE_CONFIG.gaMeasurementId) && (
+          <>
+            <script
+              async
+              src={`https://www.googletagmanager.com/gtag/js?id=${
+                GOOGLE_CONFIG.gaMeasurementId || GOOGLE_CONFIG.googleAdsId
+              }`}
+            />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+                  ${
+                    GOOGLE_CONFIG.googleAdsId
+                      ? `gtag('config', '${GOOGLE_CONFIG.googleAdsId}');`
+                      : ""
+                  }
+                  ${
+                    GOOGLE_CONFIG.gaMeasurementId
+                      ? `gtag('config', '${GOOGLE_CONFIG.gaMeasurementId}', { send_page_view: true });`
+                      : ""
+                  }
+                `,
+              }}
+            />
+          </>
+        )}
       </head>
       <body
         className="min-h-screen bg-white text-[#1d1d1f] font-kanit antialiased selection:bg-capelton-green selection:text-white"
         suppressHydrationWarning
       >
         {/* Google Tag Manager (noscript) */}
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-PLPC86J"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
+        {GOOGLE_CONFIG.gtmId && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${GOOGLE_CONFIG.gtmId}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+            />
+          </noscript>
+        )}
 
-        <LanguageProvider>
-          <AnalyticsTracker />
-          <Navbar />
-          <main className="relative flex flex-col min-h-screen">{children}</main>
-          <Footer />
-          <WhatsAppBubble />
-          {isNoIndex && (
-            <div className="fixed bottom-4 left-4 z-50 bg-black/90 text-white text-xs px-3.5 py-2 rounded-full shadow-2xl border border-white/20 backdrop-blur-md flex items-center gap-2.5 pointer-events-auto select-none">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#00E575] animate-pulse" />
-              <span className="font-semibold tracking-wide">prev.capeltonmexico.com</span>
-              <span className="text-white/40">|</span>
-              <span className="text-[#00E575] font-medium">Entorno de Revisión y Anotaciones (No Indexado)</span>
-            </div>
-          )}
-        </LanguageProvider>
+        <CMSProvider>
+          <LanguageProvider>
+            <PdfViewerProvider>
+              <AnalyticsTracker />
+              <Navbar />
+              <main className="relative flex flex-col min-h-screen overflow-x-clip w-full max-w-full">{children}</main>
+              <Footer />
+              <WhatsAppBubble />
+              {isNoIndex && (
+                <div className="fixed bottom-4 left-4 z-50 bg-black/90 text-white text-xs px-3.5 py-2 rounded-full shadow-2xl border border-white/20 backdrop-blur-md flex items-center gap-2.5 pointer-events-auto select-none">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#00E575] animate-pulse" />
+                  <span className="font-semibold tracking-wide">prev.capeltonmexico.com</span>
+                  <span className="text-white/40">|</span>
+                  <span className="text-[#00E575] font-medium">Entorno de Revisión y Anotaciones (No Indexado)</span>
+                </div>
+              )}
+            </PdfViewerProvider>
+          </LanguageProvider>
+        </CMSProvider>
       </body>
     </html>
   );

@@ -121,7 +121,7 @@ export default function LanguageSwitcher({
       <button
         type="button"
         onClick={() => setLanguage("es")}
-        className={`relative z-10 inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all duration-200 cursor-pointer select-none ${
+        className={`relative z-10 inline-flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[10.5px] sm:text-xs font-semibold transition-all duration-200 cursor-pointer select-none ${
           language === "es"
             ? "text-[#1d1d1f] font-bold"
             : "text-[#6e6e73] hover:text-[#1d1d1f] opacity-70 hover:opacity-100"
@@ -145,7 +145,7 @@ export default function LanguageSwitcher({
       <button
         type="button"
         onClick={() => setLanguage("en")}
-        className={`relative z-10 inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all duration-200 cursor-pointer select-none ${
+        className={`relative z-10 inline-flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[10.5px] sm:text-xs font-semibold transition-all duration-200 cursor-pointer select-none ${
           language === "en"
             ? "text-[#1d1d1f] font-bold"
             : "text-[#6e6e73] hover:text-[#1d1d1f] opacity-70 hover:opacity-100"

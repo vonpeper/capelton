@@ -15,47 +15,51 @@ import {
   Layers,
   ThermometerSnowflake,
   Zap,
-  Users
+  Users,
+  FileText,
+  Download
 } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
 import SciFiHeading from "@/components/SciFiHeading";
 import { useLanguage } from "@/context/LanguageContext";
 import { CONTACT_INFO } from "@/lib/data";
+import WhyCapelton from "@/components/WhyCapelton";
+import PhoneChatSimulator from "@/components/PhoneChatSimulator";
 
 export default function NosotrosContent() {
   const { t, language } = useLanguage();
 
   const stats = [
     {
-      value: "+15",
-      label: t("Años de Trayectoria", "Years of Track Record"),
+      value: "10 Años",
+      label: t("Años de Experiencia", "Years of Experience"),
       sub: t(
-        "Ingeniería en manufactura modular de alta especificación",
-        "High-specification modular manufacturing engineering"
+        "Pioneros 100% mexicanos en soluciones móviles de alto rendimiento",
+        "100% Mexican pioneers in high-performance mobile spaces"
+      ),
+    },
+    {
+      value: "+300",
+      label: t("Clientes al Año", "Annual Clients"),
+      sub: t(
+        "Resolviendo necesidades críticas de infraestructura en todo el país",
+        "Resolving critical infrastructure needs across Mexico"
+      ),
+    },
+    {
+      value: "31",
+      label: t("Modelos de Catálogo", "Catalog Models"),
+      sub: t(
+        "Oficinas, dormitorios, sanitarios, comedores y clínicas modulares",
+        "Offices, dorms, restrooms, diners, and modular clinics"
       ),
     },
     {
       value: "100%",
       label: t("Cobertura Nacional", "Nationwide Coverage"),
       sub: t(
-        "Logística y traslados en los 32 estados de la República",
-        "Logistics and transit across all 32 Mexican states"
-      ),
-    },
-    {
-      value: "24-48h",
-      label: t("Despliegue Inmediato", "Rapid Deployment"),
-      sub: t(
-        "Instalación y nivelación en sitio con llave en mano",
-        "Turnkey on-site leveling and installation"
-      ),
-    },
-    {
-      value: "Cal. 14",
-      label: t("Acero Certificado", "Certified Steel"),
-      sub: t(
-        "Estructura monolítica con garantía directa de fábrica",
-        "Monolithic chassis with direct factory warranty"
+        "Envíos y logística directa de planta a toda la República Mexicana",
+        "Direct factory shipping and logistics nationwide across Mexico"
       ),
     },
   ];
@@ -63,74 +67,74 @@ export default function NosotrosContent() {
   const pillars = [
     {
       icon: <Layers className="w-6 h-6 text-capelton-green" />,
-      title: t("Estructura Monolítica", "Monolithic Frame"),
+      title: t("Estructura de Acero de Alta Resistencia", "High-Strength Steel Frame"),
       desc: t(
-        "Chasis rolado en acero electrogalvanizado Calibre 14. Máxima rigidez contra torsión en terracerías mineras y sismos.",
-        "14-Gauge electrogalvanized rolled steel chassis. Maximum rigidity against torsion in mining dirt roads and seismic zones."
+        "Estructura y chasis de acero de alta resistencia con pintura automotriz y escalera antiderrapante. Máxima rigidez contra torsión en terracería.",
+        "High-strength steel framing and chassis with automotive-grade protective finish and anti-slip stairs. Engineered against off-road torsion."
       ),
     },
     {
       icon: <ThermometerSnowflake className="w-6 h-6 text-capelton-green" />,
-      title: t("Blindaje Termoacústico", "Thermoacoustic Shielding"),
+      title: t("Muros Panel Sándwich de 3”", "3\" Insulated Sandwich Panels"),
       desc: t(
-        "Poliuretano inyectado continuo de alta densidad. Confort térmico de -10°C a +45°C con reducción del 40% en climatización.",
-        "High-density continuous injected polyurethane. Thermal comfort from -10°C to +45°C with a 40% reduction in HVAC energy consumption."
+        "Panel sándwich de 3 pulgadas con lámina pintro y pintura al horno. Certificado: ignífugo, aislante térmico, aislante acústico y resistente al agua.",
+        "3-inch sandwich panels with pre-painted steel enamel facing. Certified fire-retardant, thermal-insulating, acoustic-dampening, and waterproof."
       ),
     },
     {
       icon: <Zap className="w-6 h-6 text-capelton-green" />,
-      title: t("Instalación Certificada", "Certified Electrical Systems"),
+      title: t("Pisos de Aleación Mineral SPC", "SPC Mineral Alloy Flooring"),
       desc: t(
-        "Sistemas eléctricos bajo norma oficial mexicana (NOM), centros de carga bifásicos y luminarias LED empotradas.",
-        "Electrical systems complying with official Mexican standards (NOM), two-phase load centers, and recessed LED fixtures."
+        "Piso laminado SPC (aleación de minerales con PVC) 100% impermeable, antideslizante y de extrema resistencia para tránsito rudo en obra.",
+        "Waterproof SPC rigid-core mineral alloy flooring, slip-resistant and designed for heavy-duty commercial and jobsite foot traffic."
       ),
     },
     {
       icon: <ShieldCheck className="w-6 h-6 text-capelton-green" />,
-      title: t("Garantía de Fábrica", "Factory Warranty"),
+      title: t("Garantía Táctica del 100%", "100% Tactical Warranty"),
       desc: t(
-        "Cero intermediarios ni revendedores. Acompañamiento técnico de ingenieros antes, durante y después del montaje.",
-        "Zero middlemen or resellers. Direct technical engineering support before, during, and after on-site placement."
+        "Cubrimos 100% defectos de estructura, materiales y acabados bajo condiciones operativas reales, respaldados con mantenimiento preventivo.",
+        "100% warranty covering structure, materials, and finishes under real jobsite operating conditions, backed by proactive maintenance."
       ),
     },
   ];
 
   const projects = [
     {
-      title: "Campamento CFE Presa Peñitas",
-      location: "Chiapas",
-      type: t("Complejo Habitacional & Comedor", "Housing Complex & Dining"),
-      image: "/images/proyectos/oficinas-campo-real.png",
+      title: "Campamento CFE Completo",
+      location: "Presa Peñitas, Chiapas",
+      type: t("Reactivación de Presa Hidroeléctrica", "Hydroelectric Dam Reactivation"),
+      image: "/images/proyectos/CFE.webp",
     },
     {
-      title: "Secretaría de Marina (SEMAR)",
-      location: "AIFA, Zumpango",
-      type: t("Centro de Mando CM-17M", "Command Center CM-17M"),
-      image: "/images/models/cm17m.png",
+      title: "SEMAR • Aeropuerto AIFA",
+      location: "Aeropuerto AIFA, Edo. Méx.",
+      type: t("Mando Operativo y Supervisión", "Operational Command & Supervision"),
+      image: "/images/proyectos/AIFA.webp",
     },
     {
       title: "Liverpool Car Center",
       location: "Polanco, CDMX",
-      type: t("Módulo Comercial y Logístico", "Commercial & Logistics Unit"),
-      image: "/images/proyectos/transporte-trailer.png",
+      type: t("Edificio Modular Comercial", "Commercial Modular Building"),
+      image: "/images/proyectos/LIVERPOOL.webp",
     },
     {
-      title: "Michelin Car Center",
+      title: "Servicio Michelin",
       location: "Polanco, CDMX",
-      type: t("Centro de Operaciones", "Operations Center"),
-      image: "/images/proyectos/unidad-mas-vendida.jpg",
+      type: t("Módulo Corporativo y Comercial", "Corporate & Commercial Workshop"),
+      image: "/images/proyectos/MICHELIN.webp",
     },
     {
-      title: "Juzgado Itinerante Poder Judicial",
+      title: "Poder Judicial Edoméx",
       location: "Toluca, Méx.",
-      type: t("Salas de Audiencia Móviles", "Mobile Courtrooms"),
-      image: "/images/models/cm10m.png",
+      type: t("Juzgados Itinerantes", "Mobile Itinerant Courtrooms"),
+      image: "/images/proyectos/JURADO.webp",
     },
     {
-      title: "Unidad Móvil de Salud (ISEM)",
+      title: "Secretaría de Salud (ISEM)",
       location: "Tlalnepantla, Méx.",
-      type: t("Clínica de Mastografía", "Mammography Clinic"),
-      image: "/images/proyectos/entrega-cliente-real.jpg",
+      type: t("Unidad Móvil de Mastografía", "Mobile Mammography Clinic"),
+      image: "/images/proyectos/MASTO.webp",
     },
   ];
 
@@ -158,8 +162,8 @@ export default function NosotrosContent() {
             showLaser={true}
             showHudTag={true}
             hudTag={t(
-              "TRAYECTORIA Y MANUFACTURA // CALIDAD CERTIFICADA",
-              "HERITAGE & MANUFACTURING // CERTIFIED QUALITY"
+              "INGENIERÍA Y MANUFACTURA // CALIDAD DE PLANTA",
+              "ENGINEERING & MANUFACTURING // FACTORY QUALITY"
             )}
             align="center"
             delay={200}
@@ -185,17 +189,41 @@ export default function NosotrosContent() {
             >
               <MessageCircle className="w-4 h-4 fill-white" />
               <span>{t("WhatsApp Ventas", "WhatsApp Sales")}</span>
-              <span className="text-[11px] opacity-80 font-normal">55 2964 0104</span>
+              <span className="text-[11px] opacity-80 font-normal">{CONTACT_INFO.ventas.phone}</span>
             </a>
+            {language === "es" ? (
+              <a
+                href={CONTACT_INFO.rentas.waLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold text-black bg-[#f5f5f7] hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 border border-black/8"
+              >
+                <MessageCircle className="w-4 h-4 text-capelton-green" />
+                <span>WhatsApp Rentas</span>
+                <span className="text-[11px] text-[#6e6e73] font-normal">{CONTACT_INFO.rentas.phone}</span>
+              </a>
+            ) : (
+              <a
+                href={CONTACT_INFO.ventas.waLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold text-black bg-[#f5f5f7] hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 border border-black/8"
+              >
+                <MessageCircle className="w-4 h-4 text-capelton-green" />
+                <span>Custom Builds & Export Desk</span>
+                <span className="text-[11px] text-[#6e6e73] font-normal">{CONTACT_INFO.ventas.phone}</span>
+              </a>
+            )}
             <a
-              href={CONTACT_INFO.rentas.waLink}
+              href="/brochure-capelton.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold text-black bg-[#f5f5f7] hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 border border-black/8"
+              download="Capelton-Brochure-Oficial.pdf"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold text-black bg-white hover:bg-neutral-50 transition-all flex items-center justify-center gap-2 border border-black/15 shadow-xs hover:shadow-sm group"
             >
-              <MessageCircle className="w-4 h-4 text-capelton-green" />
-              <span>{t("WhatsApp Rentas", "WhatsApp Rentals")}</span>
-              <span className="text-[11px] text-[#6e6e73] font-normal">55 7948 3632</span>
+              <Download className="w-4 h-4 text-capelton-green group-hover:translate-y-0.5 transition-transform" />
+              <span>{t("Descargar Brochure Oficial", "Download Official Brochure")}</span>
+              <span className="text-[10px] text-[#6e6e73] font-semibold bg-neutral-100 px-2 py-0.5 rounded-full">PDF</span>
             </a>
           </div>
         </div>
@@ -234,33 +262,68 @@ export default function NosotrosContent() {
             {language === "en" ? (
               <>
                 <p>
-                  Our track record has allowed us to deliver large-scale projects for strategic sectors including <strong>construction, heavy industry, logistics, mining, and energy</strong>, providing turnkey workspaces tailored precisely to each client&apos;s requirements.
+                  We are a <strong className="text-black font-semibold">100% Mexican company</strong>, pioneer in the design and manufacture of high-performance mobile offices and modular workspaces. With <strong className="text-black font-semibold">over a decade of market experience</strong>, we have established ourselves as an industry benchmark through exceptional manufacturing quality, functional engineering, custom solutions, and efficient customer service.
                 </p>
                 <p>
-                  We operate with a multidisciplinary team of engineers, project planners, and specialized technicians committed to total quality, utilizing <strong>14-Gauge cold-rolled electrogalvanized steel</strong>, continuous high-density polyurethane injection, and manufacturing standards that guarantee unmatched durability, thermal comfort, and energy efficiency.
+                  Our products are <strong className="text-black font-semibold">built to endure</strong>, combining durability, versatility, and practicality to adapt to any environment. Whether through purchase or flexible rental, we deliver mobile solutions tailored to your exact operational requirements with factory-backed reliability.
                 </p>
                 <p>
-                  On every single project we aim to exceed customer expectations, manufacturing mobile offices and camp units that not only shelter personnel, but actively <strong>boost operational productivity</strong> and empower business growth under any climate condition across Mexico.
+                  Headquartered with manufacturing plant in <strong className="text-black font-semibold">Metepec, State of Mexico</strong>, we resolve critical workspace and camp logistics for <strong className="text-black font-semibold">more than 300 clients annually</strong> across all 32 Mexican states.
                 </p>
               </>
             ) : (
               <>
                 <p>
-                  Nuestra experiencia nos ha permitido desarrollar proyectos de alta envergadura para sectores estratégicos como la <strong>construcción, la industria pesada, la logística, la minería y la energía</strong>, ofreciendo espacios de trabajo adaptados milimétricamente a las necesidades de cada cliente.
+                  Somos una <strong className="text-black font-semibold">empresa 100% mexicana</strong>, pionera en el diseño y fabricación de oficinas móviles de alto rendimiento. Con <strong className="text-black font-semibold">más de una década de experiencia</strong> en el mercado, nos hemos consolidado como referente en la industria, destacando por nuestra calidad de manufactura, diseño funcional, personalización a medida y servicio al cliente eficiente.
                 </p>
                 <p>
-                  Trabajamos con un equipo de ingenieros, proyectistas y técnicos especialistas comprometidos con la calidad total, utilizando <strong>acero rolado electrogalvanizado Calibre 14</strong>, inyección continua de poliuretano y procesos de fabricación que garantizan durabilidad insuperable, confort térmico y eficiencia energética.
+                  Nuestros productos están <strong className="text-black font-semibold">pensados para quedarse</strong>, combinando durabilidad, versatilidad y practicidad para adaptarse a cualquier entorno. Ya sea en venta o renta, ofrecemos soluciones móviles que se ajustan a tus necesidades, garantizando flexibilidad y confianza en cada proyecto.
                 </p>
                 <p>
-                  En cada proyecto buscamos superar las expectativas de nuestros clientes, desarrollando oficinas móviles que no solo albergan personas, sino que <strong>impulsan la productividad operativa</strong> y acompañan el crecimiento de sus empresas en cualquier condición climática de la República Mexicana.
+                  Con planta de fabricación matriz en <strong className="text-black font-semibold">Metepec, Estado de México</strong>, resolvemos lo crítico para <strong className="text-black font-semibold">más de 300 clientes al año</strong> en sectores como construcción, industria pesada, energía, salud y minería en todo el territorio nacional.
                 </p>
               </>
             )}
           </div>
+
+          {/* Callout de Descarga de Folleto Oficial */}
+          <div className="mt-10 pt-8 border-t border-black/8 flex flex-col md:flex-row md:items-center justify-between gap-5 bg-white/90 rounded-2xl p-5 sm:p-6 border border-black/6 shadow-xs">
+            <div className="flex items-start sm:items-center gap-4">
+              <div className="w-12 h-12 rounded-xl bg-capelton-green/10 flex items-center justify-center shrink-0 border border-capelton-green/20">
+                <FileText className="w-6 h-6 text-capelton-green" />
+              </div>
+              <div>
+                <h4 className="text-sm sm:text-base font-bold text-black tracking-tight">
+                  {t("Folleto Institucional y Catálogo Oficial 2026-2027", "Official 2026-2027 Corporate Brochure & Catalog")}
+                </h4>
+                <p className="text-xs sm:text-sm text-[#6e6e73] leading-relaxed">
+                  {t(
+                    "Descarga el documento de 26 páginas con especificaciones constructivas, anatomía de remolques, plantas y acabados.",
+                    "Download the 26-page document detailing construction specs, trailer anatomy, floor plans, and finishes."
+                  )}
+                </p>
+              </div>
+            </div>
+            <a
+              href="/brochure-capelton.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              download="Capelton-Brochure-Oficial.pdf"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold text-white bg-black hover:bg-capelton-green transition-all shadow-sm hover:shadow-md shrink-0 group self-start md:self-auto"
+            >
+              <Download className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
+              <span>{t("Descargar Brochure (PDF)", "Download Brochure (PDF)")}</span>
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* 4. Los 4 Pilares de Ingeniería */}
+      {/* 4. Por qué Capelton (3 Pilares Fundamentales) */}
+      <div className="mb-28">
+        <WhyCapelton />
+      </div>
+
+      {/* 5. Los 4 Pilares de Ingeniería */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-28">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="text-xs font-semibold uppercase tracking-wider text-capelton-green block mb-2">
@@ -289,8 +352,8 @@ export default function NosotrosContent() {
         </div>
       </section>
 
-      {/* 5. Galería de Proyectos Reales */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-28">
+      {/* 6. Galería de Proyectos Reales */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div>
             <span className="text-xs font-semibold uppercase tracking-wider text-capelton-green block mb-1">
@@ -339,20 +402,23 @@ export default function NosotrosContent() {
         </div>
       </section>
 
-      {/* 6. CTA Final Institucional */}
+      {/* 7. Asesoría y Atención a Ventas (WhatsApp) */}
+      <PhoneChatSimulator />
+
+      {/* 8. CTA Final Institucional */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="bg-[#1d1d1f] text-white rounded-[36px] p-8 sm:p-14 shadow-2xl relative overflow-hidden">
           <div className="relative z-10 max-w-2xl mx-auto">
-            <span className="text-xs font-semibold text-capelton-green uppercase tracking-wider block mb-2">
+            <span className="text-xs font-bold text-capelton-accent uppercase tracking-wider block mb-2">
               {t("Tu Proyecto en Manos Expertas", "Your Project in Expert Hands")}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
               {t(
                 "Despliega tu espacio de trabajo donde lo necesites.",
                 "Deploy your workspace wherever you need it."
               )}
             </h2>
-            <p className="text-sm sm:text-base text-neutral-400 font-light leading-relaxed mb-8">
+            <p className="text-sm sm:text-base text-neutral-300 font-normal leading-relaxed mb-8">
               {t(
                 "Elaboramos presupuestos formales para venta o renta inmediata con logística y nivelación en obra incluida.",
                 "We provide formal proposals for immediate purchase or rental with logistics and on-site placement included."
@@ -379,6 +445,16 @@ export default function NosotrosContent() {
                 <MessageCircle className="w-4 h-4 text-capelton-green" />
                 <span>{t("WhatsApp Rentas", "WhatsApp Rentals")}</span>
                 <span className="text-[11px] text-white/80 font-normal">55 7948 3632</span>
+              </a>
+              <a
+                href="/brochure-capelton.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                download="Capelton-Brochure-Oficial.pdf"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-neutral-200 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all flex items-center justify-center gap-2 group"
+              >
+                <Download className="w-4 h-4 text-capelton-accent group-hover:translate-y-0.5 transition-transform" />
+                <span>{t("Descargar Brochure Oficial", "Download Official Brochure")}</span>
               </a>
               <Link
                 href="/#modelos"

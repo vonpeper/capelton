@@ -1,6 +1,7 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 
 export type Language = "es" | "en";
 
@@ -15,6 +16,7 @@ interface LanguageContextType {
 const DICTIONARY: Record<string, string> = {
   // Navbar & Global Proposed Navigation
   "Productos": "Products",
+  "Catálogo": "Catalog",
   "Proyectos": "Projects",
   "Cómo construimos": "How We Build",
   "Soluciones": "Solutions",
@@ -47,10 +49,7 @@ const DICTIONARY: Record<string, string> = {
   "Sanitarios Móviles": "Restroom Units",
   "Comedores móviles": "Dining Units",
   "Comedores Móviles": "Dining Units",
-  "Bodegas": "Storage Units",
-  "Contenedores y Minibodegas": "Storage Units",
-  "Contenedores Marítimos": "Storage Units",
-  "Minibodegas y Almacenes": "Storage Units",
+  "Minibodegas": "Storage Units",
   "Consultorios móviles": "Mobile Medical Units",
   "Consultorios Móviles": "Mobile Medical Units",
   "Proyectos especiales": "Custom Builds",
@@ -61,6 +60,7 @@ const DICTIONARY: Record<string, string> = {
   "3 modelos": "3 models",
   "4 modelos": "4 models",
   "7 modelos": "7 models",
+  "8 modelos": "8 models",
   "9 modelos": "9 models",
   "Línea Insignia": "Flagship Line",
   "Control de Acceso": "Access Control",
@@ -85,10 +85,15 @@ const DICTIONARY: Record<string, string> = {
   "Ver sección general en Home →": "View all in Home →",
 
   // Hero Section
+  "Oficinas móviles y espacios modulares a la medida.":
+    "Mobile offices and tailored modular spaces.",
   "Oficinas móviles diseñadas para tu operación.":
     "Mobile Offices Built Around Your Operation.",
+  "Fabricamos espacios móviles que se adaptan a tu forma de trabajar.":
+    "We build mobile spaces that adapt to the way you work.",
   "Fabricamos espacios de trabajo móviles para la industria, la construcción y proyectos que necesitan soluciones prácticas, confiables y adaptadas a sus necesidades.":
     "We design and manufacture mobile workspaces for jobsites, teams, and demanding operations. Standard configurations where they work. Custom solutions where they matter.",
+  "Ver más detalles": "View More Details",
   "Explorar productos": "Explore Products",
   "Solicitar cotización": "Request a Quote",
   "RED LOGÍSTICA CAPELTON MÉXICO • COBERTURA EN LOS 32 ESTADOS":
@@ -198,6 +203,7 @@ const DICTIONARY: Record<string, string> = {
   "Chatear por WhatsApp con un Asesor": "Chat via WhatsApp with an Advisor",
   "Ver catálogo completo": "View full catalog",
   "Insignia": "Flagship",
+  "Comparador": "Comparator",
 
   // Venta vs Renta
   "Modalidades de Adquisición": "Acquisition Modes",
@@ -211,7 +217,7 @@ const DICTIONARY: Record<string, string> = {
   // Footer
   "Especialistas en ingeniería, diseño y manufactura de oficinas móviles, casetas y espacios modulares para la industria, minería, construcción y logística en todo México.":
     "Specialists in engineering, design, and manufacturing of mobile offices, guard booths, and modular spaces for industry, mining, construction, and logistics throughout Mexico.",
-  "Garantía Estructural Certificada": "Certified Structural Warranty",
+  "Garantía de Fábrica en Chasis y Bastidor": "Direct Factory Warranty on Chassis & Frame",
   "Modelos Insignia": "Flagship Models",
   "Modelos Destacados": "Featured Models",
   "Atención Inmediata": "Direct Contact",
@@ -230,8 +236,59 @@ const LanguageContext = createContext<LanguageContextType>({
   t: (esText: string, enText?: string) => enText || esText,
 });
 
+function UrlLanguageWatcher({ onLangChange }: { onLangChange: (lang: Language) => void }) {
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    const urlLang = searchParams?.get("lang") as Language | null;
+    if (urlLang === "en" || urlLang === "es") {
+      onLangChange(urlLang);
+    }
+  }, [searchParams, onLangChange]);
+  return null;
+}
+
+function getInitialLanguage(): Language {
+  if (typeof window !== "undefined") {
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlLang = urlParams.get("lang") as Language | null;
+      if (urlLang === "en" || urlLang === "es") {
+        return urlLang;
+      }
+      const saved = localStorage.getItem("capelton_lang") as Language | null;
+      if (saved === "en" || saved === "es") {
+        return saved;
+      }
+    } catch {
+      // safe fallback
+    }
+  }
+  return "es";
+}
+
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("es");
+  const [language, setLanguageState] = useState<Language>(getInitialLanguage);
+
+  const setLanguage = useCallback((lang: Language) => {
+    setLanguageState(lang);
+    try {
+      localStorage.setItem("capelton_lang", lang);
+      if (typeof document !== "undefined") {
+        document.documentElement.lang = lang;
+      }
+      if (typeof window !== "undefined") {
+        const url = new URL(window.location.href);
+        if (lang === "en") {
+          url.searchParams.set("lang", "en");
+        } else {
+          url.searchParams.delete("lang");
+        }
+        window.history.replaceState({}, "", url.toString());
+      }
+    } catch (e) {
+      // safe fallback
+    }
+  }, []);
 
   useEffect(() => {
     // 1. Limpiar de raíz cualquier residuo de cookies de Google Translate que rompa React 19
@@ -257,30 +314,25 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       const banner = document.querySelector(".goog-te-banner-frame");
       if (banner) banner.remove();
 
-      // 2. Restaurar preferencia de idioma guardada por el usuario
-      const saved = localStorage.getItem("capelton_lang") as Language | null;
-      if (saved === "en" || saved === "es") {
-        setLanguageState(saved);
-        if (typeof document !== "undefined") {
-          document.documentElement.lang = saved;
+      // 2. Prioridad absoluta: parámetro de URL (?lang=en o ?lang=es)
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlLang = urlParams.get("lang") as Language | null;
+      if (urlLang === "en" || urlLang === "es") {
+        if (language !== urlLang) {
+          setLanguage(urlLang);
+        } else if (typeof document !== "undefined") {
+          document.documentElement.lang = urlLang;
+        }
+      } else {
+        const saved = localStorage.getItem("capelton_lang") as Language | null;
+        if ((saved === "en" || saved === "es") && saved !== language) {
+          setLanguage(saved);
         }
       }
     } catch (e) {
       // safe fallback
     }
-  }, []);
-
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    try {
-      localStorage.setItem("capelton_lang", lang);
-      if (typeof document !== "undefined") {
-        document.documentElement.lang = lang;
-      }
-    } catch (e) {
-      // safe fallback
-    }
-  };
+  }, [setLanguage, language]);
 
   const toggleLanguage = () => {
     const next = language === "es" ? "en" : "es";
@@ -296,6 +348,9 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, toggleLanguage, t }}>
+      <Suspense fallback={null}>
+        <UrlLanguageWatcher onLangChange={setLanguage} />
+      </Suspense>
       {children}
     </LanguageContext.Provider>
   );

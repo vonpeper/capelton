@@ -128,3 +128,17 @@ for (const r of redirects) {
 }
 
 console.log(`Successfully generated ${count} legacy redirect entrypoints in public/`);
+
+// When running STATIC_EXPORT=true (e.g. for Nginx static deploy), stash src/app/api temporarily
+// so Next.js static HTML export does not complain about server API route handlers
+if (process.env.STATIC_EXPORT === "true") {
+  const apiDir = path.join(rootDir, "src/app/api");
+  const tempApiDir = path.join(rootDir, "src/.api-temp");
+  if (fs.existsSync(apiDir)) {
+    if (fs.existsSync(tempApiDir)) {
+      fs.rmSync(tempApiDir, { recursive: true, force: true });
+    }
+    fs.renameSync(apiDir, tempApiDir);
+    console.log("Temporarily stashed src/app/api for static export build.");
+  }
+}

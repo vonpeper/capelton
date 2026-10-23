@@ -2,51 +2,43 @@ import React from "react";
 import Hero from "@/components/Hero";
 import AppleScrollytelling from "@/components/AppleScrollytelling";
 import DuoSwitcher from "@/components/DuoSwitcher";
-import WhyCapelton from "@/components/WhyCapelton";
-import VentaRentaSection from "@/components/VentaRentaSection";
 import CategoryGrid from "@/components/CategoryGrid";
 import ModelsCatalog from "@/components/ModelsCatalog";
+import CustomProjectsBanner from "@/components/CustomProjectsBanner";
 import ClientsAndDistributors from "@/components/ClientsAndDistributors";
+import VentaRentaSection from "@/components/VentaRentaSection";
 import InstagramCommsConsole from "@/components/InstagramCommsConsole";
-import PhoneChatSimulator from "@/components/PhoneChatSimulator";
-import AboutSection from "@/components/AboutSection";
 import { products, categories } from "@/lib/data";
 
 export default function MainSiteContent() {
   return (
     <>
-      {/* 1. Apple Hero Section with Logistics Routes */}
+      {/* 1. Hero Principal */}
       <Hero />
 
-      {/* 2. Monumental 4X 3D Stage & Interactive Hotspots */}
+      {/* 2. Cómo construimos nuestros espacios móviles */}
       <AppleScrollytelling />
 
-      {/* 3. Apple Duo Model Comparator */}
+      {/* 3. Comparador Dúo (Herramienta de decisión) */}
       <DuoSwitcher />
 
-      {/* 4. Why Capelton (Horizontal Differentiators Slider) */}
-      <WhyCapelton />
-
-      {/* 5. Striking Venta vs Renta High-Impact Section */}
-      <VentaRentaSection />
-
-      {/* 6. Apple Bento Grid of Categories with Translucent Renders */}
+      {/* 4. Soluciones por Operación (Líneas de Espacios Móviles) */}
       <CategoryGrid />
 
-      {/* 7. Complete Interactive Catalog (31 Models strictly ordered by size) */}
+      {/* 5. Catálogo Curado y Modelos */}
       <ModelsCatalog products={products} categories={categories} />
 
-      {/* 8. Corporate Clients Marquee, Real Projects & Authorized Distributors */}
+      {/* 6. Banner Full Width: Proyectos a la Medida (CTA Dinámico) */}
+      <CustomProjectsBanner />
+
+      {/* 7. Experiencia: Clientes, Proyectos y Alianzas */}
       <ClientsAndDistributors />
 
-      {/* 9. Tactical Instagram Reels Comms Console */}
+      {/* 7. Modalidades de Adquisición (Venta / Renta en MX, Venta Directa en USA) */}
+      <VentaRentaSection />
+
+      {/* 8. Videos e Historias de Proyectos (Capelton en Acción) */}
       <InstagramCommsConsole />
-
-      {/* 10. Interactive Phone Chat Simulator CTA */}
-      <PhoneChatSimulator />
-
-      {/* 11. Institutional Summary linking to /nosotros */}
-      <AboutSection />
     </>
   );
 }

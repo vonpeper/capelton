@@ -28,22 +28,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  const isReview = !product.technicalSheetUrl;
+  const desc = isReview
+    ? `${product.tagline} Especificaciones y ficha técnica en revisión con ingeniería.`
+    : `${product.tagline} Dimensiones: ${product.dimensions}. Capacidad: ${product.peopleCapacity}. Venta y renta inmediata en México.`;
+
   return {
     title: `${product.modelCode} | ${product.categoryName} Capelton`,
-    description: `${product.tagline} Dimensiones: ${product.dimensions}. Capacidad: ${product.peopleCapacity}. Venta y renta inmediata en México.`,
+    description: desc,
     alternates: {
       canonical: `https://capeltonmexico.com/modelos/${slug}`,
     },
     openGraph: {
       title: `${product.modelCode} - ${product.categoryName} | Capelton México`,
-      description: product.tagline,
+      description: isReview ? `${product.tagline} Especificaciones en revisión con ingeniería.` : product.tagline,
       url: `https://capeltonmexico.com/modelos/${slug}`,
       siteName: "Capelton México",
       locale: "es_MX",
       type: "website",
       images: [
         {
-          url: product.images[0] || product.blueprintUrl || "https://capeltonmexico.com/images/logo-capelton.png",
+          url: product.images[0] || "https://capeltonmexico.com/images/logo-capelton.png",
           width: 1200,
           height: 630,
           alt: `${product.modelCode} - ${product.categoryName}`,
@@ -53,8 +58,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
       title: `${product.modelCode} | Capelton México`,
-      description: product.tagline,
-      images: [product.images[0] || product.blueprintUrl || "https://capeltonmexico.com/images/logo-capelton.png"],
+      description: isReview ? `${product.tagline} Especificaciones en revisión con ingeniería.` : product.tagline,
+      images: [product.images[0] || "https://capeltonmexico.com/images/logo-capelton.png"],
     },
   };
 }

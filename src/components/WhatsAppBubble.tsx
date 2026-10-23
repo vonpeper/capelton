@@ -9,7 +9,7 @@ import { CONTACT_INFO } from "@/lib/data";
 import { trackWhatsAppClick } from "@/lib/analytics";
 
 export default function WhatsAppBubble() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -70,29 +70,54 @@ export default function WhatsAppBubble() {
               <ArrowUpRight className="w-4 h-4 text-capelton-green group-hover/ventas:text-white transition-colors mr-1" />
             </a>
 
-            {/* Opción Rentas */}
-            <a
-              href={CONTACT_INFO.rentas.waLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackWhatsAppClick("rentas", "floating_bubble")}
-              className="flex items-center justify-between p-2.5 rounded-2xl bg-black/[0.03] hover:bg-black hover:text-white group/rentas transition-all border border-black/6"
-            >
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-black/5 group-hover/rentas:bg-white/20 flex items-center justify-center text-black group-hover/rentas:text-white transition-colors">
-                  <Truck className="w-4 h-4 text-capelton-green group-hover/rentas:text-capelton-green" />
+            {/* Opción Rentas (Solo visible en México / ES) */}
+            {language === "es" ? (
+              <a
+                href={CONTACT_INFO.rentas.waLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("rentas", "floating_bubble")}
+                className="flex items-center justify-between p-2.5 rounded-2xl bg-black/[0.03] hover:bg-black hover:text-white group/rentas transition-all border border-black/6"
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-black/5 group-hover/rentas:bg-white/20 flex items-center justify-center text-black group-hover/rentas:text-white transition-colors">
+                    <Truck className="w-4 h-4 text-capelton-green group-hover/rentas:text-capelton-green" />
+                  </div>
+                  <div className="text-left">
+                    <span className="text-xs font-bold block text-black group-hover/rentas:text-white transition-colors">
+                      WhatsApp Rentas
+                    </span>
+                    <span className="text-[10px] text-[#6e6e73] group-hover/rentas:text-white/80 block transition-colors">
+                      {CONTACT_INFO.rentas.phone} • Arrendamiento
+                    </span>
+                  </div>
                 </div>
-                <div className="text-left">
-                  <span className="text-xs font-bold block text-black group-hover/rentas:text-white transition-colors">
-                    {t("WhatsApp Rentas", "WhatsApp Rentals")}
-                  </span>
-                  <span className="text-[10px] text-[#6e6e73] group-hover/rentas:text-white/80 block transition-colors">
-                    {CONTACT_INFO.rentas.phone} • {t("Arrendamiento", "Rental")}
-                  </span>
+                <ArrowUpRight className="w-4 h-4 text-black group-hover/rentas:text-white transition-colors mr-1" />
+              </a>
+            ) : (
+              <a
+                href={CONTACT_INFO.ventas.waLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("ventas", "floating_bubble_custom")}
+                className="flex items-center justify-between p-2.5 rounded-2xl bg-black/[0.03] hover:bg-black hover:text-white group/custom transition-all border border-black/6"
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-black/5 group-hover/custom:bg-white/20 flex items-center justify-center text-black group-hover/custom:text-white transition-colors">
+                    <Truck className="w-4 h-4 text-capelton-green group-hover/custom:text-capelton-green" />
+                  </div>
+                  <div className="text-left">
+                    <span className="text-xs font-bold block text-black group-hover/custom:text-white transition-colors">
+                      Custom Builds & Logistics
+                    </span>
+                    <span className="text-[10px] text-[#6e6e73] group-hover/custom:text-white/80 block transition-colors">
+                      {CONTACT_INFO.ventas.phone} • Engineering
+                    </span>
+                  </div>
                 </div>
-              </div>
-              <ArrowUpRight className="w-4 h-4 text-black group-hover/rentas:text-white transition-colors mr-1" />
-            </a>
+                <ArrowUpRight className="w-4 h-4 text-black group-hover/custom:text-white transition-colors mr-1" />
+              </a>
+            )}
           </div>
 
           <div className="mt-2.5 pt-2 border-t border-black/6 flex items-center justify-between text-[10px] text-[#86868b]">
@@ -118,7 +143,7 @@ export default function WhatsAppBubble() {
         {/* Floating Tooltip Label when Closed */}
         {!isOpen && (
           <span className="absolute right-16 bg-black/90 text-white text-xs font-semibold px-3 py-1.5 rounded-full whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md hidden sm:block">
-            {t("Ventas (55 2964 0104) y Rentas (55 7948 3632)", "Sales & Rentals WhatsApp")}
+            {t("Ventas (55 2964 0104) y Rentas (55 7948 3632)", "Direct Sales & Custom Builds WhatsApp")}
           </span>
         )}
       </button>

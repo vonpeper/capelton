@@ -2,11 +2,10 @@
 
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
-  MessageCircle,
   FileText,
   Check,
-  ChevronDown,
   Building2,
   Shield,
   BedDouble,
@@ -14,32 +13,94 @@ import {
   UtensilsCrossed,
   Boxes,
   HeartPulse,
-  Compass,
   Sparkles,
   Maximize2,
-  Info,
+  ArrowRight,
+  ArrowLeftRight,
+  X,
+  ChevronDown,
 } from "lucide-react";
-import { products, categories } from "@/lib/data";
+import { motion, AnimatePresence } from "framer-motion";
+import { products, categories, getTechnicalSheetDetails } from "@/lib/data";
 import { ProductModel } from "@/lib/types";
 import FadeIn from "@/components/FadeIn";
 import SciFiHeading from "@/components/SciFiHeading";
 import { useLanguage } from "@/context/LanguageContext";
-import { trackWhatsAppClick } from "@/lib/analytics";
+import { useCMSContent } from "@/context/CMSContext";
 
 const DUO_FEATURE_MAP: Record<string, string> = {
   "sistema de aire acondicionado": "Air conditioning system",
   "aire acondicionado": "Air conditioning system",
   "luminarias led": "LED lighting fixtures",
+  "lámparas led": "Energy-efficient LED lighting",
+  "lámparas led y contactos 127v": "LED lighting & 127V outlets",
   "muros de lámina pintro": "Pre-painted steel sheet walls",
+  "muros de lámina pintro de 3\"": "3\" Insulated pintro steel panels",
+  "muros de lámina pintro de 3”": "3\" Insulated pintro steel panels",
+  "muros de lámina de acero troquelada": "Stamped steel corrugated sheet walls",
+  "muros termoacústicos pintro blanco brillante de 3\"": "3\" High-gloss white pintro insulated panels",
   "ventanas de aluminio": "Anodized aluminum windows",
+  "ventanas de aluminio corredizas": "Sliding aluminum windows",
+  "ventanas de aluminio abatibles": "Awning aluminum windows",
+  "ventana de aluminio abatible": "Awning aluminum window",
+  "4 ventanas de aluminio abatibles": "4 Aluminum awning windows",
+  "6 ventanas de aluminio abatibles": "6 Aluminum awning windows",
   "sanitario completo": "Full private restroom",
+  "sanitario con regadera premium y lavabo": "Restroom with shower & sink",
+  "1/2 baño privado": "Private 1/2 bath",
+  "1/2 baño privado con inodoro ecológico y lavabo": "Private 1/2 bath with eco toilet and sink",
+  "medio baño": "Private 1/2 bath",
+  "medio baño e internado": "Private 1/2 bath & observation quarters",
+  "área de consultorio privado": "Private clinical consultation area",
+  "2 sanitarios": "2 Restroom stalls",
+  "2 lavabos": "2 Sinks",
+  "2 extractores de aire": "2 Air exhaust fans",
+  "extractor de aire": "Air exhaust fan",
+  "calentador de agua": "Water heater",
+  "calentador eléctrico": "Electric water heater",
+  "presurizador": "Water pressure booster system",
   "lavamanos y regadera": "Sink and shower module",
-  "mesa y bancas integradas": "Integrated table and benches",
+  "mesa y bancas integradas": "Integrated dining table and benches",
   "cocina con tarja": "Kitchenette with sink",
+  "cocineta con tarja": "Kitchenette with sink",
+  "literas para 4 personas": "Bunk beds for 4 people",
   "piso de spc": "High-durability SPC flooring",
+  "piso laminado de spc": "High-durability SPC rigid-core flooring",
+  "piso de madera osb": "OSB structural wood subfloor",
+  "piso laminado de spc y sistema de aire acondicionado": "SPC laminate flooring and air conditioning system",
+  "piso laminado de spc y preparación para minisplit": "SPC laminate flooring and minisplit prep",
   "mesas de trabajo": "Integrated workstations",
+  "4 mesas de trabajo": "4 Built-in workstations",
+  "4 mesas de trabajo en melamina negra (mdf 15 mm)": "4 Black melamine workstations (15mm MDF)",
+  "escritorio de melamina negra (mdf 15 mm) con repisa": "15mm Black melamine desk with utility shelf",
+  "ventana corrediza de servicio de aluminio": "Aluminum sliding service window",
   "aislamiento termoacústico": "Thermoacoustic insulation",
   "instalación eléctrica nom": "NOM-certified electrical system",
+  "contactos 127v": "127V standard electrical outlets",
+  "contactos 127v e iluminación led": "127V electrical outlets and LED lighting",
+  "puerta de aluminio": "Heavy-duty exterior aluminum door",
+  "2 puertas de aluminio": "2 Exterior aluminum doors",
+  "puerta con chapa": "Exterior door with deadbolt lock",
+  "estructura de acero": "Reinforced structural steel frame",
+  "chasis de acero": "Heavy-duty steel chassis",
+  "chasis de acero con 4 torres de nivelación y escalera antiderrapante": "Steel chassis with 4 leveling jacks and non-slip stairs",
+  "chasis de acero doble eje, 4 torres de nivelación y 6 ventanas": "Dual-axle steel chassis, 4 leveling jacks, and 6 awning windows",
+  "escalera de acero antiderrapante": "Non-slip structural steel stairs",
+  "2 escaleras de acero antiderrapante": "2 Non-slip structural steel stairs",
+  "escalera de ascenso": "Non-slip steel access stairs",
+  "gato mecánico": "Mechanical leveling jack",
+  "gato mecánico nivelador": "Mechanical leveling jack",
+  "4 gatos de nivelación": "4 Leveling jacks",
+  "torres de nivelación": "Leveling jacks",
+  "4 torres de nivelación": "4 Heavy-duty leveling jacks",
+  "2 ejes": "Dual heavy-duty axles",
+  "eje doble": "Dual heavy-duty axles",
+  "eje sencillo": "Single heavy-duty axle",
+  "eje sencillo desmontable": "Removable single axle",
+  "tirón desmontable": "Removable trailer hitch",
+  "cortina metálica enrollable": "Roll-up steel security door",
+  "cortina metálica": "Roll-up steel security door",
+  "luces de navegación": "DOT clearance and navigation lights",
 };
 
 const DEFAULT_DUO_SPECS_ES = [
@@ -55,201 +116,147 @@ const DEFAULT_DUO_SPECS_EN = [
 ];
 
 const CATEGORY_MODEL_ORDER: Record<string, string[]> = {
-  oficinas: ["cm3m", "cm3mr", "cm4m", "cm6m", "cm8m", "cm10m", "cm12m", "cm14m", "cm17m"],
+  oficinas: ["cm3m", "cm4m", "cm6m", "cm8m", "cm10m", "cm12m", "cm14m", "cm17m"],
   dormitorios: ["cmd4ib", "cmdbc6m", "cmd10br", "cmdc10m", "cmd12m", "cmd12x60", "hotel12x60"],
   comedores: ["cmk6m", "cmk8m", "cmm12co"],
   sanitarios: ["cml6x16", "cms10m", "cmb10m"],
   casetas: ["cmvc3m2", "cmv6m2"],
-  contenedores: ["bodega8x32", "minibodega-casa-seca", "minibodega-contenedor"],
+  contenedores: ["minibodega-casa-seca", "minibodega-contenedor", "bodega8x32"],
   consultorios: ["cm4-mm", "cm6-mm", "cm8-mm", "cm10-mm"],
 };
 
 const DEFAULT_CATEGORY_PAIRS: Record<string, [string, string]> = {
-  oficinas: ["cm4m", "cm10m"],
-  dormitorios: ["cmd4ib", "cmd10br"],
+  oficinas: ["cm6m", "cm8m"],
+  dormitorios: ["cmd4ib", "cmdbc6m"],
   comedores: ["cmk6m", "cmk8m"],
-  sanitarios: ["cms10m", "cmb10m"],
+  sanitarios: ["cml6x16", "cms10m"],
   casetas: ["cmvc3m2", "cmv6m2"],
-  contenedores: ["bodega8x32", "minibodega-contenedor"],
-  consultorios: ["cm4-mm", "cm10-mm"],
+  contenedores: ["minibodega-casa-seca", "bodega8x32"],
+  consultorios: ["cm4-mm", "cm6-mm"],
 };
 
-const MODEL_LABELS: Record<string, { es: string; en: string }> = {
+const MODEL_LABELS: Record<string, string> = {
   // Oficinas Móviles
-  cm3m: { es: "CM-3M (Oficina Compacta 3m)", en: "CM-3M (Compact Office 3m)" },
-  cm3mr: { es: "CM-3MR (Oficina Remolque 3m)", en: "CM-3MR (Trailer Office 3m)" },
-  cm4m: { es: "CM-4M (Oficina Estándar 4m)", en: "CM-4M (Standard Office 4m)" },
-  cm6m: { es: "CM-6M (Oficina / Sala 6m)", en: "CM-6M (Office / Meeting Room 6m)" },
-  cm8m: { es: "CM-8M (Oficina Corporativa 8m)", en: "CM-8M (Corporate Office 8m)" },
-  cm10m: { es: "CM-10M (Oficina Ejecutiva 10m)", en: "CM-10M (Executive Office 10m)" },
-  cm12m: { es: "CM-12M (Oficina Gerencial 12m)", en: "CM-12M (Management Office 12m)" },
-  cm14m: { es: "CM-14M (Oficina Macro 14m)", en: "CM-14M (Macro Office 14m)" },
-  cm17m: { es: "CM-17M (Oficina Master 17m)", en: "CM-17M (Master Office 17m)" },
+  cm3m: "CM-3M",
+  cm4m: "CM-4M",
+  cm6m: "CM-6M",
+  cm8m: "CM-8M",
+  cm10m: "CM-10M",
+  cm12m: "CM-12M",
+  cm14m: "CM-14M",
+  cm17m: "CM-17M",
 
   // Casetas
-  cmvc3m2: { es: "CMVC-3M2 (Caseta 2.4×1.2m · 1 pers)", en: "CMVC-3M2 (Booth 2.4×1.2m · 1 pers)" },
-  cmv6m2: { es: "CMVC-6M2 (Caseta 2.4×2.4m · 2 pers)", en: "CMVC-6M2 (Booth 2.4×2.4m · 2 pers)" },
+  cmvc3m2: "CMVC-3M2",
+  cmv6m2: "CMCV-6M2",
 
   // Dormitorios Móviles
-  cmd4ib: { es: "CMD-4IB (Dormitorio 4m · 4-8 pers)", en: "CMD-4IB (Crew Quarters 4m · 4-8 pers)" },
-  cmdbc6m: { es: "CMDBC6M (Dormitorio 6m · 2-4 pers)", en: "CMDBC6M (Crew Quarters 6m · 2-4 pers)" },
-  cmd10br: { es: "CMD-10BR (Dormitorio / Baño 10m)", en: "CMD-10BR (Quarters / Restroom 10m)" },
-  cmdc10m: { es: "CMDC-10M (Dormitorio Compartido 10m)", en: "CMDC-10M (Shared Quarters 10m)" },
-  cmd12m: { es: "CMD-12M (Dormitorio Masivo 12m)", en: "CMD-12M (Mass Quarters 12m)" },
-  cmd12x60: { es: "CMD-12X60 (Campamento Modular 17m)", en: "CMD-12X60 (Modular Camp 17m)" },
-  hotel12x60: { es: "HOTEL 12X60 (Campamento Hotel 17m)", en: "HOTEL 12X60 (Work Camp Hotel 17m)" },
+  cmd4ib: "CMD-4IB",
+  cmdbc6m: "CMDBC-6M",
+  cmd10br: "CMD-10BR",
+  cmdc10m: "CMDC-10M",
+  cmd12m: "CMD-12M",
+  cmd12x60: "CMD-12X60",
+  hotel12x60: "HOTEL 12X60",
 
   // Sanitarios Móviles
-  cml6x16: { es: "CML-6X16 (Sanitario Remolque 3.7m)", en: "CML-6X16 (Restroom Trailer 3.7m)" },
-  cms10m: { es: "CMS-10M (Módulo Sanitario 10m)", en: "CMS-10M (Restroom Module 10m)" },
-  cmb10m: { es: "CMB-10M (Sanitario con Regaderas 10m)", en: "CMB-10M (Shower Restroom 10m)" },
+  cml6x16: "CML-6X16",
+  cms10m: "CMS-10M",
+  cmb10m: "CMB-10M",
 
   // Comedores Móviles
-  cmk6m: { es: "CMK-6M (Comedor 6m · 7-8 pers)", en: "CMK-6M (Dining Unit 6m · 7-8 pers)" },
-  cmk8m: { es: "CMK-8M (Comedor 8m · 10-12 pers)", en: "CMK-8M (Dining Unit 8m · 10-12 pers)" },
-  cmm12co: { es: "CMM-12CO (Comedor Masivo 12m · 35-37 pers)", en: "CMM-12CO (Mass Dining 12m · 35-37 pers)" },
+  cmk6m: "CMK-6M",
+  cmk8m: "CMK-8M",
+  cmm12co: "CMM-12CO",
 
-  // Contenedores y Bodegas
-  bodega8x32: { es: "BODEGA 8X32 (Almacén Móvil 8.5m)", en: "BODEGA 8X32 (Storage Unit 8.5m)" },
-  "minibodega-casa-seca": { es: "Minibodega Caja Seca (Resguardo)", en: "Dry Box Storage (Shelter)" },
-  "minibodega-contenedor": { es: "Minibodega Contenedor (Seguridad)", en: "Container Storage (Security)" },
+  // Minibodegas
+  bodega8x32: "MINIBODEGA 8X32",
+  "minibodega-casa-seca": "MB-CS4Y6",
+  "minibodega-contenedor": "MB-CON4Y6",
 
   // Consultorios Médicos
-  "cm4-mm": { es: "CM-4MM (Consultorio Básico 4m)", en: "CM-4MM (Basic Medical Unit 4m)" },
-  "cm6-mm": { es: "CM-6MM (Consultorio Clínico 6m)", en: "CM-6MM (Clinical Unit 6m)" },
-  "cm8-mm": { es: "CM-8MM (Consultorio Integral 8m)", en: "CM-8MM (Integral Medical Unit 8m)" },
-  "cm10-mm": { es: "CM-10MM (Clínica Médica 10m)", en: "CM-10MM (Mobile Clinic 10m)" },
+  "cm4-mm": "CM-4MM",
+  "cm6-mm": "CM-6MM",
+  "cm8-mm": "CM-8MM",
+  "cm10-mm": "CM-10MM",
 };
 
 const CATEGORY_META: Record<
   string,
   {
     icon: React.ComponentType<{ className?: string }>;
+    code: string;
     labelEs: string;
     labelEn: string;
+    specs: { es: string; en: string };
   }
 > = {
-  oficinas: { icon: Building2, labelEs: "Oficinas Móviles", labelEn: "Mobile Offices" },
-  casetas: { icon: Shield, labelEs: "Casetas", labelEn: "Portable Booths" },
-  dormitorios: { icon: BedDouble, labelEs: "Dormitorios Móviles", labelEn: "Crew Quarters" },
-  sanitarios: { icon: Bath, labelEs: "Sanitarios Móviles", labelEn: "Restroom Units" },
-  comedores: { icon: UtensilsCrossed, labelEs: "Comedores Móviles", labelEn: "Dining Units" },
-  contenedores: { icon: Boxes, labelEs: "Bodegas y Resguardo", labelEn: "Storage Units" },
-  consultorios: { icon: HeartPulse, labelEs: "Consultorios Móviles", labelEn: "Mobile Medical Units" },
-};
-
-// Perfiles descriptivos y recomendaciones comerciales específicas para ayudar al comprador a decidir
-const MODEL_PROFILES: Record<
-  string,
-  {
-    diffEs: string;
-    diffEn: string;
-    recomEs: string;
-    recomEn: string;
-  }
-> = {
-  cm3m: {
-    diffEs: "Huella mínima (3m) de colocación rápida en accesos reducidos.",
-    diffEn: "Minimal 3m footprint for rapid deployment in restricted access points.",
-    recomEs: "Supervisión técnica individual o caseta de control en espacios estrechos.",
-    recomEn: "Individual technical supervision or control booth in tight spaces.",
+  oficinas: {
+    icon: Building2,
+    code: "SEC-01",
+    labelEs: "Oficinas Móviles",
+    labelEn: "Mobile Offices",
+    specs: { es: "8 Modelos · Oficinas Ejecutivas y Mando", en: "8 Models · Executive & Command Offices" },
   },
-  cm3mr: {
-    diffEs: "Chasis remolque con tirón y eje para reubicación diaria continua.",
-    diffEn: "Towable trailer chassis with hitch and axle for agile continuous transit.",
-    recomEs: "Obras carreteras lineales, tendido de ductos y frentes móviles.",
-    recomEn: "Linear road construction, pipeline installations, and moving crews.",
+  casetas: {
+    icon: Shield,
+    code: "SEC-02",
+    labelEs: "Casetas",
+    labelEn: "Security Booths",
+    specs: { es: "2 Modelos · Control Perimetral 360°", en: "2 Models · 360° Perimeter Control" },
   },
-  cm4m: {
-    diffEs: "Oficina estándar de 4m: maniobra rápida y espacio para 2 a 4 ingenieros.",
-    diffEn: "Standard 4m office: quick hoisting and functional layout for 2 to 4 engineers.",
-    recomEs: "Supervisión de obra civil directa, contratistas y oficinas de frente de trabajo.",
-    recomEn: "Direct civil supervision, on-site contractors, and front-of-work offices.",
+  dormitorios: {
+    icon: BedDouble,
+    code: "SEC-03",
+    labelEs: "Dormitorios Móviles",
+    labelEn: "Crew Quarters",
+    specs: { es: "7 Modelos · Campamentos de Obra", en: "7 Models · Field Work Camps" },
   },
-  cm6m: {
-    diffEs: "Equilibrio ideal (6m) entre espacio de trabajo y versatilidad logística.",
-    diffEn: "Ideal 6m balance between productive workspace and logistics versatility.",
-    recomEs: "Jefaturas de turno, laboratorios de control de calidad y salas técnicas.",
-    recomEn: "Shift coordinators, on-site QA testing labs, and technical command rooms.",
+  sanitarios: {
+    icon: Bath,
+    code: "SEC-04",
+    labelEs: "Sanitarios Móviles",
+    labelEn: "Restroom Units",
+    specs: { es: "3 Modelos · Módulos y Regaderas", en: "3 Models · Restrooms & Showers" },
   },
-  cm8m: {
-    diffEs: "Espacio de 8m que permite integrar privado gerencial y área de trabajo.",
-    diffEn: "8m space allowing a private executive suite alongside workstations.",
-    recomEs: "Coordinación de plantas industriales, campamentos y supervisión corporativa.",
-    recomEn: "Industrial coordination, mining support bases, and corporate project teams.",
+  comedores: {
+    icon: UtensilsCrossed,
+    code: "SEC-05",
+    labelEs: "Comedores Móviles",
+    labelEn: "Dining Units",
+    specs: { es: "3 Modelos · Cocina & Comedor Masivo", en: "3 Models · Kitchen & Dining" },
   },
-  cm10m: {
-    diffEs: "Módulo insignia de 10m con máxima amplitud ejecutiva, privado y baño.",
-    diffEn: "Flagship 10m unit with executive capacity, private office, and restroom.",
-    recomEs: "Gerencias generales de obra, consorcios de infraestructura y proyectos medianos/largos.",
-    recomEn: "General site directors, infrastructure consortia, and mid-to-long term projects.",
+  contenedores: {
+    icon: Boxes,
+    code: "SEC-06",
+    labelEs: "Minibodegas",
+    labelEn: "Storage Units",
+    specs: { es: "3 Modelos · Bodegas y Resguardo", en: "3 Models · Storage & Shelters" },
   },
-  cm12m: {
-    diffEs: "Macro-espacio de 12m para consolidar múltiples departamentos técnicos.",
-    diffEn: "12m macro-space consolidating multiple engineering teams in one footprint.",
-    recomEs: "Centros administrativos de obra pesada y corporativos en planta.",
-    recomEn: "Heavy construction administrative centers and plant management hubs.",
-  },
-  cm14m: {
-    diffEs: "Oficina corporativa de 14m con doble privado ejecutivo y sala de juntas.",
-    diffEn: "14m corporate office featuring dual executive suites and board room.",
-    recomEs: "Direcciones de megaproyectos, dependencias gubernamentales y auditorías.",
-    recomEn: "Megaproject directorates, government agencies, and on-site audit teams.",
-  },
-  cm17m: {
-    diffEs: "Máxima escala modular (17m) para operaciones corporativas completas.",
-    diffEn: "Maximum modular scale (17m) for full-scale on-site corporate operations.",
-    recomEs: "Centros estratégicos de control, consorcios multinacionales y terminales.",
-    recomEn: "Strategic command centers, multinational consortia, and logistics hubs.",
-  },
-  cmvc3m2: {
-    diffEs: "Caseta compacta 2.4×1.2m con visibilidad 360° para 1 guardia.",
-    diffEn: "Compact 2.4×1.2m booth with 360° visibility for 1 security guard.",
-    recomEs: "Filtros peatonales, plumas vehiculares y casetas de control individual.",
-    recomEn: "Pedestrian checkpoints, barrier gates, and single-operator security points.",
-  },
-  cmv6m2: {
-    diffEs: "Caseta amplia 2.4×2.4m para 2 oficiales con espacio para CCTV.",
-    diffEn: "Spacious 2.4×2.4m booth for 2 officers with space for CCTV consoles.",
-    recomEs: "Accesos principales a parques industriales, aduanas y vigilancia 24/7.",
-    recomEn: "Main industrial park entrances, customs checkpoints, and 24/7 monitoring.",
-  },
-  cmd10br: {
-    diffEs: "Dormitorio de obra con baño privado y regadera para cuadrillas en campo.",
-    diffEn: "Field quarters with private bathroom and shower for site crews.",
-    recomEs: "Campamentos mineros, plantas fotovoltaicas y cuadrillas en sitios remotos.",
-    recomEn: "Mining base camps, solar farms, and remote infrastructure projects.",
-  },
-  hotel12x60: {
-    diffEs: "Complejo habitacional masivo modular tipo hotel para alta densidad.",
-    diffEn: "High-density modular hotel-style living complex for workforce lodging.",
-    recomEs: "Campamentos masivos de infraestructura y desarrollos energéticos.",
-    recomEn: "Massive infrastructure work camps and energy development projects.",
-  },
-  cms10m: {
-    diffEs: "Módulo sanitario industrial de alta capacidad con divisiones independientes.",
-    diffEn: "High-capacity industrial restroom module with independent sanitary stalls.",
-    recomEs: "Obras con cuadrillas de más de 30 trabajadores y eventos industriales.",
-    recomEn: "Worksites with 30+ workers and heavy industrial turnaround operations.",
-  },
-  cml6x16: {
-    diffEs: "Remolque sanitario móvil de rápido traslado con servicios autónomos.",
-    diffEn: "Mobile restroom trailer with swift road transit and self-contained utilities.",
-    recomEs: "Obras viales lineales, brigadas médicas y eventos corporativos.",
-    recomEn: "Linear road works, health brigades, and corporate field events.",
+  consultorios: {
+    icon: HeartPulse,
+    code: "SEC-07",
+    labelEs: "Consultorios Móviles",
+    labelEn: "Mobile Medical Units",
+    specs: { es: "4 Modelos · Clínicas Médicas NOM", en: "4 Models · Mobile Medical NOM" },
   },
 };
 
 function cleanDuoFeatures(features: string[], language: string): string[] {
-  const filtered = (features || []).filter(
-    (f) =>
-      !f.includes("_blk") &&
-      !f.toLowerCase().includes("vista") &&
-      !f.toLowerCase().includes("ficha") &&
-      f.trim().length > 4
-  );
-  if (filtered.length >= 3) {
-    return filtered.slice(0, 4).map((f) => {
+  const filtered = (features || []).filter((f) => {
+    const lower = f.toLowerCase().trim();
+    return (
+      !lower.includes("_blk") &&
+      !lower.includes(".blk") &&
+      !lower.includes("vista") &&
+      !lower.includes("ficha") &&
+      !lower.includes("mini bodega") &&
+      !lower.includes("minibodega") &&
+      f.trim().length > 3
+    );
+  });
+  if (filtered.length > 0) {
+    return filtered.map((f) => {
       if (language === "en") {
         return DUO_FEATURE_MAP[f.toLowerCase().trim()] || f;
       }
@@ -260,52 +267,64 @@ function cleanDuoFeatures(features: string[], language: string): string[] {
 }
 
 function getModelPlantaImage(model: ProductModel): string | null {
-  if (model.blueprintUrl) return model.blueprintUrl;
-  const planta = model.images.find(
-    (img) => img.toLowerCase().includes("planta") || img.includes("blueprints") || img.includes("layout")
-  );
-  if (planta) return planta;
-  return null;
-}
-
-function getModelInteriorImage(model: ProductModel): string | null {
-  const interior = model.images.find(
-    (img) =>
-      (img.toLowerCase().includes("tarja") ||
-        img.toLowerCase().includes("interior") ||
-        img.toLowerCase().includes("oficinas_caapelton") ||
-        img.toLowerCase().includes("vista_02") ||
-        img.toLowerCase().includes("vista2")) &&
-      !img.toLowerCase().includes("planta") &&
-      !img.toLowerCase().includes("blueprint") &&
-      !img.toLowerCase().includes("layout")
-  );
-  return interior || null;
-}
-
-function getModelOptionLabel(model: ProductModel, language: string): string {
-  const custom = MODEL_LABELS[model.slug];
-  if (custom) {
-    return language === "en" ? custom.en : custom.es;
+  let url: string | null = null;
+  if (model.blueprintUrl) {
+    url = model.blueprintUrl;
+  } else {
+    const planta = model.images.find(
+      (img) => img.toLowerCase().includes("planta") || img.includes("blueprints") || img.includes("layout")
+    );
+    if (planta) url = planta;
   }
-  return `${model.modelCode} (${model.dimensions} · ${model.peopleCapacity})`;
+  if (!url) return null;
+  const base = url.split("?")[0];
+  return `${base}?v=20261019_crop`;
+}
+
+function formatPeopleCapacity(capacity: string, lang: string): string {
+  if (!capacity) return "";
+  if (lang !== "en") return capacity;
+  return capacity
+    .replace(/personas/gi, "people")
+    .replace(/persona/gi, "person")
+    .replace(/\ba\b/gi, "to")
+    .replace(/\bA\b/g, "to");
+}
+
+function formatWeight(weight?: string, language: string = "es"): string {
+  if (!weight || weight === "N/A" || weight === "Por confirmar") {
+    return language === "en" ? "Not specified" : "No especificado";
+  }
+  return weight;
+}
+
+function formatLoadCapacity(capacity?: string, language: string = "es"): string {
+  if (!capacity || capacity === "N/A" || capacity === "Por confirmar" || capacity === "SUSPENSIÓN") {
+    return language === "en" ? "Not specified" : "No especificada";
+  }
+  return capacity;
+}
+
+function getModelOptionLabel(model: ProductModel, _language?: string): string {
+  return MODEL_LABELS[model.slug] || model.modelCode || model.title;
 }
 
 export default function DuoSwitcher() {
   const { t, language } = useLanguage();
   const [activeCategoryId, setActiveCategoryId] = useState<string>("oficinas");
-  const [modelAId, setModelAId] = useState<string>("cm4m");
-  const [modelBId, setModelBId] = useState<string>("cm10m");
+  const [modelAId, setModelAId] = useState<string>("cm6m");
+  const [modelBId, setModelBId] = useState<string>("cm8m");
 
-  // Filter only categories that have available models
-  const availableCategories = useMemo(() => {
-    return categories.filter((c) => products.some((p) => p.category === c.id));
-  }, []);
+  const effectiveCategoryId = useMemo(() => {
+    if (!categories.some((c) => c.id === activeCategoryId)) {
+      return "oficinas";
+    }
+    return activeCategoryId;
+  }, [activeCategoryId]);
 
-  // Filter and order models strictly within active category
-  const categoryModels = useMemo(() => {
-    const list = products.filter((p) => p.category === activeCategoryId);
-    const order = CATEGORY_MODEL_ORDER[activeCategoryId];
+  const selectableModels = useMemo(() => {
+    let list = products.filter((p) => p.category === effectiveCategoryId);
+    const order = CATEGORY_MODEL_ORDER[effectiveCategoryId];
     if (order) {
       return [...list].sort((a, b) => {
         const indexA = order.indexOf(a.slug);
@@ -313,18 +332,44 @@ export default function DuoSwitcher() {
         return (indexA === -1 ? 999 : indexA) - (indexB === -1 ? 999 : indexB);
       });
     }
-    return list;
-  }, [activeCategoryId]);
+    return [...list].sort((a, b) => {
+      const numA = parseInt(a.modelCode.replace(/\D+/g, "") || "999", 10);
+      const numB = parseInt(b.modelCode.replace(/\D+/g, "") || "999", 10);
+      return numA - numB;
+    });
+  }, [effectiveCategoryId]);
 
-  const modelA =
-    categoryModels.find((p) => p.slug === modelAId) || categoryModels[0] || products[0];
-  const modelB =
-    categoryModels.find((p) => p.slug === modelBId) ||
-    categoryModels[1] ||
-    categoryModels[0] ||
-    products[1];
+  // Filter only categories that have available models
+  const availableCategories = useMemo(() => {
+    return categories.filter((c) => products.some((p) => p.category === c.id));
+  }, []);
 
-  const currentCategory = categories.find((c) => c.id === activeCategoryId);
+  const modelA = useMemo(() => {
+    const found = selectableModels.find((p) => p.slug === modelAId);
+    if (found) return found;
+    return selectableModels[0] || products[0];
+  }, [selectableModels, modelAId]);
+
+  const modelB = useMemo(() => {
+    const found = selectableModels.find((p) => p.slug === modelBId);
+    if (found) return found;
+    if (selectableModels.length > 1) {
+      return selectableModels[1];
+    }
+    return selectableModels[0] || products[1];
+  }, [selectableModels, modelBId]);
+
+  const { getModelMedia } = useCMSContent();
+  const mediaA = getModelMedia(modelA.slug);
+  const imagesA = mediaA?.images && mediaA.images.length > 0 ? mediaA.images : modelA.images;
+
+  const mediaB = getModelMedia(modelB.slug);
+  const imagesB = mediaB?.images && mediaB.images.length > 0 ? mediaB.images : modelB.images;
+
+  const sheetA = getTechnicalSheetDetails(modelA.slug, language, mediaA?.technicalSheetUrl, mediaA?.technicalSheetUrlEn);
+  const sheetB = getTechnicalSheetDetails(modelB.slug, language, mediaB?.technicalSheetUrl, mediaB?.technicalSheetUrlEn);
+  const isModelAReview = sheetA.status === "pending_review";
+  const isModelBReview = sheetB.status === "pending_review";
 
   const handleCategoryChange = (newCatId: string) => {
     setActiveCategoryId(newCatId);
@@ -344,26 +389,50 @@ export default function DuoSwitcher() {
     }
   };
 
-  const modelAProfile = MODEL_PROFILES[modelA.slug];
-  const modelBProfile = MODEL_PROFILES[modelB.slug];
-
   const plantaA = getModelPlantaImage(modelA);
   const plantaB = getModelPlantaImage(modelB);
+  const [lightboxImage, setLightboxImage] = useState<{ src: string; title: string; subtitle?: string } | null>(null);
 
-  const interiorA = getModelInteriorImage(modelA);
-  const interiorB = getModelInteriorImage(modelB);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsDropdownOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  const currentCategory = useMemo(() => {
+    return availableCategories.find((c) => c.id === effectiveCategoryId) || availableCategories[0];
+  }, [availableCategories, effectiveCategoryId]);
+
+  const currentMeta = CATEGORY_META[effectiveCategoryId] || CATEGORY_META["oficinas"];
 
   return (
-    <section id="duo-comparator" className="py-20 sm:py-28 bg-white text-[#1d1d1f] relative overflow-hidden border-t border-black/5 scroll-mt-20">
+    <section id="comparador" className="py-20 sm:py-28 bg-white text-[#1d1d1f] relative overflow-hidden border-t border-black/5 scroll-mt-20">
+      <span id="duo-comparator" className="sr-only" />
       {/* Ambient Breathing Radial Pulse in Capelton Green */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-gradient-to-r from-capelton-green/10 via-capelton-green/3 to-transparent rounded-full blur-[150px] pointer-events-none animate-pulse duration-[6000ms]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header: Explicitly guided by the project leader */}
+        {/* Section Header */}
         <FadeIn direction="up">
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
             <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-capelton-green block mb-2">
-              {t("Herramienta Comercial de Decisión", "Commercial Decision Tool")}
+              {t("Comparador Técnico de Modelos", "Technical Model Comparator")}
             </span>
             <SciFiHeading
               text={t(
@@ -378,43 +447,188 @@ export default function DuoSwitcher() {
             />
             <p className="text-sm sm:text-base text-[#6e6e73] font-normal leading-relaxed max-w-2xl mx-auto">
               {t(
-                "Compara dimensiones, capacidad, distribución y equipamiento entre nuestros modelos. Apóyate de las fichas técnicas.",
-                "Compare dimensions, capacity, layout, and equipment between our models. Backed by official technical sheets."
+                "Compara dimensiones, peso, aforo, planos de distribución y equipamiento respaldados por las fichas técnicas oficiales.",
+                "Compare dimensions, weight, capacity, floor plans, and equipment backed by official technical spec sheets."
               )}
             </p>
           </div>
         </FadeIn>
 
-        {/* Clean, Elegant Category Selector (Replaces heavy lock mechanism with clarity) */}
+        {/* Dynamic Heavy-Duty Industrial Lock / Vault Dropdown Category Selector */}
         <FadeIn direction="up" delay={80}>
-          <div className="max-w-3xl mx-auto mb-10">
-            <div className="flex items-center justify-center gap-2 flex-wrap">
-              {availableCategories.map((cat) => {
-                const isActive = activeCategoryId === cat.id;
-                const meta = CATEGORY_META[cat.id];
-                const IconComp = meta?.icon || Building2;
-                const catName = language === "en" ? cat.nameEn || cat.name : cat.name;
+          <div ref={dropdownRef} className="relative max-w-xl mx-auto mb-10 z-40">
+            {/* Main Mechanical Lock Trigger Button */}
+            <button
+              type="button"
+              onClick={() => setIsDropdownOpen((prev) => !prev)}
+              aria-expanded={isDropdownOpen}
+              aria-haspopup="listbox"
+              className="w-full relative group rounded-2xl bg-gradient-to-b from-[#252529] via-[#1a1a1d] to-[#121214] p-3 sm:p-3.5 border-2 border-neutral-700/80 hover:border-capelton-green/70 shadow-[0_10px_35px_rgba(0,0,0,0.25)] transition-all duration-300 text-left flex items-center justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-capelton-green/50"
+            >
+              {/* 4 Corner Industrial Mechanical Rivets */}
+              <span className="absolute top-1.5 left-1.5 w-1.5 h-1.5 rounded-full bg-neutral-600 border border-neutral-900 pointer-events-none" />
+              <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-neutral-600 border border-neutral-900 pointer-events-none" />
+              <span className="absolute bottom-1.5 left-1.5 w-1.5 h-1.5 rounded-full bg-neutral-600 border border-neutral-900 pointer-events-none" />
+              <span className="absolute bottom-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-neutral-600 border border-neutral-900 pointer-events-none" />
 
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => handleCategoryChange(cat.id)}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer border ${
-                      isActive
-                        ? "bg-black text-white border-black shadow-sm"
-                        : "bg-[#f5f5f7] hover:bg-neutral-200 text-[#515154] border-transparent hover:text-black"
+              {/* Left: Comparator Icon */}
+              <div className="flex items-center gap-3.5 sm:gap-4 pl-1">
+                <div
+                  className={`relative w-12 h-12 rounded-xl bg-gradient-to-br from-neutral-700 via-neutral-900 to-black border-2 transition-all duration-300 flex items-center justify-center shadow-inner shrink-0 ${
+                    isDropdownOpen
+                      ? "border-capelton-green shadow-[0_0_15px_rgba(0,177,64,0.4)]"
+                      : "border-neutral-600 group-hover:border-neutral-500"
+                  }`}
+                >
+                  {/* Dial notch marks */}
+                  <span className="absolute top-1 w-1.5 h-0.5 bg-neutral-400 rounded-full" />
+                  <span className="absolute bottom-1 w-1.5 h-0.5 bg-neutral-400 rounded-full" />
+                  <span className="absolute left-1 w-0.5 h-1.5 bg-neutral-400 rounded-full" />
+                  <span className="absolute right-1 w-0.5 h-1.5 bg-neutral-400 rounded-full" />
+
+                  {/* Comparator Icon */}
+                  <ArrowLeftRight
+                    className={`w-5 h-5 text-capelton-green transition-transform duration-300 ${
+                      isDropdownOpen ? "scale-110" : "group-hover:scale-110"
                     }`}
-                  >
-                    <IconComp className={`w-3.5 h-3.5 ${isActive ? "text-capelton-green" : "text-[#86868b]"}`} />
-                    <span>{catName}</span>
-                    <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? "bg-white/20 text-white" : "bg-black/5 text-[#86868b]"}`}>
-                      {cat.modelsCount}
+                  />
+
+                  {/* Status Diode LED */}
+                  <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-capelton-green opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-capelton-green border border-black shadow-[0_0_8px_#00b140]" />
+                  </span>
+                </div>
+
+                {/* Center: Comparator Details */}
+                <div className="flex flex-col">
+                  <div className="flex items-center gap-2 mb-0.5">
+                    <span className="text-[9px] font-mono tracking-[0.22em] text-[#a1a1aa] uppercase font-semibold">
+                      {t("COMPARADOR", "COMPARATOR")}
                     </span>
-                  </button>
-                );
-              })}
-            </div>
+                  </div>
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                      {language === "en" ? (currentMeta?.labelEn || currentCategory?.name) : (currentCategory?.name || currentMeta?.labelEs)}
+                    </h3>
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-white/10 text-neutral-300 border border-white/10">
+                      {currentCategory?.modelsCount || 9} {language === "en" ? "MODELS" : "MODELOS"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: Rotary Mechanical Latch Toggle */}
+              <div className="pr-1.5 flex items-center shrink-0">
+                <div
+                  className={`w-9 h-9 rounded-xl bg-black/60 border flex items-center justify-center transition-all duration-300 shadow-sm ${
+                    isDropdownOpen
+                      ? "border-capelton-green text-capelton-green bg-capelton-green/10"
+                      : "border-neutral-700 text-neutral-400 group-hover:text-white group-hover:border-neutral-500"
+                  }`}
+                >
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-300 ${
+                      isDropdownOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </div>
+              </div>
+            </button>
+
+            {/* Heavy-Duty Industrial Vault Selection Panel (Dropdown Popover) */}
+            <AnimatePresence>
+              {isDropdownOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                  transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                  style={{ backgroundColor: "#141416" }}
+                  className="absolute top-full mt-2.5 left-0 right-0 border-2 border-neutral-700 rounded-2xl shadow-[0_30px_70px_rgba(0,0,0,0.7)] p-3 z-50 overflow-hidden ring-1 ring-white/10"
+                >
+                  {/* Header bar of the panel */}
+                  <div className="flex items-center justify-between px-3 py-2.5 mb-2 rounded-xl bg-black/60 border border-neutral-800 text-[11px] font-mono text-neutral-300 uppercase tracking-wider">
+                    <span className="flex items-center gap-2 font-bold text-white">
+                      <span className="w-2 h-2 rounded-full bg-capelton-green shadow-[0_0_8px_#00b140]" />
+                      {t("LÍNEAS MODULARES EN OBRA", "ACTIVE ON-SITE MODULAR LINES")}
+                    </span>
+                    <span className="px-2 py-0.5 rounded-full bg-neutral-800 text-capelton-green font-bold border border-neutral-700 text-[10px]">
+                      {availableCategories.length} {t("LÍNEAS", "CATEGORIES")}
+                    </span>
+                  </div>
+
+                  {/* Category Options List */}
+                  <div className="flex flex-col gap-1.5 max-h-[390px] overflow-y-auto pr-1">
+                    {availableCategories.map((cat) => {
+                      const isActive = effectiveCategoryId === cat.id;
+                      const meta = CATEGORY_META[cat.id];
+                      const IconComp = meta?.icon || Building2;
+                      const catName = language === "en" ? (meta?.labelEn || cat.name) : (cat.name || meta?.labelEs);
+                      const catSpecs = meta ? (language === "en" ? meta.specs.en : meta.specs.es) : "";
+
+                      return (
+                        <button
+                          key={cat.id}
+                          type="button"
+                          onClick={() => {
+                            handleCategoryChange(cat.id);
+                            setIsDropdownOpen(false);
+                          }}
+                          className={`w-full flex items-center justify-between p-3 rounded-xl text-left transition-all duration-200 cursor-pointer border group ${
+                            isActive
+                              ? "bg-[#002a10] border-2 border-capelton-green text-white shadow-[0_0_20px_rgba(0,177,64,0.18)]"
+                              : "bg-[#1c1c20] hover:bg-[#26262c] border border-neutral-800 hover:border-neutral-600 text-white"
+                          }`}
+                        >
+                          <div className="flex items-center gap-3.5 min-w-0">
+                            <div
+                              className={`w-9 h-9 rounded-lg flex items-center justify-center border transition-colors shrink-0 ${
+                                isActive
+                                  ? "bg-capelton-green text-black border-capelton-green shadow-[0_0_12px_rgba(0,177,64,0.5)] font-bold"
+                                  : "bg-black/70 text-neutral-300 border-neutral-700 group-hover:text-capelton-green group-hover:border-capelton-green/60"
+                              }`}
+                            >
+                              <IconComp className="w-4 h-4" />
+                            </div>
+                            <div className="min-w-0">
+                              <span className={`text-sm sm:text-base font-bold transition-colors truncate block ${
+                                isActive ? "text-white font-extrabold" : "text-white group-hover:text-capelton-green"
+                              }`}>
+                                {catName}
+                              </span>
+                              <span className={`text-xs block mt-0.5 leading-snug truncate ${
+                                isActive ? "text-emerald-100 font-medium" : "text-neutral-300 group-hover:text-neutral-100"
+                              }`}>
+                                {catSpecs || ("tagline" in cat ? (cat as any).tagline : "")}
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Active Indicator */}
+                          <div className="flex items-center gap-2.5 pl-3 shrink-0">
+                            <span
+                              className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border ${
+                                isActive
+                                  ? "bg-capelton-green text-black border-capelton-green shadow-xs"
+                                  : "bg-black/50 text-neutral-300 border-neutral-700"
+                              }`}
+                            >
+                              {cat.modelsCount} mod
+                            </span>
+                            {isActive ? (
+                              <Check className="w-4 h-4 text-capelton-green stroke-[2.5]" />
+                            ) : (
+                              <div className="w-4 h-4 rounded-full border-2 border-neutral-600 group-hover:border-capelton-green transition-colors" />
+                            )}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </FadeIn>
 
@@ -434,7 +648,7 @@ export default function DuoSwitcher() {
                     onChange={(e) => setModelAId(e.target.value)}
                     className="w-full bg-white border border-black/12 rounded-full px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-black focus:outline-none focus:border-capelton-green transition-all shadow-2xs cursor-pointer"
                   >
-                    {categoryModels.map((m) => (
+                    {selectableModels.map((m) => (
                       <option key={m.slug} value={m.slug} className="text-black">
                         {getModelOptionLabel(m, language)}
                       </option>
@@ -442,55 +656,39 @@ export default function DuoSwitcher() {
                   </select>
                 </div>
 
-                <div className="relative w-full h-32 sm:h-44 mb-3 flex items-center justify-center">
-                  {modelA.images && modelA.images[0] ? (
+                <div className="relative w-full h-48 sm:h-60 lg:h-68 mb-3 flex items-center justify-center">
+                  {imagesA && imagesA[0] ? (
                     <Image
-                      src={modelA.images[0]}
+                      src={imagesA[0]}
                       alt={modelA.title}
                       fill
                       sizes="(max-width: 1024px) 50vw, 380px"
                       className="object-contain filter drop-shadow-[0_10px_16px_rgba(0,0,0,0.06)]"
                     />
-                  ) : modelA.blueprintUrl ? (
-                    <Image
-                      src={modelA.blueprintUrl}
-                      alt={modelA.title}
-                      fill
-                      sizes="(max-width: 1024px) 50vw, 380px"
-                      className="object-contain p-2 filter contrast-125"
-                    />
                   ) : (
                     <div className="w-full h-full max-w-[260px] rounded-2xl bg-black/[0.03] border border-black/8 flex flex-col items-center justify-center p-3 text-center">
                       <span className="text-sm font-bold text-black">{modelA.modelCode}</span>
                       <span className="text-[11px] text-[#86868b] mt-0.5">{modelA.dimensions}</span>
-                      <span className="text-[9px] font-semibold text-capelton-green bg-capelton-green/10 border border-capelton-green/20 px-2 py-0.5 rounded-full mt-2">
-                        {t("Ficha Técnica Disponible", "Spec Sheet Available")}
+                      <span className="text-[9px] font-semibold px-2 py-0.5 rounded-full mt-2 text-capelton-green bg-capelton-green/10 border border-capelton-green/20">
+                        {t("Ficha Técnica Oficial", "Official Spec Sheet")}
                       </span>
                     </div>
                   )}
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-black mb-0.5">
+                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-black mb-3">
                   {modelA.modelCode}
                 </h3>
-                <span className="text-[11px] font-semibold text-capelton-green mb-4 block">
-                  {language === "en" ? currentCategory?.nameEn || currentCategory?.name : currentCategory?.name}
-                </span>
 
-                <a
-                  href={`https://wa.me/525529640104?text=${encodeURIComponent(
-                    language === "en"
-                      ? `Hello, I want to quote model ${modelA.modelCode}`
-                      : `Hola, me interesa cotizar el modelo ${modelA.modelCode}`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackWhatsAppClick("ventas", `duo_quote_${modelA.modelCode}`)}
-                  className="w-full max-w-xs py-2.5 px-3 rounded-full bg-capelton-green hover:bg-capelton-darkgreen text-white font-bold text-xs text-center transition-all shadow-sm flex items-center justify-center gap-1.5"
-                >
-                  <MessageCircle className="w-3.5 h-3.5 fill-white" />
-                  <span>{t(`Cotizar ${modelA.modelCode}`, `Quote ${modelA.modelCode}`)}</span>
-                </a>
+                <div className="w-full max-w-xs mt-1">
+                  <Link
+                    href={`/modelos/${modelA.slug}`}
+                    className="w-full py-2.5 px-4 rounded-full bg-white hover:bg-black hover:text-white border border-black/15 text-black font-semibold text-xs sm:text-sm text-center transition-all shadow-2xs flex items-center justify-center gap-1.5 group/btn"
+                  >
+                    <span>{t("Ver detalles", "View details")}</span>
+                    <ArrowRight className="w-3.5 h-3.5 opacity-60 group-hover/btn:opacity-100 group-hover/btn:translate-x-0.5 transition-all" />
+                  </Link>
+                </div>
               </div>
 
               {/* Model B Card */}
@@ -504,7 +702,7 @@ export default function DuoSwitcher() {
                     onChange={(e) => setModelBId(e.target.value)}
                     className="w-full bg-white border border-black/12 rounded-full px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-black focus:outline-none focus:border-capelton-green transition-all shadow-2xs cursor-pointer"
                   >
-                    {categoryModels.map((m) => (
+                    {selectableModels.map((m) => (
                       <option key={m.slug} value={m.slug} className="text-black">
                         {getModelOptionLabel(m, language)}
                       </option>
@@ -512,295 +710,286 @@ export default function DuoSwitcher() {
                   </select>
                 </div>
 
-                <div className="relative w-full h-32 sm:h-44 mb-3 flex items-center justify-center">
-                  {modelB.images && modelB.images[0] ? (
+                <div className="relative w-full h-48 sm:h-60 lg:h-68 mb-3 flex items-center justify-center">
+                  {imagesB && imagesB[0] ? (
                     <Image
-                      src={modelB.images[0]}
+                      src={imagesB[0]}
                       alt={modelB.title}
                       fill
                       sizes="(max-width: 1024px) 50vw, 380px"
                       className="object-contain filter drop-shadow-[0_10px_16px_rgba(0,0,0,0.06)]"
                     />
-                  ) : modelB.blueprintUrl ? (
-                    <Image
-                      src={modelB.blueprintUrl}
-                      alt={modelB.title}
-                      fill
-                      sizes="(max-width: 1024px) 50vw, 380px"
-                      className="object-contain p-2 filter contrast-125"
-                    />
                   ) : (
                     <div className="w-full h-full max-w-[260px] rounded-2xl bg-black/[0.03] border border-black/8 flex flex-col items-center justify-center p-3 text-center">
                       <span className="text-sm font-bold text-black">{modelB.modelCode}</span>
                       <span className="text-[11px] text-[#86868b] mt-0.5">{modelB.dimensions}</span>
-                      <span className="text-[9px] font-semibold text-capelton-green bg-capelton-green/10 border border-capelton-green/20 px-2 py-0.5 rounded-full mt-2">
-                        {t("Ficha Técnica Disponible", "Spec Sheet Available")}
+                      <span className="text-[9px] font-semibold px-2 py-0.5 rounded-full mt-2 text-capelton-green bg-capelton-green/10 border border-capelton-green/20">
+                        {t("Ficha Técnica Oficial", "Official Spec Sheet")}
                       </span>
                     </div>
                   )}
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-black mb-0.5">
+                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-black mb-3">
                   {modelB.modelCode}
                 </h3>
-                <span className="text-[11px] font-semibold text-capelton-green mb-4 block">
-                  {language === "en" ? currentCategory?.nameEn || currentCategory?.name : currentCategory?.name}
-                </span>
 
-                <a
-                  href={`https://wa.me/525529640104?text=${encodeURIComponent(
-                    language === "en"
-                      ? `Hello, I want to quote model ${modelB.modelCode}`
-                      : `Hola, me interesa cotizar el modelo ${modelB.modelCode}`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackWhatsAppClick("ventas", `duo_quote_${modelB.modelCode}`)}
-                  className="w-full max-w-xs py-2.5 px-3 rounded-full bg-capelton-green hover:bg-capelton-darkgreen text-white font-bold text-xs text-center transition-all shadow-sm flex items-center justify-center gap-1.5"
-                >
-                  <MessageCircle className="w-3.5 h-3.5 fill-white" />
-                  <span>{t(`Cotizar ${modelB.modelCode}`, `Quote ${modelB.modelCode}`)}</span>
-                </a>
+                <div className="w-full max-w-xs mt-1">
+                  <Link
+                    href={`/modelos/${modelB.slug}`}
+                    className="w-full py-2.5 px-4 rounded-full bg-white hover:bg-black hover:text-white border border-black/15 text-black font-semibold text-xs sm:text-sm text-center transition-all shadow-2xs flex items-center justify-center gap-1.5 group/btn"
+                  >
+                    <span>{t("Ver detalles", "View details")}</span>
+                    <ArrowRight className="w-3.5 h-3.5 opacity-60 group-hover/btn:opacity-100 group-hover/btn:translate-x-0.5 transition-all" />
+                  </Link>
+                </div>
               </div>
             </div>
 
-            {/* Comprehensive Side-by-Side Comparison Matrix */}
+            {/* Comparison Matrix: Independent Weight and Capacity Rows */}
             <div className="mt-6 bg-white rounded-2xl sm:rounded-3xl border border-black/8 overflow-hidden shadow-xs divide-y divide-black/5 text-xs sm:text-sm">
-              {/* Row 1: Dimensiones */}
+              {/* Fila 1: Dimensiones generales */}
               <div className="py-3.5 px-4 sm:px-6">
                 <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-[#86868b] block text-center mb-1">
-                  {t("Dimensiones (Largo × Ancho × Alto)", "Dimensions (Length × Width × Height)")}
+                  {t("Dimensiones Generales (Largo × Ancho × Alto)", "General Dimensions (Length × Width × Height)")}
                 </span>
                 <div className="grid grid-cols-2 gap-4 sm:gap-8 text-center">
-                  <span className="text-sm sm:text-base font-bold text-black">{modelA.dimensions}</span>
-                  <span className="text-sm sm:text-base font-bold text-black">{modelB.dimensions}</span>
-                </div>
-              </div>
-
-              {/* Row 2: Aforo y Capacidad */}
-              <div className="py-3.5 px-4 sm:px-6 bg-[#fbfbfd]">
-                <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-[#86868b] block text-center mb-1">
-                  {t("Capacidad sugerida de personal", "Suggested Personnel Capacity")}
-                </span>
-                <div className="grid grid-cols-2 gap-4 sm:gap-8 text-center">
-                  <span className="text-sm sm:text-base font-bold text-capelton-green">{modelA.peopleCapacity}</span>
-                  <span className="text-sm sm:text-base font-bold text-capelton-green">{modelB.peopleCapacity}</span>
-                </div>
-              </div>
-
-              {/* Row 3: Plano de Distribución Interior (Planta) */}
-              <div className="py-4 px-4 sm:px-6">
-                <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-[#86868b] block text-center mb-2">
-                  {t("Plano de Distribución Interior (Planta)", "Interior Floor Plan")}
-                </span>
-                <div className="grid grid-cols-2 gap-4 sm:gap-8 items-center">
-                  <div className="relative w-full h-24 sm:h-32 bg-[#f5f5f7] rounded-xl p-2 flex items-center justify-center border border-black/5">
-                    {plantaA ? (
-                      <Image
-                        src={plantaA}
-                        alt={`Planta ${modelA.modelCode}`}
-                        fill
-                        sizes="(max-width: 768px) 50vw, 240px"
-                        className="object-contain p-1"
-                      />
-                    ) : (
-                      <span className="text-[11px] text-[#86868b]">{t("Planta en ficha técnica", "Floor plan in spec sheet")}</span>
-                    )}
-                  </div>
-                  <div className="relative w-full h-24 sm:h-32 bg-[#f5f5f7] rounded-xl p-2 flex items-center justify-center border border-black/5">
-                    {plantaB ? (
-                      <Image
-                        src={plantaB}
-                        alt={`Planta ${modelB.modelCode}`}
-                        fill
-                        sizes="(max-width: 768px) 50vw, 240px"
-                        className="object-contain p-1"
-                      />
-                    ) : (
-                      <span className="text-[11px] text-[#86868b]">{t("Planta en ficha técnica", "Floor plan in spec sheet")}</span>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Row 4: Perspectiva Interior */}
-              {(interiorA || interiorB) && (
-                <div className="py-4 px-4 sm:px-6 bg-[#fbfbfd]">
-                  <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-[#86868b] block text-center mb-2">
-                    {t("Perspectiva de Interiores", "Interior Perspective")}
+                  <span className="text-sm sm:text-base font-bold text-black">
+                    {isModelAReview ? t("En revisión técnica", "Specs in review") : modelA.dimensions}
                   </span>
-                  <div className="grid grid-cols-2 gap-4 sm:gap-8 items-center">
-                    <div className="relative w-full h-24 sm:h-32 bg-white rounded-xl p-1 flex items-center justify-center border border-black/5 overflow-hidden">
-                      {interiorA ? (
-                        <Image
-                          src={interiorA}
-                          alt={`Interior ${modelA.modelCode}`}
-                          fill
-                          sizes="(max-width: 768px) 50vw, 240px"
-                          className="object-contain"
-                        />
-                      ) : (
-                        <span className="text-[11px] text-[#86868b]">{t("Disponible", "Available")}</span>
-                      )}
-                    </div>
-                    <div className="relative w-full h-24 sm:h-32 bg-white rounded-xl p-1 flex items-center justify-center border border-black/5 overflow-hidden">
-                      {interiorB ? (
-                        <Image
-                          src={interiorB}
-                          alt={`Interior ${modelB.modelCode}`}
-                          fill
-                          sizes="(max-width: 768px) 50vw, 240px"
-                          className="object-contain"
-                        />
-                      ) : (
-                        <span className="text-[11px] text-[#86868b]">{t("Disponible", "Available")}</span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Row 5: Diferencial y Ventaja del Modelo (¿Por qué elegir uno sobre el otro?) */}
-              <div className="py-3.5 px-4 sm:px-6">
-                <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-[#86868b] block text-center mb-1">
-                  {t("¿Por qué elegir esta unidad?", "Why choose this unit?")}
-                </span>
-                <div className="grid grid-cols-2 gap-4 sm:gap-8 text-center sm:text-left">
-                  <div className="bg-[#f5f5f7] p-3 rounded-xl border border-black/5">
-                    <span className="text-[11px] font-bold text-black block mb-0.5">
-                      {modelA.modelCode}
-                    </span>
-                    <p className="text-[11px] text-[#515154] leading-relaxed">
-                      {modelAProfile
-                        ? language === "en"
-                          ? modelAProfile.diffEn
-                          : modelAProfile.diffEs
-                        : modelA.tagline}
-                    </p>
-                  </div>
-                  <div className="bg-[#f5f5f7] p-3 rounded-xl border border-black/5">
-                    <span className="text-[11px] font-bold text-black block mb-0.5">
-                      {modelB.modelCode}
-                    </span>
-                    <p className="text-[11px] text-[#515154] leading-relaxed">
-                      {modelBProfile
-                        ? language === "en"
-                          ? modelBProfile.diffEn
-                          : modelBProfile.diffEs
-                        : modelB.tagline}
-                    </p>
-                  </div>
+                  <span className="text-sm sm:text-base font-bold text-black">
+                    {isModelBReview ? t("En revisión técnica", "Specs in review") : modelB.dimensions}
+                  </span>
                 </div>
               </div>
 
-              {/* Row 6: Recomendación Operativa */}
+              {/* Fila 2: Capacidad de personal (Aforo) */}
               <div className="py-3.5 px-4 sm:px-6 bg-[#fbfbfd]">
                 <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-[#86868b] block text-center mb-1">
-                  {t("Recomendación de Aplicación Operativa", "Operational Recommendation")}
-                </span>
-                <div className="grid grid-cols-2 gap-4 sm:gap-8 text-center sm:text-left">
-                  <div className="flex items-start gap-2">
-                    <Compass className="w-4 h-4 text-capelton-green shrink-0 mt-0.5" />
-                    <span className="text-xs text-[#1d1d1f] font-medium leading-relaxed">
-                      {modelAProfile
-                        ? language === "en"
-                          ? modelAProfile.recomEn
-                          : modelAProfile.recomEs
-                        : t("Apto para operaciones en campo.", "Suitable for field operations.")}
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <Compass className="w-4 h-4 text-capelton-green shrink-0 mt-0.5" />
-                    <span className="text-xs text-[#1d1d1f] font-medium leading-relaxed">
-                      {modelBProfile
-                        ? language === "en"
-                          ? modelBProfile.recomEn
-                          : modelBProfile.recomEs
-                        : t("Apto para operaciones en campo.", "Suitable for field operations.")}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Row 7: Estructura, Peso y Capacidad de Carga */}
-              <div className="py-3.5 px-4 sm:px-6">
-                <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-[#86868b] block text-center mb-1">
-                  {t("Peso y capacidad de carga", "Weight & Load Capacity")}
+                  {t("Capacidad de personal (Aforo)", "Personnel Capacity (Occupancy)")}
                 </span>
                 <div className="grid grid-cols-2 gap-4 sm:gap-8 text-center">
-                  <div>
-                    <span className="font-bold text-black block">{modelA.weight}</span>
-                    <span className="text-[11px] text-[#86868b] mt-0.5 block">
-                      {t("Carga máx:", "Max load:")} {modelA.loadCapacity}
-                    </span>
+                  <span className="text-sm sm:text-base font-bold text-capelton-green">
+                    {isModelAReview ? t("Por confirmar", "Pending") : formatPeopleCapacity(modelA.peopleCapacity, language)}
+                  </span>
+                  <span className="text-sm sm:text-base font-bold text-capelton-green">
+                    {isModelBReview ? t("Por confirmar", "Pending") : formatPeopleCapacity(modelB.peopleCapacity, language)}
+                  </span>
+                </div>
+              </div>
+
+              {/* Fila 3: Peso del remolque (Tara) - Fila Independiente */}
+              <div className="py-3.5 px-4 sm:px-6">
+                <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-[#86868b] block text-center mb-1">
+                  {t("Peso del remolque (Tara)", "Trailer Tare Weight")}
+                </span>
+                <div className="grid grid-cols-2 gap-4 sm:gap-8 text-center">
+                  <span className="text-sm sm:text-base font-bold text-black">
+                    {isModelAReview ? t("En revisión técnica", "Specs in review") : formatWeight(modelA.weight, language)}
+                  </span>
+                  <span className="text-sm sm:text-base font-bold text-black">
+                    {isModelBReview ? t("En revisión técnica", "Specs in review") : formatWeight(modelB.weight, language)}
+                  </span>
+                </div>
+              </div>
+
+              {/* Fila 4: Capacidad de carga máxima - Fila Independiente */}
+              <div className="py-3.5 px-4 sm:px-6 bg-[#fbfbfd]">
+                <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-[#86868b] block text-center mb-1">
+                  {t("Capacidad de carga máxima", "Maximum Load Capacity")}
+                </span>
+                <div className="grid grid-cols-2 gap-4 sm:gap-8 text-center">
+                  <span className="text-sm sm:text-base font-bold text-black">
+                    {isModelAReview ? t("En revisión técnica", "Specs in review") : formatLoadCapacity(modelA.loadCapacity, language)}
+                  </span>
+                  <span className="text-sm sm:text-base font-bold text-black">
+                    {isModelBReview ? t("En revisión técnica", "Specs in review") : formatLoadCapacity(modelB.loadCapacity, language)}
+                  </span>
+                </div>
+              </div>
+
+              {/* Fila 5: Plano de Distribución Interior (Planta) */}
+              <div className="py-6 px-4 sm:px-6">
+                <div className="text-center mb-3">
+                  <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-[#86868b] block">
+                    {t("Plano de Distribución Interior (Planta Arquitectónica)", "Interior Architectural Floor Plan")}
+                  </span>
+                  <span className="text-[10px] text-[#6e6e73]">
+                    {t("Distribución oficial a escala para revisión de ingeniería y espacio en sitio", "Official scaled layout for site layout and engineering review")}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-4 sm:gap-8 items-stretch">
+                  {/* Planta Model A */}
+                  <div
+                    onClick={() => {
+                      if (plantaA && !isModelAReview) {
+                        setLightboxImage({
+                          src: plantaA,
+                          title: `${t("Plano Arquitectónico", "Floor Plan")} · ${modelA.modelCode}`,
+                          subtitle: `${modelA.dimensions} · ${t("Distribución de planta oficial a escala", "Official scaled floor distribution")}`,
+                        });
+                      }
+                    }}
+                    className={`relative w-full min-h-[260px] sm:min-h-[320px] lg:min-h-[380px] bg-white rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-between border border-black/10 shadow-2xs group/plan ${
+                      plantaA && !isModelAReview ? "cursor-pointer hover:border-capelton-green/50 hover:shadow-md transition-all" : ""
+                    }`}
+                  >
+                    {plantaA && !isModelAReview && (
+                      <div className="absolute top-3 right-3 opacity-0 group-hover/plan:opacity-100 transition-opacity bg-black/80 text-white px-2.5 py-1 rounded-full text-[10px] font-semibold flex items-center gap-1.5 shadow-md z-10 pointer-events-none">
+                        <Maximize2 className="w-3 h-3 text-capelton-green" />
+                        <span>{t("Ampliar", "Expand")}</span>
+                      </div>
+                    )}
+                    {isModelAReview ? (
+                      <div className="text-center p-4 my-auto">
+                        <FileText className="w-8 h-8 text-amber-600 mx-auto mb-2 opacity-80" />
+                        <span className="text-xs font-semibold text-black block mb-1">
+                          {t("Plano en proceso de validación", "Floor plan in review")}
+                        </span>
+                        <span className="text-[10px] text-[#86868b] block max-w-[200px] mx-auto">
+                          {t("Distribución y cotas en revisión por ingeniería", "Layout under technical review")}
+                        </span>
+                      </div>
+                    ) : plantaA ? (
+                      <div className="relative w-full h-56 sm:h-72 lg:h-84 flex items-center justify-center my-auto px-1 sm:px-2">
+                        <Image
+                          src={plantaA}
+                          alt={`Plano ${modelA.modelCode}`}
+                          fill
+                          sizes="(max-width: 1024px) 50vw, 550px"
+                          className="object-contain filter contrast-110 drop-shadow-xs group-hover/plan:scale-105 transition-transform duration-300"
+                        />
+                      </div>
+                    ) : (
+                      <div className="text-center p-4 my-auto">
+                        <FileText className="w-8 h-8 text-capelton-green mx-auto mb-2 opacity-80" />
+                        <span className="text-xs font-semibold text-black block mb-1">
+                          {t("Plano detallado en ficha técnica", "Detailed plan in spec sheet")}
+                        </span>
+                        <span className="text-[10px] text-[#86868b] block max-w-[200px] mx-auto">
+                          {t("Consulta la distribución arquitectónica oficial en la ficha del modelo", "See official architectural layout in model page")}
+                        </span>
+                      </div>
+                    )}
+                    <div className="mt-2 pt-2 border-t border-black/5 w-full flex items-center justify-between text-[11px] text-[#86868b]">
+                      <span className="font-mono text-[10px] uppercase font-semibold text-black">{modelA.modelCode}</span>
+                      <span className={`text-[10px] font-semibold ${isModelAReview ? "text-amber-700" : "text-capelton-green"}`}>
+                        {isModelAReview ? t("En revisión", "In review") : t("Planta confirmada", "Confirmed layout")}
+                      </span>
+                    </div>
                   </div>
-                  <div>
-                    <span className="font-bold text-black block">{modelB.weight}</span>
-                    <span className="text-[11px] text-[#86868b] mt-0.5 block">
-                      {t("Carga máx:", "Max load:")} {modelB.loadCapacity}
-                    </span>
+
+                  {/* Planta Model B */}
+                  <div
+                    onClick={() => {
+                      if (plantaB && !isModelBReview) {
+                        setLightboxImage({
+                          src: plantaB,
+                          title: `${t("Plano Arquitectónico", "Floor Plan")} · ${modelB.modelCode}`,
+                          subtitle: `${modelB.dimensions} · ${t("Distribución de planta oficial a escala", "Official scaled floor distribution")}`,
+                        });
+                      }
+                    }}
+                    className={`relative w-full min-h-[260px] sm:min-h-[320px] lg:min-h-[380px] bg-white rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-between border border-black/10 shadow-2xs group/plan ${
+                      plantaB && !isModelBReview ? "cursor-pointer hover:border-capelton-green/50 hover:shadow-md transition-all" : ""
+                    }`}
+                  >
+                    {plantaB && !isModelBReview && (
+                      <div className="absolute top-3 right-3 opacity-0 group-hover/plan:opacity-100 transition-opacity bg-black/80 text-white px-2.5 py-1 rounded-full text-[10px] font-semibold flex items-center gap-1.5 shadow-md z-10 pointer-events-none">
+                        <Maximize2 className="w-3 h-3 text-capelton-green" />
+                        <span>{t("Ampliar", "Expand")}</span>
+                      </div>
+                    )}
+                    {isModelBReview ? (
+                      <div className="text-center p-4 my-auto">
+                        <FileText className="w-8 h-8 text-amber-600 mx-auto mb-2 opacity-80" />
+                        <span className="text-xs font-semibold text-black block mb-1">
+                          {t("Plano en proceso de validación", "Floor plan in review")}
+                        </span>
+                        <span className="text-[10px] text-[#86868b] block max-w-[200px] mx-auto">
+                          {t("Distribución y cotas en revisión por ingeniería", "Layout under technical review")}
+                        </span>
+                      </div>
+                    ) : plantaB ? (
+                      <div className="relative w-full h-56 sm:h-72 lg:h-84 flex items-center justify-center my-auto px-1 sm:px-2">
+                        <Image
+                          src={plantaB}
+                          alt={`Plano ${modelB.modelCode}`}
+                          fill
+                          sizes="(max-width: 1024px) 50vw, 550px"
+                          className="object-contain filter contrast-110 drop-shadow-xs group-hover/plan:scale-105 transition-transform duration-300"
+                        />
+                      </div>
+                    ) : (
+                      <div className="text-center p-4 my-auto">
+                        <FileText className="w-8 h-8 text-capelton-green mx-auto mb-2 opacity-80" />
+                        <span className="text-xs font-semibold text-black block mb-1">
+                          {t("Plano detallado en ficha técnica", "Detailed plan in spec sheet")}
+                        </span>
+                        <span className="text-[10px] text-[#86868b] block max-w-[200px] mx-auto">
+                          {t("Consulta la distribución arquitectónica oficial en la ficha del modelo", "See official architectural layout in model page")}
+                        </span>
+                      </div>
+                    )}
+                    <div className="mt-2 pt-2 border-t border-black/5 w-full flex items-center justify-between text-[11px] text-[#86868b]">
+                      <span className="font-mono text-[10px] uppercase font-semibold text-black">{modelB.modelCode}</span>
+                      <span className={`text-[10px] font-semibold ${isModelBReview ? "text-amber-700" : "text-capelton-green"}`}>
+                        {isModelBReview ? t("En revisión", "In review") : t("Planta confirmada", "Confirmed layout")}
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* Row 8: Equipamiento de Serie */}
-              <div className="py-3.5 px-4 sm:px-6 bg-[#fbfbfd]">
-                <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-[#86868b] block text-center mb-2">
-                  {t("Equipamiento base", "Standard Equipment")}
+              {/* Fila 6: Equipamiento base de serie */}
+              <div className="py-5 px-4 sm:px-6 bg-[#fbfbfd]">
+                <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-[#86868b] block text-center mb-3">
+                  {t("Equipamiento base de serie", "Standard Equipment")}
                 </span>
                 <div className="grid grid-cols-2 gap-4 sm:gap-8">
-                  <ul className="space-y-1.5 max-w-xs mx-auto text-left">
+                  <ul className="space-y-2 max-w-xs mx-auto text-left">
                     {cleanDuoFeatures(modelA.features, language).map((f, i) => (
-                      <li key={i} className="flex items-start gap-1.5 text-xs text-[#434344]">
+                      <li key={i} className="flex items-start gap-2 text-xs text-[#333336]">
                         <Check className="w-3.5 h-3.5 text-capelton-green shrink-0 mt-0.5" />
-                        <span className="leading-tight">{f}</span>
+                        <span className="leading-snug">{f}</span>
                       </li>
                     ))}
                   </ul>
 
-                  <ul className="space-y-1.5 max-w-xs mx-auto text-left">
+                  <ul className="space-y-2 max-w-xs mx-auto text-left">
                     {cleanDuoFeatures(modelB.features, language).map((f, i) => (
-                      <li key={i} className="flex items-start gap-1.5 text-xs text-[#434344]">
+                      <li key={i} className="flex items-start gap-2 text-xs text-[#333336]">
                         <Check className="w-3.5 h-3.5 text-capelton-green shrink-0 mt-0.5" />
-                        <span className="leading-tight">{f}</span>
+                        <span className="leading-snug">{f}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
               </div>
 
-              {/* Row 9: Ficha Técnica PDF */}
-              <div className="py-3 px-4 sm:px-6">
-                <div className="grid grid-cols-2 gap-4 sm:gap-8 text-center">
-                  <div>
-                    {modelA.technicalSheetUrl ? (
-                      <a
-                        href={modelA.technicalSheetUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0066cc] hover:underline"
-                      >
-                        <FileText className="w-3.5 h-3.5" />
-                        <span>{t("Descargar ficha PDF", "Download PDF Sheet")}</span>
-                      </a>
-                    ) : (
-                      <span className="text-xs text-[#86868b]">{t("Disponible bajo solicitud", "Available upon request")}</span>
-                    )}
+              {/* Fila 7: Enlace directo a la página específica de cada modelo */}
+              <div className="py-4 px-4 sm:px-6">
+                <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-[#86868b] block text-center mb-2.5">
+                  {t("Página del Modelo", "Model Page")}
+                </span>
+                <div className="grid grid-cols-2 gap-4 sm:gap-8 text-center items-center">
+                  <div className="flex flex-col items-center">
+                    <Link
+                      href={`/modelos/${modelA.slug}`}
+                      className="inline-flex items-center gap-1.5 py-2 px-3.5 sm:px-4 rounded-full bg-white hover:bg-black hover:text-white border border-black/15 text-xs sm:text-sm font-semibold text-black transition-all shadow-2xs group/btn"
+                    >
+                      <span>{t("Ver detalles", "View details")}</span>
+                      <ArrowRight className="w-3.5 h-3.5 opacity-60 group-hover/btn:opacity-100 group-hover/btn:translate-x-0.5 transition-all" />
+                    </Link>
                   </div>
-                  <div>
-                    {modelB.technicalSheetUrl ? (
-                      <a
-                        href={modelB.technicalSheetUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0066cc] hover:underline"
-                      >
-                        <FileText className="w-3.5 h-3.5" />
-                        <span>{t("Descargar ficha PDF", "Download PDF Sheet")}</span>
-                      </a>
-                    ) : (
-                      <span className="text-xs text-[#86868b]">{t("Disponible bajo solicitud", "Available upon request")}</span>
-                    )}
+                  <div className="flex flex-col items-center">
+                    <Link
+                      href={`/modelos/${modelB.slug}`}
+                      className="inline-flex items-center gap-1.5 py-2 px-3.5 sm:px-4 rounded-full bg-white hover:bg-black hover:text-white border border-black/15 text-xs sm:text-sm font-semibold text-black transition-all shadow-2xs group/btn"
+                    >
+                      <span>{t("Ver detalles", "View details")}</span>
+                      <ArrowRight className="w-3.5 h-3.5 opacity-60 group-hover/btn:opacity-100 group-hover/btn:translate-x-0.5 transition-all" />
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -808,6 +997,49 @@ export default function DuoSwitcher() {
           </div>
         </FadeIn>
       </div>
+      {/* Lightbox Modal for Architectural Floor Plans */}
+      {lightboxImage && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 animate-in fade-in duration-200"
+          onClick={() => setLightboxImage(null)}
+        >
+          <div
+            className="relative max-w-5xl w-full bg-white rounded-3xl p-5 sm:p-7 shadow-2xl border border-black/10 flex flex-col items-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-full flex items-center justify-between pb-4 border-b border-black/10 mb-4">
+              <div>
+                <h4 className="text-lg sm:text-xl font-bold text-black">{lightboxImage.title}</h4>
+                {lightboxImage.subtitle && (
+                  <p className="text-xs text-[#86868b] mt-0.5">{lightboxImage.subtitle}</p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxImage(null)}
+                className="w-9 h-9 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center text-black transition-colors cursor-pointer"
+                aria-label="Cerrar vista ampliada"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="relative w-full h-[55vh] sm:h-[65vh] flex items-center justify-center bg-black/[0.02] rounded-2xl p-4">
+              <Image
+                src={lightboxImage.src}
+                alt={lightboxImage.title}
+                fill
+                sizes="(max-width: 1280px) 90vw, 1200px"
+                className="object-contain filter contrast-110 drop-shadow-md"
+              />
+            </div>
+            <div className="mt-4 text-center">
+              <span className="text-[11px] text-[#86868b] tracking-wider uppercase font-medium">
+                {t("Distribución oficial a escala para revisión técnica", "Official scaled architectural layout for technical review")}
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

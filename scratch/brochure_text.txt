@@ -1,0 +1,315 @@
+=== PAGE 1 ===
+12.00
+0.60
+1.00
+BAÑO
+0.70
+1.00
+BAÑO
+0.70
+0.60
+0.60
+AREA COMÚN
+
+
+=== PAGE 2 ===
+¿QUIÉNES SOMOS?
+Líderes en soluciones móviles innovadoras
+Somos una empresa 100% mexicana, pionera en el 
+diseño y fabricación de oﬁcinas móviles de alto rendi-
+miento. Con 10 años de experiencia en el mercado, nos 
+hemos consolidado como referente en la industria, 
+destacando por nuestra calidad excepcional, diseño 
+funcional, personalización a medida y servicio al 
+cliente eﬁciente.
+Nuestros productos están pensados para quedarse, 
+combinando durabilidad, versatilidad y practicidad 
+para adaptarse a cualquier entorno. Y a sea en venta o 
+renta, ofrecemos soluciones móviles que se ajustan a 
+tus necesidades, garantizando ﬂexibilidad y conﬁanza 
+en cada proyecto.
+En Capelton de México, innovamos para superar tus 
+expectativas.
+Acceso
+1.80
+0.60
+Minisplit 1 T.
+solo frio
+
+
+=== PAGE 3 ===
+NUESTROS
+SERVICIOS
+VENTA
+Ofrecemos unidades móviles de alta calidad, fabricadas 
+con los mejores materiales y acabados premium, listas 
+para uso inmediato. Contamos con un amplio catálogo 
+adaptable a diversas necesidades, y realizamos envíos 
+a todo México con la garantía de que recibirás un pro-
+ducto resistente, funcional y duradero, sin importar tu 
+ubicación.
+RENTA
+Soluciones ﬂexibles para proyectos temporales, even-
+tos o necesidades especíﬁcas. Rentamos espacios ver-
+sátiles que se ajustan a distintos usos. Con alta disponi-
+bilidad de unidades y cobertura nacional, garantizamos 
+un servicio ágil y conﬁable cuando más lo necesitas.
+
+
+=== PAGE 4 ===
+PRODUCTOS
+
+
+=== PAGE 5 ===
+OFICINAS
+MÓVILES
+Oﬁcinas móviles diseñadas para adaptarse a tu proyecto 
+y a cualquier entorno, combinando comodidad, funcio-
+nalidad y acabados de alto nivel.
+
+
+=== PAGE 6 ===
+BAÑOS
+MÓVILES
+Espacios de higiene listos para ser trasladados, instala-
+dos y usados en cualquier punto de trabajo.
+
+
+=== PAGE 7 ===
+DORMITORIOS
+MÓVILES
+Comodidad y funcionalidad en un solo espacio, diseñado 
+para que tu equipo recupere energía, Porque el descanso 
+también es parte del trabajo bien hecho.
+
+
+=== PAGE 8 ===
+CASETAS
+MÓVILES
+Espacios de trabajo diseñados para moverse contigo, 
+equipados con todo lo esencial: desde climatización 
+hasta iluminación eﬁciente.
+
+
+=== PAGE 9 ===
+COMEDORES
+MÓVILES
+Donde el trabajo se mueve, también lo hace el comedor: 
+espacios higiénicos, cómodos y hechos para durar.
+
+
+=== PAGE 10 ===
+CONTENEDORES
+MÓVILES
+Combinan versatilidad, resistencia y funcionalidad, listos 
+para operar en cualquier entorno.
+
+
+=== PAGE 11 ===
+CONSULTORIOS
+MÓVILES
+La Atención Médica necesita unidades móviles con los 
+mejores materiales y acabados; tecnología, diseño
+y versatilidad eﬁciente en campo.
+
+
+=== PAGE 12 ===
+PROYECTOS
+ESPECIALES
+Transformamos ideas en espacios funcionales y únicos. 
+Trabajamos contigo desde el diseño hasta la fabricación, 
+creando soluciones personalizadas que se adaptan a tus 
+requerimientos exactos: dimensiones, distribución, mobi-
+liario y acabados.
+Cada proyecto es una colaboración. Nos especializamos 
+en entender tus necesidades para entregarte no solo un 
+producto, sino la respuesta ideal a tus desafíos de espacio.
+
+
+=== PAGE 13 ===
+UNIDADES
+DESMONTABLES
+La solución perfecta para espacios semiﬁjos con la versa-
+tilidad de lo móvil. Estas unidades se instalan directa-
+mente en terreno, ofreciendo mayor estabilidad que los 
+modelos remolcables. Ideales cuando necesitas una insta-
+lación más permanente sin perder ﬂexibilidad.
+Cualquier modelo de nuestro catálogo puede adaptarse 
+a esta versión, permitiéndote personalizar el espacio 
+según los requerimientos exactos de tu proyecto.
+
+
+=== PAGE 14 ===
+ESPACIOS
+MODULARES
+Diseñamos y fabricamos estos espacios ensamblando dos 
+o más equipos para crear áreas más amplias y funciona-
+les. Gracias a esta ﬂexibilidad, podemos adaptar cada pro-
+yecto a necesidades especíﬁcas, permitiendo práctica-
+mente cualquier conﬁguración.
+Esta solución modular ofrece múltiples ventajas, como 
+una distribución optimizada del espacio, mayor aforo y 
+un entorno más cómodo y eﬁciente.
+
+
+=== PAGE 15 ===
+EQUIPO Y
+MOBILIARIO
+Todas las unidades cuentan con mobiliario de línea según 
+la distribución de cada modelo; ademas ofrecemos la 
+opción de conﬁgurar el espacio con mobiliario adicional 
+según las exigencias de cada proyecto.
+Tambien contamos con un servicio especializado de 
+diseño y fabricación de mobiliario a medida, desarrollan-
+do en conjunto con nuestros clientes, asegurando que 
+cada proyecto tenga la distribución y los elementos nece-
+sarios para su optima operación.
+
+
+=== PAGE 16 ===
+ACABADOS Y
+MATERIALES
+
+
+=== PAGE 17 ===
+ACABADOS
+EXTERIORES
+MUROS
+Lámina Printro
+Blanco Brillante
+CHASIS
+Acero con Pintura
+Automotriz
+VENTANAS
+Ventanas de
+Cristal de 6mm.
+ESCALERA
+Lámina de Acero
+Antiderrapante color Negro
+
+
+=== PAGE 18 ===
+ACABADOS
+INTERIORES
+MUROS
+Lámina Printro
+Blanco Brillante
+PISOS
+Piso Láminado SPC
+Aleación de Minerales con PVC
+MESAS
+MDF Melanina de 15mm
+Color Negro
+TECHO
+Plafón Reticulado de Yeso
+con Aislante Térmico Oculto
+
+
+=== PAGE 19 ===
+MUROS
+•INGÍFUGO
+•AISLANTE TÉRMICO
+•AISLANTE ACÚSTICO
+•RESISTENTE AL AGUA
+
+
+=== PAGE 20 ===
+ANATOMÍA
+Nuestros equipos se fabrican con estructura de acero 
+de alta resistencia y muros de panel sandwich de 3" 
+con cubierta de lámina acerada y pintura al horno. In-
+cluyen pisos antideslizantes resistentes al agua, ilu-
+minación LED, climatización y equipamiento adaptable: 
+desde mesas de trabajo hasta cocinas, sanitarios o 
+áreas de descanso.
+Cada unidad integra durabilidad, confort y funcionali-
+dad en un solo espacio, ofreciendo soluciones inteli-
+gentes para cualquier necesidad.
+
+
+=== PAGE 21 ===
+ROTULACIÓN Y
+PERSONALIZACIÓN
+Donde su identidad se hace operativa, hemos aprendido 
+que sus espacios móviles son la primera línea de su 
+identidad operativa. Nuestra ingeniería de rotulación in-
+dustrial trasciende lo decorativo, plasmamos su ADN cor-
+porativo con estrategia - interiores y exteriores - me-
+diante impresión de resistencia extrema. Tecnología que 
+soporta cualquier entornomientras comunica su autoridad 
+de marca.
+Espacios que operan como Branding que trabaja 24/7 en 
+entornos críticos reforzando tu marca, lo que signiﬁca 
+valor reforzado en cada despliegue.
+
+=== PAGE 22 ===
+NUESTRAS
+SOLUCIONES
+MÓVILES
+DESPLEGADAS EN 
+TODO EL
+TERRITORIO 
+NACIONAL.
+NO CONOCE LÍMITES
+
+
+=== PAGE 23 ===
+MANTENIMIENTO Y
+GARANTÍA
+Operaciones sin interrupciones, respaldadas por hechos, 
+nuestra garantía es un compromiso táctico: cubrimos 100% 
+defectos de estructura, materiales y acabados bajo condi-
+ciones operativas reales. No solo reparamos, prevenimos.
+Servicio de mantenimiento proactivo:
+Protocolos de inspección industrial que alargan el ciclo 
+vital de sus unidades, asegurando disponibilidad perma-
+nente donde más la necesita.
+
+
+=== PAGE 24 ===
+MED EVOLUTION:
+Consultorios Especializados
+CAMPAMENTO CFE COMPLETO:
+Reactivación de Presa Hidroeléctrica.
+PODER JUDICIAL EDOMÉX:
+Juzgados Itinerantes.
+SERVICIO MICHELIN:
+Proyecto Especial
+SECRETARÍA DE SALUD EDOMÉX:
+Unidad Móvil de Mastografía
+LIVERPOOL CAR CENTER:
+Ediﬁcio Modular
+
+
+=== PAGE 25 ===
+NUESTROS
+CLIENTES
+La información contenida en este documento es proporcionada por capital de 
+México, con ﬁnes informativos y de orientación general. Nos esforzamos por garanti-
+zar que los datos presentados sean precisos y estén actualizados al momento de su 
+publicación. Sin embargo, capital de México, no asume ninguna responsabilidad por 
+posibles errores, omisiones o interpretaciones derivadas del uso de esta informa-
+ción, asimismo nos reservamos el derecho de modiﬁcar, actualizar o eliminar en cual-
+quier momento, y sin previo aviso cualquier parte del contenido de este documento, 
+incluyendo especiﬁcaciones descripciones y otros detalles relevantes. Las imágenes 
+y fotografías presentadas tienen un propósito meramente ilustrativo y pueden no 
+corresponder con exactitud a los productos o servicios ﬁnales. Estas pueden ser mo-
+diﬁcadas, sin previo aviso con el objetivo de mejorar la calidad y funcionalidad de 
+nuestros productos. Para obtener información más detallada o actualizada, le reco-
+mendamos ponerse en contacto con nuestro equipo de atención al cliente.
+
+
+=== PAGE 26 ===
+EXPERIENCIA
+EN TERRENO:
+MÁS DE UNA 
+DÉCADA
+RESOL VIENDO
+LO CRÍTICO
+PARA MÁS DE
+300 CLIENTES 
+AL AÑO.
+Calle: Cerrada de Uniroyal #4, San Jorge Pueblo Nuevo, C.P. 52166, Metepec México. 
+(55) 2964 0104 / (55) 1295 8614 ventas@capeltonmexico.com
+
+

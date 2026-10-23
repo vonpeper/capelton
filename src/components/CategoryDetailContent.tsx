@@ -1,13 +1,15 @@
 "use client";
 
-import React from "react";
+import React, { useMemo, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { ChevronRight, MessageCircle, Sparkles } from "lucide-react";
 import { Category, ProductModel } from "@/lib/types";
 import ProductCard from "@/components/ProductCard";
 import SciFiHeading from "@/components/SciFiHeading";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage, Language } from "@/context/LanguageContext";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 interface CategoryDetailContentProps {
   category: Category;
@@ -18,21 +20,35 @@ export default function CategoryDetailContent({
   category,
   categoryProducts,
 }: CategoryDetailContentProps) {
-  const { t, language } = useLanguage();
+  const { t, language, setLanguage } = useLanguage();
+  const searchParams = useSearchParams();
+  const urlLang = searchParams?.get("lang") as Language | null;
+  const activeLang: Language = (urlLang === "en" || urlLang === "es") ? urlLang : language;
 
-  const categoryName = t(category.name);
+  // Sincronizar hacia el contexto si la URL especifica un idioma distinto
+  useEffect(() => {
+    if (urlLang === "en" || urlLang === "es") {
+      if (language !== urlLang) {
+        setLanguage(urlLang);
+      }
+    }
+  }, [urlLang, language, setLanguage]);
+
+  const categoryName = (activeLang === "en" && category.nameEn) ? category.nameEn : t(category.name);
+
+  const displayedProducts = categoryProducts;
 
   return (
     <div className="min-h-screen bg-white text-[#1d1d1f] pt-28 pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs text-[#6e6e73] mb-8">
-          <Link href="/" className="hover:text-black transition-colors">
-            {t("Inicio", "Home")}
+          <Link href={activeLang === "en" ? "/?lang=en" : "/"} className="hover:text-black transition-colors">
+            {activeLang === "en" ? "Home" : "Inicio"}
           </Link>
           <ChevronRight className="w-3 h-3" />
-          <Link href="/#categorias" className="hover:text-black transition-colors">
-            {t("Categorías", "Categories")}
+          <Link href={activeLang === "en" ? "/?lang=en#categorias" : "/#categorias"} className="hover:text-black transition-colors">
+            {activeLang === "en" ? "Categories" : "Categorías"}
           </Link>
           <ChevronRight className="w-3 h-3" />
           <span className="text-black font-semibold">{categoryName}</span>
@@ -47,17 +63,13 @@ export default function CategoryDetailContent({
               align="left"
               showLaser={true}
               showHudTag={true}
-              hudTag={`${t("SISTEMA MODULAR", "MODULAR SYSTEM")} // CAT-${category.id.toUpperCase()}`}
+              hudTag={activeLang === "en" ? `MODULAR SYSTEM // CAT-${category.id.toUpperCase()}` : `SISTEMA MODULAR // CAT-${category.id.toUpperCase()}`}
             />
             <p className="text-base sm:text-lg text-[#6e6e73] leading-relaxed">
-              {(language === "en" && category.taglineEn) ? category.taglineEn : category.tagline}{" "}
-              {categoryProducts.length > 0
-                ? language === "en"
-                  ? `We feature ${categoryProducts.length} field-proven engineering configurations ready for immediate deployment.`
-                  : `Contamos con ${categoryProducts.length} configuraciones de ingeniería probada en campo para entrega inmediata.`
-                : language === "en"
-                ? "Turnkey modular solution for high-demand industrial projects."
-                : "Solución modular integral para proyectos de alta demanda."}
+              {(activeLang === "en" && category.taglineEn) ? category.taglineEn : category.tagline}{" "}
+              {activeLang === "en"
+                ? `We offer ${categoryProducts.length} field-proven engineering configurations ready for immediate deployment.`
+                : `Contamos con ${categoryProducts.length} configuraciones de ingeniería probada en campo para entrega inmediata.`}
             </p>
           </div>
           {(category.image || category.corteImage) && (
@@ -75,26 +87,49 @@ export default function CategoryDetailContent({
         </div>
 
         {/* Products Grid */}
-        {categoryProducts.length > 0 ? (
+        {displayedProducts.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {categoryProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {displayedProducts.map((product) => (
+              <ProductCard key={product.id} product={product} forcedLang={activeLang} />
             ))}
+
           </div>
         ) : (
-          <div className="bg-[#fbfbfd] border border-black/8 p-12 text-center rounded-3xl">
-            <p className="text-[#6e6e73] text-sm">
-              {t(
-                "Estamos integrando nuevos modelos en esta categoría.",
-                "We are currently integrating new models into this category."
-              )}
+          /* Custom Engineering Fallback for categories with no pre-configured models */
+          <div className="bg-[#fbfbfd] border border-black/8 p-8 sm:p-14 text-center rounded-3xl max-w-3xl mx-auto">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-capelton-green block mb-2">
+              {activeLang === "en" ? "Bespoke Engineering" : "Ingeniería Especializada"}
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-bold text-black mb-3">
+              {activeLang === "en" ? `Custom Modular Units: ${categoryName}` : `Módulos a la Medida: ${categoryName}`}
+            </h3>
+            <p className="text-[#6e6e73] text-sm leading-relaxed max-w-xl mx-auto mb-8">
+              {activeLang === "en"
+                ? "We are adding new standard models in this category. We develop any modular solution engineered to your site specifications."
+                : "Estamos integrando nuevos modelos estándar en esta categoría. Desarrollamos cualquier solución modular bajo diseño y especificación técnica requerida."}
             </p>
-            <Link
-              href="/#modelos"
-              className="inline-block mt-4 text-xs font-bold text-capelton-green hover:underline"
-            >
-              {t("Explorar todos los modelos disponibles", "Explore all available models")}
-            </Link>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <a
+                href={`https://wa.me/525529640104?text=${encodeURIComponent(
+                  activeLang === "en"
+                    ? `Hello, I am interested in quoting custom modules for ${categoryName}.`
+                    : `Hola, me interesa cotizar módulos a la medida para ${categoryName}.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("ventas", `category_bespoke_${category.id}`)}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-capelton-green hover:bg-capelton-darkgreen text-white text-xs font-bold transition-all shadow-sm"
+              >
+                <MessageCircle className="w-4 h-4 fill-white" />
+                <span>{activeLang === "en" ? "Request Custom Engineering Quote" : "Cotizar Proyecto a la Medida"}</span>
+              </a>
+              <Link
+                href={activeLang === "en" ? "/?lang=en#modelos" : "/#modelos"}
+                className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-full bg-white hover:bg-black hover:text-white text-black text-xs font-semibold transition-all border border-black/10"
+              >
+                <span>{activeLang === "en" ? "View Models Catalog" : t("Ver modelos principales", "View Models Catalog")}</span>
+              </Link>
+            </div>
           </div>
         )}
       </div>

@@ -121,7 +121,7 @@ export default function AvisoPrivacidadContent() {
                 <li>{t("Celebración y ejecución de contratos de compraventa o arrendamiento modular.", "Execution and performance of modular sale or rental lease agreements.")}</li>
                 <li>{t("Emisión de Comprobantes Fiscales Digitales por Internet (CFDI).", "Issuance of official digital tax invoices (CFDI).")}</li>
                 <li>{t("Coordinación de maniobras logísticas, fletes terrestres, descarga y nivelación en sitio.", "Coordination of logistics freight, unloading, and on-site leveling.")}</li>
-                <li>{t("Soporte postventa, póliza de garantía estructural y atención a garantías.", "After-sales support, structural warranty policy, and maintenance requests.")}</li>
+                <li>{t("Soporte postventa, garantía directa de fábrica en chasis y bastidor y atención técnica.", "After-sales support, direct factory warranty on chassis and frame, and technical service.")}</li>
               </ul>
 
               <p className="font-semibold text-black mb-2 text-xs uppercase tracking-wider">

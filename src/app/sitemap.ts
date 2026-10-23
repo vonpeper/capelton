@@ -4,7 +4,8 @@ import { products, categories } from "@/lib/data";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://capeltonmexico.com";
+  const siteDomain = process.env.NEXT_PUBLIC_SITE_DOMAIN || "capeltonmexico.com";
+  const baseUrl = `https://${siteDomain}`;
 
   // Base routes
   const staticRoutes: MetadataRoute.Sitemap = [

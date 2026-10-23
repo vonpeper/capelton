@@ -40,9 +40,53 @@ function getLabelAndType(url: string, index: number): { label: string; labelEn: 
   const name = url.split("/").pop()?.toLowerCase() || "";
   const base = name.split(".")[0];
 
-  // Blueprints
+  // 3D Architectural Layouts / Blueprints 2027
+  if (name.includes("doble_privado")) {
+    return { label: "Distribución 3D: Doble Privado y Sanitario", labelEn: "3D Layout: Dual Private Suites & Restroom", type: "blueprint" };
+  }
+  if (name.includes("privado_bano")) {
+    return { label: "Distribución 3D: Privado y Sanitario", labelEn: "3D Layout: Private Office & Restroom", type: "blueprint" };
+  }
+  if (name.includes("operativa_bano")) {
+    return { label: "Distribución 3D: Área Operativa y Sanitario", labelEn: "3D Layout: Open Work Area & Restroom", type: "blueprint" };
+  }
+  if (name.includes("medio_bano")) {
+    return { label: "Distribución 3D: Oficina con Medio Baño", labelEn: "3D Layout: Office with Private Restroom", type: "blueprint" };
+  }
+  if (name.includes("planta_3d_operativa")) {
+    return { label: "Distribución 3D: Planta Operativa Abierta", labelEn: "3D Layout: Open Plan Workstations", type: "blueprint" };
+  }
+  if (name.includes("planta_3d_privado")) {
+    return { label: "Distribución 3D: Despacho Privado y Área de Trabajo", labelEn: "3D Layout: Private Office & Work Area", type: "blueprint" };
+  }
+  if (name.includes("planta_3d_distribucion")) {
+    return { label: "Distribución Arquitectónica 3D", labelEn: "3D Architectural Layout", type: "blueprint" };
+  }
   if (name.includes("planta") || name.includes("plano") || name.includes("blueprint") || name.includes("layout")) {
     return { label: "Plano Arquitectónico Oficial", labelEn: "Official Architectural Blueprint", type: "blueprint" };
+  }
+
+  // 2027 Exterior Renders
+  if (name.includes("elevacion_lateral")) {
+    return { label: "Vista Lateral de Elevación 2027", labelEn: "2027 3D Side Elevation View", type: "render" };
+  }
+  if (name.includes("perspectiva_clima")) {
+    return { label: "Perspectiva Isométrica con Minisplit", labelEn: "Isometric Perspective with HVAC", type: "render" };
+  }
+  if (name.includes("perspectiva_posterior")) {
+    return { label: "Perspectiva Isométrica Posterior / Servicio", labelEn: "Isometric Rear & Utility View", type: "render" };
+  }
+  if (name.includes("remolque")) {
+    return { label: "Configuración Móvil con Remolque y Tirón", labelEn: "Mobile Trailer Configuration with Axle & Hitch", type: "render" };
+  }
+  if (name.includes("fija")) {
+    return { label: "Configuración Fija de Resguardo", labelEn: "Stationary Storage Configuration", type: "render" };
+  }
+  if (name.includes("posterior")) {
+    return { label: "Perspectiva Posterior de Acceso y Carga", labelEn: "Rear Access & Cargo Perspective", type: "render" };
+  }
+  if (name.includes("render_principal") || name.includes("2027")) {
+    return { label: "Render 3D Oficial 2027", labelEn: "Official 2027 3D Render", type: "render" };
   }
 
   // Authentic Interiors
@@ -57,12 +101,12 @@ function getLabelAndType(url: string, index: number): { label: string; labelEn: 
   if (name.includes("persp")) {
     return { label: "Perspectiva Isométrica 3D", labelEn: "3D Isometric Perspective", type: "render" };
   }
-  if (name.includes("alt") || name.includes("ret")) {
+  if (name.includes("alt") || name.includes("ret") || name.includes("lateral")) {
     return { label: "Vista Lateral 3D", labelEn: "3D Side View", type: "render" };
   }
 
   if (name.includes("categoria-almacenes")) {
-    return { label: "Render 3D Bodega y Contenedor", labelEn: "3D Storage & Container Render", type: "render" };
+    return { label: "Render 3D Minibodega Móvil", labelEn: "3D Mobile Storage Unit Render", type: "render" };
   }
   if (name.includes("cm_10m_vista_01") || name.includes("cropped")) {
     return { label: "Render 3D Oficial Insignia", labelEn: "3D Flagship Official Render", type: "render" };
@@ -250,6 +294,7 @@ export default function ProductGallery({
         <button
           type="button"
           onClick={() => setIsLightboxOpen(true)}
+          title={t("Ver imagen en pantalla completa", "View full screen")}
           aria-label={t("Ver imagen en pantalla completa", "View full screen")}
           className="absolute top-4 right-4 z-20 p-2 rounded-full bg-white/90 backdrop-blur-md border border-black/10 text-[#6e6e73] hover:text-black hover:bg-white shadow-xs transition-colors"
         >

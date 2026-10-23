@@ -17,6 +17,7 @@ import {
 import FadeIn from "@/components/FadeIn";
 import SciFiHeading from "@/components/SciFiHeading";
 import { useLanguage } from "@/context/LanguageContext";
+import { useCMSContent } from "@/context/CMSContext";
 
 interface BentoCategory {
   id: string;
@@ -41,12 +42,12 @@ const bentoCategories: BentoCategory[] = [
     badge: "Línea Insignia",
     badgeEn: "Flagship Line",
     tagline:
-      "Espacios de trabajo móviles para supervisión técnica, salas de juntas y centros de mando operativo.",
+      "Oficinas móviles diseñadas para adaptarse a tu proyecto y entorno, combinando comodidad, funcionalidad y acabados ejecutivos.",
     taglineEn:
-      "Mobile workspaces for site supervision, technical meetings, and project directors.",
-    modelsLabel: "9 modelos",
-    modelsLabelEn: "9 models",
-    image: "/images/CM_10M_Vista_01_cropped.png",
+      "Mobile offices engineered to adapt to your project and environment, combining comfort, functionality, and executive finishes.",
+    modelsLabel: "8 modelos",
+    modelsLabelEn: "CM-6M & CM-8M",
+    image: "/images/models/cm10m.png?v=20261014c",
     gridSpan: "col-span-1 sm:col-span-2 lg:col-span-2",
     icon: <Building2 className="w-5 h-5 text-capelton-green" />,
   },
@@ -57,12 +58,12 @@ const bentoCategories: BentoCategory[] = [
     badge: "Control de Acceso",
     badgeEn: "Access Control",
     tagline:
-      "Puntos de control perimetral con visibilidad 360° para seguridad y acceso en sitio.",
+      "Casetas móviles de vigilancia y control perimetral equipadas con visibilidad panorámica, climatización e iluminación eficiente.",
     taglineEn:
-      "Perimeter access control booths with 360° visibility for site security.",
+      "Portable security and perimeter control booths equipped with panoramic visibility, climate control, and efficient lighting.",
     modelsLabel: "2 modelos",
-    modelsLabelEn: "2 models",
-    image: "/images/models/cmvc3m2.png",
+    modelsLabelEn: "CMVC-6M2",
+    image: "/images/models/cmvc3m2.png?v=20261014c",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <Shield className="w-5 h-5 text-capelton-green" />,
   },
@@ -73,12 +74,12 @@ const bentoCategories: BentoCategory[] = [
     badge: "Campamentos",
     badgeEn: "Workforce Housing",
     tagline:
-      "Módulos habitacionales y campamentos de descanso para personal de obra y minería.",
+      "Comodidad y funcionalidad en un solo espacio: diseñados para que tu equipo recupere energía y descanse en campo.",
     taglineEn:
-      "Workforce lodging modules and base camps for civil and mining crews.",
+      "Comfort and functionality in one space: engineered for crew rest, recovery, and optimal jobsite living.",
     modelsLabel: "7 modelos",
-    modelsLabelEn: "7 models",
-    image: "/images/models/cmd10br.png",
+    modelsLabelEn: "Custom Engineered",
+    image: "/images/models/cmd10br.png?v=20261014c",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <Bed className="w-5 h-5 text-capelton-green" />,
   },
@@ -89,12 +90,12 @@ const bentoCategories: BentoCategory[] = [
     badge: "Higiene en Obra",
     badgeEn: "Site Hygiene",
     tagline:
-      "Remolques y módulos sanitarios de alta capacidad con fácil mantenimiento e higiene garantizada.",
+      "Espacios de higiene listos para ser trasladados, instalados y operados de inmediato en cualquier frente de trabajo.",
     taglineEn:
-      "High-capacity mobile restroom trailers and modules with easy maintenance.",
+      "Hygiene facilities ready for transport, installation, and immediate operation across any active project.",
     modelsLabel: "3 modelos",
-    modelsLabelEn: "3 models",
-    image: "/images/models/cms10m.png",
+    modelsLabelEn: "Custom Engineered",
+    image: "/images/models/cms10m.png?v=20261014c",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <Bath className="w-5 h-5 text-capelton-green" />,
   },
@@ -105,28 +106,28 @@ const bentoCategories: BentoCategory[] = [
     badge: "Servicio y Alimentos",
     badgeEn: "Dining & Food Service",
     tagline:
-      "Comedores industriales climatizados para cuadrillas y alta densidad de personal en campo.",
+      "Donde el trabajo se mueve, también lo hace el comedor: espacios higiénicos, cómodos y hechos para durar.",
     taglineEn:
-      "Spacious climate-controlled dining units for workforce crews in the field.",
+      "Where work moves, dining follows: hygienic, comfortable spaces built for durable long-term performance.",
     modelsLabel: "3 modelos",
-    modelsLabelEn: "3 models",
-    image: "/images/models/cmk8m.png",
-    gridSpan: "col-span-1 sm:col-span-2 lg:col-span-2",
+    modelsLabelEn: "Custom Engineered",
+    image: "/images/models/cmk8m.png?v=20261014c",
+    gridSpan: "col-span-1 lg:col-span-1",
     icon: <Utensils className="w-5 h-5 text-capelton-green" />,
   },
   {
     id: "contenedores",
-    name: "Bodegas y Resguardo",
+    name: "Minibodegas",
     nameEn: "Storage Units",
     badge: "Resguardo en Sitio",
     badgeEn: "On-Site Storage",
     tagline:
-      "Bodegas móviles reforzadas para resguardo seguro de maquinaria, planos y herramientas.",
+      "Módulos que combinan versatilidad, resistencia y seguridad, listos para resguardo de herramienta y maquinaria en sitio.",
     taglineEn:
-      "Reinforced mobile storage units for secure tool, material, and equipment custody.",
+      "Heavy-duty secure modules combining versatility, strength, and protection for jobsite equipment and materials.",
     modelsLabel: "3 modelos",
-    modelsLabelEn: "3 models",
-    image: "/images/categoria-almacenes.png",
+    modelsLabelEn: "Custom Engineered",
+    image: "/images/categoria-almacenes.png?v=20261014c",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <Box className="w-5 h-5 text-capelton-green" />,
   },
@@ -137,35 +138,55 @@ const bentoCategories: BentoCategory[] = [
     badge: "Salud Ocupacional",
     badgeEn: "Occupational Health",
     tagline:
-      "Unidades médicas y brigadas de atención primaria para frentes de trabajo y plantas.",
+      "Atención médica en campo con tecnología, diseño funcional, materiales asépticos y versatilidad eficiente.",
     taglineEn:
-      "Mobile clinic units for employee health checkups and jobsite first aid.",
+      "On-site occupational healthcare units featuring certified medical finishes, technology, and field agility.",
     modelsLabel: "4 modelos",
-    modelsLabelEn: "4 models",
-    image: "/images/models/cm4m.png",
-    gridSpan: "col-span-1 sm:col-span-2 lg:col-span-2",
+    modelsLabelEn: "Custom Engineered",
+    image: "/images/models/cm4m.png?v=20261014c",
+    gridSpan: "col-span-1 lg:col-span-1",
     icon: <HeartPulse className="w-5 h-5 text-capelton-green" />,
   },
   {
-    id: "almacenes",
-    name: "Almacenes Industriales",
-    nameEn: "Custom Builds",
-    badge: "Gran Capacidad",
-    badgeEn: "High Capacity",
+    id: "edificios-modulares",
+    name: "Edificios Modulares",
+    nameEn: "Modular Buildings",
+    badge: "Multi-Módulo",
+    badgeEn: "Multi-Unit Complexes",
     tagline:
-      "Espacios de almacenamiento y distribución industrial adaptados a requerimientos específicos.",
+      "Espacios modulares ensamblando dos o más equipos para crear áreas más amplias y funcionales adaptadas a tu proyecto.",
     taglineEn:
-      "Custom industrial storage and modular complexes built to operational specifications.",
-    modelsLabel: "A la Medida",
-    modelsLabelEn: "Custom",
-    image: "/images/categoria-almacenes.png",
-    gridSpan: "col-span-1 sm:col-span-2 lg:col-span-2",
+      "Multi-unit modular assemblies engineered to create expansive, functional complexes tailored to your project.",
+    modelsLabel: "A la medida",
+    modelsLabelEn: "Engineered to Order",
+    image: "/images/models/hotel12x60.png",
+    gridSpan: "col-span-1 sm:col-span-2 lg:col-span-2 lg:col-start-2",
     icon: <Warehouse className="w-5 h-5 text-capelton-green" />,
   },
 ];
 
 export default function CategoryGrid() {
   const { t, language } = useLanguage();
+  const { data } = useCMSContent();
+  const cmsGrid = data.categoryGrid;
+  const cmsCats = cmsGrid?.categories || [];
+
+  // Merge CMS category modifications (custom images, titles, badges, taglines)
+  const sourceBentoCategories = bentoCategories;
+  const activeBentoCategories = sourceBentoCategories.map((bento) => {
+    const cmsMatch = cmsCats.find((c) => c.id === bento.id);
+    if (!cmsMatch) return bento;
+    return {
+      ...bento,
+      image: cmsMatch.image || bento.image,
+      name: cmsMatch.name || bento.name,
+      nameEn: cmsMatch.nameEn || bento.nameEn,
+      badge: cmsMatch.badge || bento.badge,
+      badgeEn: cmsMatch.badgeEn || bento.badgeEn,
+      tagline: cmsMatch.tagline || bento.tagline,
+      taglineEn: cmsMatch.taglineEn || bento.taglineEn,
+    };
+  });
 
   return (
     <section id="categorias" className="py-24 sm:py-32 bg-white text-[#1d1d1f]">
@@ -174,35 +195,34 @@ export default function CategoryGrid() {
         <FadeIn direction="up">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-xs sm:text-sm font-semibold text-capelton-green uppercase tracking-wider block mb-2">
-              {t("SOLUCIONES POR OPERACIÓN", "WORKSPACES BY APPLICATION")}
+              {language === "en" ? cmsGrid?.eyebrowEn || "WORKSPACES BY APPLICATION" : cmsGrid?.eyebrow || "SOLUCIONES POR OPERACIÓN"}
             </span>
             <SciFiHeading
-              text={t(
-                "Espacios móviles diseñados para cada necesidad.",
-                "Mobile Workspaces Designed for Every Need."
-              )}
+              text={language === "en"
+                ? cmsGrid?.headingEn || "Mobile Workspaces Designed for Every Need."
+                : cmsGrid?.heading || "Espacios móviles diseñados para cada necesidad."}
               as="h2"
               className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1d1d1f] leading-[1.1] mb-3"
               showLaser={false}
               showHudTag={false}
-              duration={750}
+              duration={700}
             />
             <p className="text-sm sm:text-base text-[#6e6e73] font-normal leading-relaxed">
-              {t(
-                "Desde casetas individuales y oficinas ejecutivas hasta campamentos habitacionales y comedores industriales.",
-                "From portable booths and executive offices to complete crew quarters and industrial dining units."
-              )}
+              {language === "en"
+                ? cmsGrid?.subtitleEn || "From portable security booths and certified mobile offices to multi-unit modular complexes and custom-engineered structures."
+                : cmsGrid?.subtitle || "Desde casetas individuales y oficinas ejecutivas hasta campamentos habitacionales y comedores industriales."}
             </p>
           </div>
         </FadeIn>
 
         {/* Bento Grid with Allusive Imagery in Transparency */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-          {bentoCategories.map((cat, index) => {
+          {activeBentoCategories.map((cat, index) => {
             const displayName = language === "en" && cat.nameEn ? cat.nameEn : cat.name;
             const displayBadge = language === "en" && cat.badgeEn ? cat.badgeEn : cat.badge;
             const displayTagline = language === "en" && cat.taglineEn ? cat.taglineEn : cat.tagline;
             const displayModels = language === "en" && cat.modelsLabelEn ? cat.modelsLabelEn : cat.modelsLabel;
+            const cardHref = `/categorias/${cat.id}`;
 
             return (
               <FadeIn
@@ -212,7 +232,7 @@ export default function CategoryGrid() {
                 className={cat.gridSpan}
               >
                 <Link
-                  href={`/categorias/${cat.id}`}
+                  href={cardHref}
                   id={`cat-${cat.id}`}
                   className="group relative h-[320px] sm:h-[340px] w-full rounded-[28px] sm:rounded-[32px] p-7 sm:p-8 flex flex-col justify-between overflow-hidden bg-[#f5f5f7] hover:bg-white border border-black/[0.04] shadow-[0_4px_24px_rgba(0,0,0,0.02)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.07)] hover:-translate-y-1 transition-all duration-500 block select-none scroll-mt-28 target:ring-2 target:ring-capelton-green target:ring-offset-4"
                 >
@@ -247,7 +267,7 @@ export default function CategoryGrid() {
                     <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f] group-hover:text-black transition-colors mb-2">
                       {displayName}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#6e6e73] font-normal leading-relaxed line-clamp-2 max-w-[85%]">
+                    <p className="text-xs sm:text-sm text-[#6e6e73] font-normal leading-relaxed line-clamp-3">
                       {displayTagline}
                     </p>
                   </div>

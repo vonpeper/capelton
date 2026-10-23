@@ -12,12 +12,15 @@ export default function robots(): MetadataRoute.Robots {
     };
   }
 
+  const siteDomain = process.env.NEXT_PUBLIC_SITE_DOMAIN || "capeltonmexico.com";
+  const siteUrl = `https://${siteDomain}`;
+
   return {
     rules: {
       userAgent: "*",
       allow: "/",
       disallow: ["/api/", "/admin/"],
     },
-    sitemap: "https://capeltonmexico.com/sitemap.xml",
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

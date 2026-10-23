@@ -1,3 +1,5 @@
+import { GOOGLE_CONFIG } from "@/config/google";
+
 declare global {
   interface Window {
     dataLayer: any[];
@@ -5,15 +7,17 @@ declare global {
   }
 }
 
-export const GTM_ID = "GTM-PLPC86J";
-export const GOOGLE_ADS_ID = "AW-5928991403";
+// Exportamos constantes retrocompatibles derivadas de GOOGLE_CONFIG
+export const GTM_ID = GOOGLE_CONFIG.gtmId;
+export const GOOGLE_ADS_ID = GOOGLE_CONFIG.googleAdsId;
+export const GA_MEASUREMENT_ID = GOOGLE_CONFIG.gaMeasurementId;
 
 // Caché de deduplicación para evitar registrar dos veces el mismo clic en menos de 500ms
 let lastEventKey = "";
 let lastEventTimestamp = 0;
 
 /**
- * Dispara un evento a window.dataLayer (Google Tag Manager) y window.gtag (Google Ads)
+ * Dispara un evento a window.dataLayer (Google Tag Manager) y window.gtag (Google Ads & GA4)
  */
 export function trackEvent(eventName: string, eventParams: Record<string, any> = {}) {
   if (typeof window === "undefined") return;
@@ -30,14 +34,15 @@ export function trackEvent(eventName: string, eventParams: Record<string, any> =
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({
     event: eventName,
-    send_to: GOOGLE_ADS_ID,
+    send_to: eventParams.send_to || GOOGLE_CONFIG.googleAdsId,
+    ...(GOOGLE_CONFIG.gaMeasurementId ? { ga_measurement_id: GOOGLE_CONFIG.gaMeasurementId } : {}),
     ...eventParams,
   });
 
-  // 2. Google Ads directo via gtag
+  // 2. Google Ads y GA4 directo via gtag
   if (typeof window.gtag === "function") {
     window.gtag("event", eventName, {
-      send_to: GOOGLE_ADS_ID,
+      send_to: eventParams.send_to || GOOGLE_CONFIG.googleAdsId,
       ...eventParams,
     });
   }
@@ -51,6 +56,13 @@ export function trackWhatsAppClick(
   context: string = "general"
 ) {
   const specificEvent = `whatsapp_${department}_conversion`;
+  const adsLabel =
+    department === "ventas"
+      ? GOOGLE_CONFIG.conversionLabels.ventas
+      : GOOGLE_CONFIG.conversionLabels.rentas;
+  const adsSendTo = adsLabel
+    ? `${GOOGLE_CONFIG.googleAdsId}/${adsLabel}`
+    : GOOGLE_CONFIG.googleAdsId;
 
   // Disparador específico para Tags de GTM
   trackEvent(specificEvent, {
@@ -59,11 +71,12 @@ export function trackWhatsAppClick(
     context,
     value: 1.0,
     currency: "MXN",
+    send_to: adsSendTo,
   });
 
   // Disparador estándar de Google Ads / Analytics
   trackEvent("conversion", {
-    send_to: GOOGLE_ADS_ID,
+    send_to: adsSendTo,
     conversion_type: "whatsapp",
     department,
     context,
@@ -71,7 +84,7 @@ export function trackWhatsAppClick(
     currency: "MXN",
   });
 
-  // Disparador general de generación de prospecto (Lead)
+  // Disparador general de generación de prospecto (Lead) - Estándar GA4
   trackEvent("generate_lead", {
     lead_type: `whatsapp_${department}`,
     department,
@@ -97,6 +110,13 @@ export function trackPhoneCallClick(
   context: string = "phone_link"
 ) {
   const specificEvent = `call_${department}_conversion`;
+  const adsLabel =
+    department === "ventas"
+      ? GOOGLE_CONFIG.conversionLabels.ventas
+      : GOOGLE_CONFIG.conversionLabels.rentas;
+  const adsSendTo = adsLabel
+    ? `${GOOGLE_CONFIG.googleAdsId}/${adsLabel}`
+    : GOOGLE_CONFIG.googleAdsId;
 
   trackEvent(specificEvent, {
     conversion_type: "phone_call",
@@ -105,10 +125,11 @@ export function trackPhoneCallClick(
     context,
     value: 1.0,
     currency: "MXN",
+    send_to: adsSendTo,
   });
 
   trackEvent("conversion", {
-    send_to: GOOGLE_ADS_ID,
+    send_to: adsSendTo,
     conversion_type: "phone_call",
     department,
     phone,
@@ -139,5 +160,30 @@ export function trackEmailClick(email: string, context: string = "email_link") {
     lead_type: "email",
     email,
     context,
+  });
+}
+
+/**
+ * Evento estándar GA4 al visualizar un producto o modelo modular
+ */
+export function trackViewItem(item: { id: string; name: string; category?: string }) {
+  trackEvent("view_item", {
+    items: [
+      {
+        item_id: item.id,
+        item_name: item.name,
+        item_category: item.category,
+      },
+    ],
+  });
+}
+
+/**
+ * Evento para cambio de página manual o dinámico
+ */
+export function trackPageView(url: string, title?: string) {
+  trackEvent("page_view", {
+    page_location: url,
+    page_title: title || (typeof document !== "undefined" ? document.title : ""),
   });
 }

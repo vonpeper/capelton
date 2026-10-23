@@ -6,6 +6,7 @@ import Link from "next/link";
 import {
   MessageCircle,
   FileText,
+  Eye,
   ArrowUpRight,
   Users,
   Scale,
@@ -17,13 +18,18 @@ import {
   Utensils,
   HeartPulse,
   Boxes,
+  AlertTriangle,
 } from "lucide-react";
 import { ProductModel } from "@/lib/types";
+import { getTechnicalSheetDetails } from "@/lib/data";
 import { useLanguage } from "@/context/LanguageContext";
+import { useCMSContent } from "@/context/CMSContext";
+import { usePdfViewer } from "@/context/PdfViewerContext";
 import { trackWhatsAppClick } from "@/lib/analytics";
 
 interface ProductCardProps {
   product: ProductModel;
+  forcedLang?: "es" | "en";
 }
 
 const CATEGORY_ICONS: Record<string, React.ElementType> = {
@@ -37,10 +43,25 @@ const CATEGORY_ICONS: Record<string, React.ElementType> = {
   almacenes: Boxes,
 };
 
-export default function ProductCard({ product }: ProductCardProps) {
+function formatPeopleCapacity(capacity: string, lang: string): string {
+  if (!capacity) return "";
+  if (lang !== "en") return capacity;
+  return capacity
+    .replace(/personas/gi, "people")
+    .replace(/persona/gi, "person")
+    .replace(/\ba\b/gi, "to")
+    .replace(/\bA\b/g, "to");
+}
+
+export default function ProductCard({ product, forcedLang }: ProductCardProps) {
   const { t, language } = useLanguage();
-  const mainImage = product.images && product.images.length > 0 ? product.images[0] : null;
-  const blueprintImage = product.blueprintUrl || null;
+  const activeLang = forcedLang || language;
+  const { getModelMedia } = useCMSContent();
+  const { openPdfViewer } = usePdfViewer();
+  const media = getModelMedia(product.slug);
+  const images = media?.images && media.images.length > 0 ? media.images : product.images;
+  const mainImage = images && images.length > 0 ? images[0] : null;
+  const blueprintImage = media?.blueprintUrl !== undefined ? (media.blueprintUrl || null) : (product.blueprintUrl || null);
   const CatIcon = CATEGORY_ICONS[product.category] || Box;
 
   return (
@@ -49,11 +70,11 @@ export default function ProductCard({ product }: ProductCardProps) {
         {/* Top Badges */}
         <div className="flex items-center justify-between gap-2 mb-4">
           <span className="text-[10px] font-bold uppercase tracking-widest text-capelton-green px-2.5 py-1 rounded-full bg-capelton-green/10 border border-capelton-green/20">
-            {t(product.categoryName)}
+            {activeLang === "en" ? (product.category === "oficinas" ? "Mobile Offices" : product.categoryName) : t(product.categoryName)}
           </span>
           {product.isFlagship && (
             <span className="text-[10px] font-semibold text-[#515154] px-2 py-0.5 rounded-full bg-black/[0.04] border border-black/8">
-              {t("Insignia", "Flagship")}
+              {activeLang === "en" ? "Flagship" : t("Insignia", "Flagship")}
             </span>
           )}
         </div>
@@ -89,7 +110,7 @@ export default function ProductCard({ product }: ProductCardProps) {
               <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center shadow-xs border border-black/8 mb-2.5 text-capelton-green group-hover:scale-110 transition-transform duration-300">
                 <CatIcon className="w-6 h-6" />
               </div>
-              <span className="text-sm font-black text-black tracking-tight mb-0.5">{product.modelCode}</span>
+              <span className="text-sm font-bold text-[#1d1d1f] tracking-tight mb-0.5">{product.modelCode}</span>
               <span className="text-[11px] font-medium text-[#6e6e73] mb-2">{product.dimensions}</span>
               <span className="text-[9px] font-bold uppercase tracking-wider text-capelton-green bg-capelton-green/10 border border-capelton-green/20 px-2.5 py-0.5 rounded-full">
                 {t("Ficha Técnica Disponible", "Spec Sheet Available")}
@@ -100,11 +121,11 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         {/* Title and Tagline */}
         <div className="mb-4">
-          <Link href={`/modelos/${product.slug}`} className="group-hover:text-capelton-green transition-colors">
-            <h3 className="text-xl sm:text-2xl font-black text-black">{product.modelCode}</h3>
+          <Link href={`/modelos/${product.slug}`} className="transition-colors">
+            <h3 className="text-xl sm:text-2xl font-bold text-[#1d1d1f]">{product.modelCode}</h3>
           </Link>
           <p className="text-xs text-[#6e6e73] line-clamp-2 mt-1">
-            {language === "en" ? (product.taglineEn || product.tagline) : product.tagline}
+            {activeLang === "en" ? (product.taglineEn || product.tagline) : product.tagline}
           </p>
         </div>
 
@@ -112,44 +133,105 @@ export default function ProductCard({ product }: ProductCardProps) {
         <div className="grid grid-cols-2 gap-2 py-3 border-y border-black/8 mb-4 text-[11px]">
           <div className="flex items-center gap-1.5 text-[#515154]">
             <Box className="w-3.5 h-3.5 text-capelton-green shrink-0" />
-            <span className="truncate">{product.dimensions}</span>
+            <span className="truncate">
+              {activeLang === "en" && product.slug === "cm6m"
+                ? "20×8×11'-1\" ft (6.10×2.44m)"
+                : activeLang === "en" && product.slug === "cm8m"
+                ? "28×8×11'-2\" ft (8.00×2.50m)"
+                : activeLang === "en" && product.slug === "cmv6m2"
+                ? "8×8×8'-2\" ft (2.44×2.44m)"
+                : product.dimensions}
+            </span>
           </div>
           <div className="flex items-center gap-1.5 text-[#515154]">
             <Scale className="w-3.5 h-3.5 text-capelton-green shrink-0" />
-            <span className="truncate">{product.weight}</span>
+            <span className="truncate">
+              {product.weight === "N/A"
+                ? (activeLang === "en" ? "Per spec" : "Según config.")
+                : product.weight}
+            </span>
           </div>
           <div className="flex items-center gap-1.5 text-[#515154] col-span-2">
             <Users className="w-3.5 h-3.5 text-capelton-green shrink-0" />
             <span className="truncate font-medium">
-              {t("Capacidad", "Capacity")}: {product.peopleCapacity}
+              {activeLang === "en" ? "Capacity" : t("Capacidad", "Capacity")}:{" "}
+              {activeLang === "en" && product.slug === "cm6m"
+                ? "4 Workstations (Open) · 2 (Private)"
+                : activeLang === "en" && product.slug === "cm8m"
+                ? "1 to 7 People (Executive)"
+                : activeLang === "en" && product.slug === "cmv6m2"
+                ? "1 to 2 People (Security)"
+                : formatPeopleCapacity(product.peopleCapacity, activeLang)}
             </span>
           </div>
         </div>
       </div>
 
       {/* Card Actions */}
-      <div className="flex items-center gap-2 pt-2">
-        <Link
-          href={`/modelos/${product.slug}`}
-          className="flex-1 py-2.5 px-3 rounded-full text-xs font-semibold text-center text-black bg-black/[0.04] hover:bg-black/[0.08] transition-all flex items-center justify-center gap-1 border border-black/8"
-        >
-          <span>{t("Ficha Técnica", "Spec Sheet")}</span>
-          <ArrowUpRight className="w-3.5 h-3.5" />
-        </Link>
-        <a
-          href={`https://wa.me/525529640104?text=${encodeURIComponent(
-            `${t("Hola, solicito cotización del modelo", "Hello, I request a quote for model")} ${product.modelCode}`
-          )}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => trackWhatsAppClick("ventas", `product_card_${product.modelCode}`)}
-          className="py-2.5 px-3 rounded-full text-xs font-bold text-white bg-capelton-green hover:bg-capelton-darkgreen transition-all flex items-center justify-center gap-1 shadow-[0_2px_10px_rgba(0,177,64,0.25)]"
-          title={t("Cotizar por WhatsApp", "Quote via WhatsApp")}
-        >
-          <MessageCircle className="w-3.5 h-3.5 fill-white" />
-          <span className="hidden sm:inline">{t("Cotizar", "Quote")}</span>
-        </a>
-      </div>
+      {(() => {
+        const sheet = getTechnicalSheetDetails(product.slug, activeLang);
+        return (
+          <div className="flex items-center gap-2 pt-2">
+            {sheet.url ? (
+              <button
+                type="button"
+                onClick={() =>
+                  openPdfViewer(
+                    sheet.url!,
+                    `Ficha Técnica Oficial • ${product.modelCode}`,
+                    product.modelCode
+                  )
+                }
+                className="flex-1 py-2.5 px-3 rounded-full text-xs font-semibold text-center text-black bg-black/[0.04] hover:bg-black/[0.08] transition-all flex items-center justify-center gap-1.5 border border-black/8 cursor-pointer"
+                title={activeLang === "en" ? sheet.buttonTextEn : sheet.buttonTextEs}
+              >
+                <Eye className="w-3.5 h-3.5 text-capelton-green" />
+                <span>{activeLang === "en" ? "Consult Spec Sheet" : "Consultar Ficha"}</span>
+              </button>
+            ) : sheet.status === "pending_review" ? (
+              <a
+                href={
+                  activeLang === "en"
+                    ? `https://wa.me/5215529640104?text=${encodeURIComponent(
+                        `Hello, I would like to request certified engineering specs for model ${product.modelCode}`
+                      )}`
+                    : `https://wa.me/5215529640104?text=${encodeURIComponent(
+                        `Hola, deseo solicitar la ficha técnica certificada con Ingeniería para el modelo ${product.modelCode}`
+                      )}`
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 py-2.5 px-3 rounded-full text-[11px] font-semibold text-center text-amber-800 bg-amber-50 hover:bg-amber-100 transition-all flex items-center justify-center gap-1.5 border border-amber-200"
+                title={activeLang === "en" ? (sheet.discrepancyNoteEn || "Contact engineering for certified specs") : "Solicitar ficha certificada con Ingeniería"}
+              >
+                <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                <span className="truncate">{activeLang === "en" ? "Specs in Review" : "Especificaciones en revisión"}</span>
+              </a>
+            ) : (
+              <Link
+                href={`/modelos/${product.slug}`}
+                className="flex-1 py-2.5 px-3 rounded-full text-xs font-semibold text-center text-black bg-black/[0.04] hover:bg-black/[0.08] transition-all flex items-center justify-center gap-1 border border-black/8"
+              >
+                <span>{activeLang === "en" ? "View Specs" : t("Ver Detalles", "View Specs")}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            )}
+            <a
+              href={`https://wa.me/525529640104?text=${encodeURIComponent(
+                `${activeLang === "en" ? "Hello, I request a quote for model" : t("Hola, solicito cotización del modelo", "Hello, I request a quote for model")} ${product.modelCode}`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick("ventas", `product_card_${product.modelCode}`)}
+              className="py-2.5 px-3 rounded-full text-xs font-bold text-white bg-capelton-green hover:bg-capelton-darkgreen transition-all flex items-center justify-center gap-1 shadow-[0_2px_10px_rgba(0,177,64,0.25)]"
+              title={activeLang === "en" ? "Quote via WhatsApp" : t("Cotizar por WhatsApp", "Quote via WhatsApp")}
+            >
+              <MessageCircle className="w-3.5 h-3.5 fill-white" />
+              <span className="hidden sm:inline">{activeLang === "en" ? "Quote" : t("Cotizar", "Quote")}</span>
+            </a>
+          </div>
+        );
+      })()}
     </div>
   );
 }

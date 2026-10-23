@@ -9,14 +9,19 @@ import {
   Weight,
   CheckCircle2,
   FileText,
+  Eye,
   MessageCircle,
   ChevronRight,
+  AlertTriangle,
 } from "lucide-react";
 import { ProductModel } from "@/lib/types";
+import { products, getTechnicalSheetDetails } from "@/lib/data";
 import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
 import SciFiHeading from "@/components/SciFiHeading";
 import { useLanguage } from "@/context/LanguageContext";
+import { useCMSContent } from "@/context/CMSContext";
+import { usePdfViewer } from "@/context/PdfViewerContext";
 import { trackWhatsAppClick } from "@/lib/analytics";
 
 interface ModelDetailContentProps {
@@ -25,25 +30,25 @@ interface ModelDetailContentProps {
 }
 
 const DEFAULT_FEATURES_ES = [
-  "Chasis monolítico en acero estructural rolado Calibre 14 de alta rigidez.",
-  "Aislamiento termoacústico continuo de poliuretano inyectado de alta densidad.",
-  "Instalación eléctrica certificada bajo Norma NOM con centro de carga bifásico.",
-  "Iluminación perimetral LED empotrada de alta eficiencia energética.",
-  "Muros tipo sándwich de lámina pintro electrogalvanizada con acabado arquitectónico.",
-  "Ventanas de aluminio anodizado reforzado con película de seguridad.",
-  "Preparación estructural y eléctrica integrada para equipo de aire acondicionado.",
-  "Piso de vinil de tráfico pesado grado industrial sobre bastidor reforzado.",
+  "Estructura de acero con soldadura reforzada en chasis, bastidor y flecha.",
+  "Muros de lámina pintro de 3” con panel aislado y acabado interior blanco brillante.",
+  "Instalación eléctrica certificada bajo Norma NOM con centro de carga y contactos 127 V.",
+  "Lámparas LED empotradas de alta eficiencia lumínica.",
+  "Ventanas de aluminio abatibles y puerta de acceso con cerradura de seguridad.",
+  "Preparación e instalación integrada para sistema de aire acondicionado tipo Minisplit.",
+  "Piso laminado de SPC (aleación de minerales y PVC) de alto tránsito.",
+  "Escalera de acero con huella antiderrapante y torres de nivelación para sitio.",
 ];
 
 const DEFAULT_FEATURES_EN = [
-  "Monolithic structural chassis in 14-gauge cold-rolled electrogalvanized steel.",
-  "Continuous high-density injected polyurethane thermo-acoustic insulation.",
-  "Certified electrical installation complying with NOM standards and load center.",
-  "High-efficiency energy-saving recessed perimeter LED lighting.",
-  "Pre-painted electrogalvanized steel sandwich panel walls with architectural finish.",
-  "Heavy-duty anodized aluminum windows equipped with security safety film.",
-  "Integrated structural and electrical preparation for HVAC / air conditioning.",
-  "Industrial-grade heavy-duty vinyl flooring mounted on reinforced frame.",
+  "Heavy-duty structural steel framing with reinforced chassis, subfloor, and trailer tongue.",
+  "3-inch pre-painted steel insulated wall panels with gloss white interior finish.",
+  "Certified electrical installation complying with NOM standards and 120V receptacles.",
+  "Recessed high-efficiency perimeter LED lighting fixtures.",
+  "Aluminum awning windows and heavy-duty entry door with safety hardware.",
+  "Integrated structural and electrical setup for Minisplit air conditioning.",
+  "SPC rigid core flooring engineered for high foot traffic and jobsite durability.",
+  "Slip-resistant steel access stairs and perimeter leveling stands for solid positioning.",
 ];
 
 const RAW_KEYWORD_FILTERS = [
@@ -60,16 +65,51 @@ const FEATURE_TRANSLATIONS: Record<string, string> = {
   "sistema de aire acondicionado": "Air conditioning system",
   "luminarias led": "LED lighting fixtures",
   "muros de lámina pintro": "Pre-painted steel sheet walls",
+  "muros de lámina pintro de 3\"": "3\" Pre-painted insulated steel wall panels",
+  "muros termoacústicos pintro blanco brillante de 3\"": "3\" High-gloss white pintro insulated panels",
   "ventanas de aluminio": "Anodized aluminum windows",
+  "ventanas de aluminio corredizas": "Sliding aluminum windows",
+  "4 ventanas de aluminio abatibles": "4 Aluminum awning windows",
+  "6 ventanas de aluminio abatibles": "6 Aluminum awning windows",
   "sanitario completo": "Full private restroom",
+  "1/2 baño privado con inodoro ecológico y lavabo": "Private 1/2 bath with eco toilet and sink",
   "lavamanos y regadera": "Sink and shower module",
   "mesa y bancas integradas": "Integrated industrial table and benches",
   "cocina con tarja": "Kitchenette with stainless steel sink",
   "instalación eléctrica nom": "NOM-certified electrical installation",
+  "contactos 127v": "127V standard electrical outlets",
+  "contactos 127v e iluminación led": "127V electrical outlets and LED lighting",
+  "lámparas led": "Energy-efficient LED lighting",
   "piso de vinil uso rudo": "Heavy-duty vinyl flooring",
+  "piso laminado de spc": "High-durability SPC rigid-core flooring",
+  "piso laminado de spc y sistema de aire acondicionado": "SPC laminate flooring and air conditioning system",
+  "piso laminado de spc y preparación para minisplit": "SPC laminate flooring and minisplit prep",
   "puerta de seguridad": "High-security exterior door",
+  "puerta de aluminio": "Heavy-duty exterior aluminum door",
+  "puerta con chapa": "Exterior door with deadbolt lock",
+  "estructura de acero": "Reinforced structural steel frame",
+  "chasis de acero": "Heavy-duty steel chassis",
+  "chasis de acero con 4 torres de nivelación y escalera antiderrapante": "Steel chassis with 4 leveling jacks and non-slip stairs",
+  "chasis de acero doble eje, 4 torres de nivelación y 6 ventanas": "Dual-axle steel chassis, 4 leveling jacks, and 6 awning windows",
+  "escalera de acero antiderrapante": "Non-slip structural steel stairs",
+  "gato mecánico": "Mechanical leveling jack",
+  "4 torres de nivelación": "4 Heavy-duty leveling jacks",
+  "2 ejes": "Dual heavy-duty axles",
+  "eje sencillo": "Single heavy-duty axle",
+  "luces de navegación": "DOT clearance and navigation lights",
   "extractor de aire": "Industrial air exhaust fan",
   "barra de servicio": "Stainless steel serving counter",
+  "aire acondicionado": "HVAC mini-split air conditioning",
+  "piso de spc": "Heavy-duty SPC waterproof flooring",
+  "mesas de trabajo": "Built-in workstations",
+  "4 mesas de trabajo": "4 Built-in workstations",
+  "4 mesas de trabajo en melamina negra (mdf 15 mm)": "4 Black melamine workstations (15mm MDF)",
+  "escritorio integrado": "Integrated executive desk",
+  "escritorio de melamina negra (mdf 15 mm) con repisa": "15mm Black melamine desk with utility shelf",
+  "ventana corrediza de servicio de aluminio": "Aluminum sliding service window",
+  "cancelería de aluminio": "Heavy-duty aluminum framing",
+  "centro de carga": "Certified electrical load center",
+  "contactos eléctricos": "Standard electrical duplex outlets",
 };
 
 export default function ModelDetailContent({
@@ -77,8 +117,25 @@ export default function ModelDetailContent({
   related,
 }: ModelDetailContentProps) {
   const { t, language } = useLanguage();
+  const { getModelMedia } = useCMSContent();
+  const { openPdfViewer } = usePdfViewer();
+
+  const media = getModelMedia(product.slug);
+  const images = media?.images && media.images.length > 0 ? media.images : product.images;
+  const blueprintUrl = media?.blueprintUrl !== undefined ? media.blueprintUrl : product.blueprintUrl;
 
   const categoryName = t(product.categoryName);
+
+  const sheetDetails = useMemo(() => {
+    return getTechnicalSheetDetails(
+      product.slug,
+      language,
+      media?.technicalSheetUrl,
+      media?.technicalSheetUrlEn
+    );
+  }, [product.slug, language, media?.technicalSheetUrl, media?.technicalSheetUrlEn]);
+
+  const filteredRelated = related;
 
   const displayFeatures = useMemo(() => {
     const rawClean = (product.features || []).filter((f) => !isRawFeature(f));
@@ -96,16 +153,32 @@ export default function ModelDetailContent({
 
   const formattedCapacity = useMemo(() => {
     if (language === "en") {
+      if (product.slug === "cm6m") {
+        return "4 Workstations (Open) · 2 (Private)";
+      }
+      if (product.slug === "cm8m") {
+        return "1 to 7 People (Executive)";
+      }
+      if (product.slug === "cmv6m2") {
+        return "1 to 2 People (Security)";
+      }
       return product.peopleCapacity
         .replace(/personas/gi, "people")
-        .replace(/persona/gi, "person");
+        .replace(/persona/gi, "person")
+        .replace(/\ba\b/gi, "to")
+        .replace(/\bA\b/g, "to");
     }
     return product.peopleCapacity;
-  }, [product.peopleCapacity, language]);
+  }, [product.peopleCapacity, product.slug, language]);
 
   const formattedLoad = useMemo(() => {
-    if (language === "en" && product.loadCapacity.toLowerCase() === "suspensión") {
-      return "Certified Suspension";
+    if (product.loadCapacity === "N/A") {
+      return "N/A";
+    }
+    if (language === "en") {
+      if (product.loadCapacity.toLowerCase() === "suspensión") {
+        return "Certified Suspension";
+      }
     }
     return product.loadCapacity;
   }, [product.loadCapacity, language]);
@@ -122,69 +195,32 @@ export default function ModelDetailContent({
       : `Hola, quiero cotizar la RENTA del modelo ${product.modelCode}`
   );
 
-  const whatsappImmediateMessage = encodeURIComponent(
-    language === "en"
-      ? `Hello, I request an immediate quote for model ${product.modelCode}`
-      : `Hola, solicito cotización inmediata del modelo ${product.modelCode}`
-  );
-
   return (
     <article className="min-h-screen bg-white text-[#1d1d1f] pt-24 pb-20">
       {/* Sticky Secondary Product Bar */}
       <div className="sticky top-[61px] z-40 bg-white/90 backdrop-blur-xl border-b border-black/8 py-3 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="text-sm font-black text-black">{product.modelCode}</span>
+            <span className="text-sm font-bold text-[#1d1d1f]">{product.modelCode}</span>
             <span className="hidden sm:inline-block text-[11px] text-[#6e6e73] font-medium border-l border-black/10 pl-3">
-              {product.dimensions}
+              {language === "en" && product.slug === "cm6m"
+                ? "20×8×11'-1\" ft (6.10×2.44×3.38m)"
+                : language === "en" && product.slug === "cm8m"
+                ? "28×8×11'-2\" ft (8.00×2.50×3.42m)"
+                : language === "en" && product.slug === "cmv6m2"
+                ? "8×8×8'-2\" ft (2.44×2.44×2.50m)"
+                : product.dimensions}
             </span>
             <span className="hidden md:inline-block text-[10px] font-semibold text-capelton-green bg-capelton-green/10 border border-capelton-green/20 px-2 py-0.5 rounded-full">
               {categoryName}
             </span>
           </div>
-          <div className="flex items-center gap-3">
-            {product.technicalSheetUrl && (
-              <a
-                href={product.technicalSheetUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-black bg-black/[0.04] hover:bg-black/[0.08] border border-black/10 transition-colors"
-              >
-                <FileText className="w-3.5 h-3.5 text-capelton-green" />
-                <span>{t("Ficha Técnica PDF", "PDF Spec Sheet")}</span>
-              </a>
-            )}
-            <a
-              href={`https://wa.me/5215529640104?text=${whatsappSaleMessage}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackWhatsAppClick("ventas", `detail_header_${product.modelCode}`)}
-              title={t("WhatsApp Ventas: 55 2964 0104", "WhatsApp Sales: +52 55 2964 0104")}
-              className="px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-capelton-green hover:bg-capelton-darkgreen transition-all flex items-center gap-1.5 shadow-[0_2px_10px_rgba(0,177,64,0.3)]"
-            >
-              <MessageCircle className="w-3 h-3 fill-white" />
-              <span>{language === "en" ? "Request Quote" : "Cotizar Venta"}</span>
-            </a>
-            {language !== "en" && (
-              <a
-                href={`https://wa.me/5215579483632?text=${whatsappRentMessage}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackWhatsAppClick("rentas", `detail_header_${product.modelCode}`)}
-                title="WhatsApp Rentas: 55 7948 3632"
-                className="px-3 py-1.5 rounded-full text-xs font-bold text-black bg-black/[0.04] hover:bg-black/[0.08] border border-black/10 transition-all flex items-center gap-1.5"
-              >
-                <MessageCircle className="w-3 h-3 text-capelton-green" />
-                <span>Cotizar Renta</span>
-              </a>
-            )}
-          </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        {/* Breadcrumb Navigation */}
-        <nav className="flex items-center gap-2 text-xs text-[#6e6e73] mb-8 flex-wrap">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Breadcrumb */}
+        <nav className="flex items-center gap-2 text-xs text-[#6e6e73] mb-8">
           <Link href="/" className="hover:text-black transition-colors">
             {t("Inicio", "Home")}
           </Link>
@@ -205,10 +241,10 @@ export default function ModelDetailContent({
           {/* Interactive Multi-Angle Product Gallery (Col 7) */}
           <div className="lg:col-span-7">
             <ProductGallery
-              images={product.images}
+              images={images}
               modelCode={product.modelCode}
               title={product.title}
-              blueprintUrl={product.blueprintUrl}
+              blueprintUrl={blueprintUrl}
             />
           </div>
 
@@ -234,7 +270,15 @@ export default function ModelDetailContent({
                   <Box className="w-3.5 h-3.5 text-capelton-green" />
                   <span>{t("Dimensiones", "Dimensions")}</span>
                 </div>
-                <span className="text-base font-bold text-black">{product.dimensions}</span>
+                <span className="text-base font-bold text-black">
+                  {language === "en" && product.slug === "cm6m"
+                    ? "20'-0\" × 8'-0\" × 11'-1\" ft (6.10 × 2.44 × 3.38m)"
+                    : language === "en" && product.slug === "cm8m"
+                    ? "28'-0\" × 8'-0\" × 11'-2\" ft (8.00 × 2.50 × 3.42m)"
+                    : language === "en" && product.slug === "cmv6m2"
+                    ? "8'-0\" × 8'-0\" × 8'-2\" ft (2.44 × 2.44 × 2.50m)"
+                    : product.dimensions}
+                </span>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-black/[0.02] border border-black/8">
@@ -242,7 +286,11 @@ export default function ModelDetailContent({
                   <Scale className="w-3.5 h-3.5 text-capelton-green" />
                   <span>{t("Peso Neto", "Net Weight")}</span>
                 </div>
-                <span className="text-base font-bold text-black">{product.weight}</span>
+                <span className="text-base font-bold text-black">
+                  {product.weight === "N/A"
+                    ? t("N/A (Según equipamiento)", "N/A (Per equipment)")
+                    : product.weight}
+                </span>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-black/[0.02] border border-black/8">
@@ -250,7 +298,9 @@ export default function ModelDetailContent({
                   <Weight className="w-3.5 h-3.5 text-capelton-green" />
                   <span>{t("Carga Máxima", "Max Load Capacity")}</span>
                 </div>
-                <span className="text-base font-bold text-black">{formattedLoad}</span>
+                <span className="text-base font-bold text-black">
+                  {formattedLoad}
+                </span>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-black/[0.02] border border-black/8">
@@ -258,57 +308,122 @@ export default function ModelDetailContent({
                   <Users className="w-3.5 h-3.5 text-capelton-green" />
                   <span>{t("Aforo", "Capacity")}</span>
                 </div>
-                <span className="text-base font-bold text-capelton-green">{formattedCapacity}</span>
+                <span className="text-base font-bold text-capelton-green">
+                  {formattedCapacity}
+                </span>
               </div>
             </div>
 
             {/* CTAs */}
             <div className="flex flex-col gap-3 pt-2">
-              <div>
-                <a
-                  href={`https://wa.me/5215529640104?text=${whatsappSaleMessage}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackWhatsAppClick("ventas", `detail_main_${product.modelCode}`)}
-                  className="w-full py-3.5 rounded-full text-xs font-bold text-white bg-capelton-green hover:bg-capelton-darkgreen transition-all flex items-center justify-center gap-2 shadow-[0_4px_15px_rgba(0,177,64,0.3)]"
-                >
-                  <MessageCircle className="w-4 h-4 fill-white" />
-                  <span>{language === "en" ? "Request Purchase Quote" : "Cotizar Venta Inmediata"}</span>
-                </a>
-                <span className="block text-[10px] text-center text-[#86868b] mt-1 font-medium">
-                  {t("Atención Ventas:", "Sales Department:")}{" "}
-                  <strong className="text-black">55 2964 0104</strong>
-                </span>
-              </div>
+              <a
+                href={`https://wa.me/5215529640104?text=${whatsappSaleMessage}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("ventas", `detail_main_${product.modelCode}`)}
+                className="w-full py-3.5 rounded-full text-xs font-bold text-white bg-capelton-green hover:bg-capelton-darkgreen transition-all flex items-center justify-center gap-2 shadow-[0_4px_15px_rgba(0,177,64,0.3)]"
+              >
+                <MessageCircle className="w-4 h-4 fill-white" />
+                <span>{language === "en" ? "Quote for Immediate Sale" : "Cotizar Venta Inmediata"}</span>
+              </a>
 
-              {language !== "en" && (
-                <div>
-                  <a
-                    href={`https://wa.me/5215579483632?text=${whatsappRentMessage}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackWhatsAppClick("rentas", `detail_main_${product.modelCode}`)}
-                    className="w-full py-3.5 rounded-full text-xs font-bold text-black bg-black/[0.04] hover:bg-black/[0.08] border border-black/10 transition-all flex items-center justify-center gap-2"
+              <a
+                href={`https://wa.me/5215579483632?text=${whatsappRentMessage}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("rentas", `detail_main_${product.modelCode}`)}
+                className="w-full py-3.5 rounded-full text-xs font-bold text-black bg-black/[0.04] hover:bg-black/[0.08] border border-black/10 transition-all flex items-center justify-center gap-2"
+              >
+                <MessageCircle className="w-4 h-4 text-capelton-green" />
+                <span>{language === "en" ? "Request Rental Scheme" : "Solicitar Esquema de Renta"}</span>
+              </a>
+
+              {/* Technical Spec Sheet Section */}
+              {sheetDetails.url ? (
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openPdfViewer(
+                        sheetDetails.url!,
+                        `Ficha Técnica Oficial • ${product.modelCode}`,
+                        product.modelCode
+                      )
+                    }
+                    className="w-full py-3 rounded-full text-xs font-semibold text-[#1d1d1f] bg-black/[0.03] hover:bg-black/[0.07] border border-black/8 transition-colors flex items-center justify-center gap-2 text-center cursor-pointer"
                   >
-                    <MessageCircle className="w-4 h-4 text-capelton-green" />
-                    <span>Solicitar Esquema de Renta</span>
-                  </a>
-                  <span className="block text-[10px] text-center text-[#86868b] mt-1 font-medium">
-                    Atención Rentas: <strong className="text-black">55 7948 3632</strong>
-                  </span>
-                </div>
-              )}
+                    <Eye className="w-3.5 h-3.5 text-capelton-green" />
+                    <span>{language === "en" ? sheetDetails.buttonTextEn : sheetDetails.buttonTextEs}</span>
+                  </button>
 
-              {product.technicalSheetUrl && (
-                <a
-                  href={product.technicalSheetUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 rounded-full text-xs font-semibold text-[#6e6e73] hover:text-black transition-colors flex items-center justify-center gap-2 text-center"
-                >
-                  <FileText className="w-3.5 h-3.5 text-capelton-green" />
-                  <span>{t("Descargar Ficha Técnica Oficial (PDF)", "Download Official Spec Sheet (PDF)")}</span>
-                </a>
+                  {/* Available US Submittal Variants */}
+                  {language === "en" && sheetDetails.variantSheets && sheetDetails.variantSheets.length > 1 && (
+                    <div className="mt-3 p-3.5 rounded-2xl bg-[#f5f5f7] border border-black/5 text-left">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#86868b] block mb-2">
+                        All Available 8×20 Layout Submittals (PDF):
+                      </span>
+                      <div className="grid grid-cols-1 gap-1.5">
+                        {sheetDetails.variantSheets.map((v, idx) => (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() =>
+                              openPdfViewer(
+                                v.url,
+                                `${product.modelCode} Submittal • ${v.labelEn}`,
+                                product.modelCode
+                              )
+                            }
+                            className="text-[11px] font-medium text-[#0066cc] hover:underline flex items-center gap-1.5 py-0.5 text-left cursor-pointer"
+                          >
+                            <Eye className="w-3 h-3 text-capelton-green shrink-0" />
+                            <span className="truncate">{v.labelEn}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : sheetDetails.status === "pending_review" ? (
+                <div className="pt-2">
+                  <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-left">
+                    <div className="flex items-center gap-2 mb-1.5">
+                      <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
+                      <span className="text-xs font-bold text-amber-900">
+                        {language === "en" ? sheetDetails.badgeEn : sheetDetails.badgeEs}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-amber-800 leading-relaxed mb-3">
+                      {language === "en"
+                        ? sheetDetails.discrepancyNoteEn
+                        : (sheetDetails.discrepancyNoteEs || "Las especificaciones y dimensiones de este modelo se encuentran en proceso de revisión y certificación oficial por el departamento de Ingeniería.")}
+                    </p>
+                    <a
+                      href={`https://wa.me/5215529640104?text=${encodeURIComponent(
+                        language === "en"
+                          ? `Hello, I would like to request technical CAD submittals and certified specifications for model ${product.modelCode}`
+                          : `Hola, deseo solicitar la ficha técnica certificada con Ingeniería para el modelo ${product.modelCode}`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackWhatsAppClick("ventas", `pending_sheet_${product.modelCode}`)}
+                      className="w-full py-2.5 rounded-full text-xs font-bold text-amber-900 bg-amber-200/60 hover:bg-amber-200 transition-colors flex items-center justify-center gap-2 text-center"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5 fill-amber-900" />
+                      <span>{language === "en" ? sheetDetails.buttonTextEn : sheetDetails.buttonTextEs}</span>
+                    </a>
+                  </div>
+                </div>
+              ) : null}
+
+              {/* Reference Note for CM-10M at the end of the spec sheet */}
+              {product.slug === "cm10m" && (
+                <div className="pt-3 border-t border-black/8 text-center text-xs font-medium text-[#86868b]">
+                  {t(
+                    "Modelo CM-10M • Acero Calibre 14 • Despliegue en 24h",
+                    "Model CM-10M • 14-Gauge Steel • 24h Deployment"
+                  )}
+                </div>
               )}
             </div>
           </div>
@@ -320,7 +435,7 @@ export default function ModelDetailContent({
             <span className="text-xs uppercase font-bold tracking-widest text-capelton-green block mb-2">
               {t("Especificación Constructiva", "Constructive Specification")}
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-black">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1d1d1f]">
               {t("Equipamiento e Ingeniería de Serie", "Standard Equipment & Engineering")}
             </h2>
           </div>
@@ -339,10 +454,10 @@ export default function ModelDetailContent({
         </div>
 
         {/* Related Products */}
-        {related.length > 0 && (
+        {filteredRelated.length > 0 && (
           <div>
             <div className="flex items-center justify-between mb-8">
-              <h3 className="text-2xl font-black text-black">
+              <h3 className="text-2xl font-bold text-[#1d1d1f]">
                 {t("Otros Modelos en", "Other Models in")} {categoryName}
               </h3>
               <Link
@@ -354,7 +469,7 @@ export default function ModelDetailContent({
               </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {related.map((rel) => (
+              {filteredRelated.map((rel) => (
                 <ProductCard key={rel.id} product={rel} />
               ))}
             </div>

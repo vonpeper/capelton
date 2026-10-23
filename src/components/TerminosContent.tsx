@@ -72,8 +72,8 @@ export default function TerminosContent() {
               </p>
               <p>
                 {t(
-                  "• Renta Mensual Flexible: Los contratos de arrendamiento operativo son 100% deducibles de impuestos para el cliente en el ejercicio fiscal corriente. El arrendatario se compromete al uso conforme al manual técnico de operación.",
-                  "• Flexible Monthly Rental: Operating lease contracts are 100% tax-deductible for the client in the current fiscal period. The lessee agrees to use the unit in compliance with the technical operation manual."
+                  "• Renta Mensual Flexible: Los contratos de arrendamiento operativo permiten optimizar el flujo de efectivo del proyecto. El arrendatario se compromete al uso conforme al manual técnico de operación.",
+                  "• Flexible Monthly Rental: Operating lease contracts allow projects to optimize operational cash flow. The lessee agrees to use the unit in compliance with the technical operation manual."
                 )}
               </p>
             </section>

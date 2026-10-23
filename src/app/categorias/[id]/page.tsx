@@ -66,9 +66,11 @@ export default async function CategoryDetailPage({ params }: Props) {
   const categoryProducts = getProductsByCategory(id);
 
   return (
-    <CategoryDetailContent
-      category={category}
-      categoryProducts={categoryProducts}
-    />
+    <React.Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <CategoryDetailContent
+        category={category}
+        categoryProducts={categoryProducts}
+      />
+    </React.Suspense>
   );
 }

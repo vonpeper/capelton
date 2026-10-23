@@ -30,6 +30,7 @@ export default {
       fontFamily: {
         kanit: ["Kanit", "var(--font-kanit)", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
         sans: ["Kanit", "var(--font-kanit)", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+        heading: ["Kanit", "var(--font-kanit)", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
       },
       animation: {
         "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",

@@ -12,8 +12,8 @@ import {
   Maximize2
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useCMSContent } from "@/context/CMSContext";
 import FadeIn from "@/components/FadeIn";
-import SciFiHeading from "@/components/SciFiHeading";
 
 function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -33,10 +33,20 @@ function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
+function FacebookIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+    </svg>
+  );
+}
+
 interface ReelItem {
   id: number;
   channel: string;
+  channelEn?: string;
   code: string;
+  codeEn?: string;
   title: string;
   titleEn: string;
   tagline: string;
@@ -55,17 +65,19 @@ const REELS_DATA: ReelItem[] = [
   {
     id: 1,
     channel: "Planta de Fabricación",
-    code: "ESTRUCTURA & MATERIALES",
-    title: "Ingeniería de Fabricación y Rigidez",
-    titleEn: "Manufacturing & Structural Rigidity",
-    tagline: "Lo barato se nota. Y se termina pagando.",
-    taglineEn: "Cheap materials show. Quality pays off.",
+    channelEn: "Manufacturing Plant",
+    code: "ESTRUCTURA",
+    codeEn: "STRUCTURE",
+    title: "Ingeniería y Rigidez Estructural",
+    titleEn: "Engineering & Structural Rigidity",
+    tagline: "Acero reforzado y muros aislados.",
+    taglineEn: "Reinforced steel & insulated walls.",
     quote:
-      "Sí, hay opciones más baratas. ¿La pregunta? Qué sacrificas en piso, muros y rigidez. Fabricamos unidades hechas para durar y responder a tu empresa.",
+      "Fabricación con chasis electrogalvanizado y pisos de uso rudo para responder a la operación de tu empresa.",
     quoteEn:
-      "Yes, there are cheaper alternatives. The question is what gets sacrificed in floors, walls, and rigidity. We build workspaces made to last.",
-    specs: ["Acero Reforzado", "Piso SPC de Alto Tráfico", "Muros Aislados"],
-    specsEn: ["Reinforced Steel", "High-Traffic SPC Floor", "Insulated Walls"],
+      "Engineered with electrogalvanized steel chassis and heavy-duty flooring built to last.",
+    specs: ["Acero Reforzado", "Piso SPC", "Muros Aislados"],
+    specsEn: ["Reinforced Steel", "SPC Floor", "Insulated Walls"],
     videoSrc: "/videos/reel-1.mp4",
     posterSrc: "/videos/reel-1.jpg",
     instagramUrl: "https://www.instagram.com/p/DdmVHWHBuyK/",
@@ -74,15 +86,17 @@ const REELS_DATA: ReelItem[] = [
   {
     id: 2,
     channel: "Filosofía Capelton",
-    code: "CALIDAD & ESTÁNDARES",
-    title: "Construir y Servir Mejor",
-    titleEn: "Build & Serve Better",
-    tagline: "Crecer no es llegar. Es seguir mejorando.",
-    taglineEn: "Growing is not the finish line. It is continuous improvement.",
+    channelEn: "Capelton Standards",
+    code: "CALIDAD",
+    codeEn: "QUALITY",
+    title: "Estándares de Fabricación",
+    titleEn: "Manufacturing Standards",
+    tagline: "Supervisión directa en planta.",
+    taglineEn: "Direct plant quality oversight.",
     quote:
-      "La calidad es el punto de partida. La confianza se gana escuchando, cumpliendo y respondiendo con estándares más altos en cada entrega.",
+      "Procesos certificados y acabados durables en cada entrega técnica a nivel nacional.",
     quoteEn:
-      "Quality is our baseline. Trust is earned by listening, delivering, and setting higher manufacturing standards with every deployment.",
+      "Certified processes and durable finishes delivered nationwide.",
     specs: ["Procesos Homologados", "Acabados de Uso Rudo", "Supervisión en Planta"],
     specsEn: ["Standardized Process", "Heavy-Duty Finishes", "Plant QA Oversight"],
     videoSrc: "/videos/reel-2.mp4",
@@ -93,17 +107,19 @@ const REELS_DATA: ReelItem[] = [
   {
     id: 3,
     channel: "Maniobra y Entrega",
-    code: "ENTREGA EN SITIO",
-    title: "Maniobra de Módulo de 14M",
-    titleEn: "14M Workspace Delivery & Rigging",
-    tagline: "14m de largo. Más de 5 toneladas. Maniobra milimétrica.",
-    taglineEn: "14m length. Over 5 tons. Precision rigging.",
+    channelEn: "On-Site Rigging",
+    code: "ENTREGA",
+    codeEn: "DELIVERY",
+    title: "Maniobra y Entrega en Sitio",
+    titleEn: "On-Site Rigging & Delivery",
+    tagline: "Maniobra milimétrica con grúa.",
+    taglineEn: "Precision crane rigging.",
     quote:
-      "Dos privados ejecutivos, medio baño y configuración a la medida para proyectos de gran escala. Maniobra y traslado completados con éxito.",
+      "Despliegue de módulos de hasta 14 metros con traslado en plataforma y nivelación en obra.",
     quoteEn:
-      "Dual executive offices, half bath, and custom floorplan for large-scale projects. Heavy rigging and delivery successfully accomplished.",
-    specs: ["14 Metros de Largo", "+5 Toneladas", "Maniobra Segura con Grúa"],
-    specsEn: ["14 Meters Length", "+5 Tons Payload", "Safe Crane Rigging"],
+      "Deployment of units up to 14 meters with flatbed transport and site leveling.",
+    specs: ["Hasta 14 Metros", "Maniobra con Grúa", "Entrega Nacional"],
+    specsEn: ["Up to 14 Meters", "Crane Rigging", "Nationwide Logistics"],
     videoSrc: "/videos/reel-3.mp4",
     posterSrc: "/videos/reel-3.jpg",
     instagramUrl: "https://www.instagram.com/p/DcwQZTRBlhu/",
@@ -112,7 +128,11 @@ const REELS_DATA: ReelItem[] = [
 ];
 
 export default function InstagramCommsConsole() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const { data } = useCMSContent();
+  const reelsSection = data.reelsSection;
+  const currentReels = reelsSection?.reels && reelsSection.reels.length > 0 ? reelsSection.reels : REELS_DATA;
+
   const [playingId, setPlayingId] = useState<number | null>(null);
   const [isMuted, setIsMuted] = useState(true);
   const [progresses, setProgresses] = useState<{ [key: number]: number }>({});
@@ -174,31 +194,23 @@ export default function InstagramCommsConsole() {
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/[0.04] border border-capelton-green/30 mb-4">
               <span className="w-2 h-2 rounded-full bg-capelton-green inline-block" />
               <span className="text-[11px] font-semibold tracking-wider text-capelton-green uppercase">
-                {t("VIDEOS DE NUESTROS PROYECTOS", "PROJECT STORIES & VIDEOS")}
+                {language === "en" ? (reelsSection?.eyebrowEn || "CAPELTON IN ACTION") : (reelsSection?.eyebrow || "CAPELTON EN ACCIÓN")}
               </span>
             </div>
 
-            <SciFiHeading
-              text={t("Espacios móviles en fabricación y campo.", "Mobile Workspaces in Production & Field.")}
-              as="h2"
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#1d1d1f] mb-3"
-              showLaser={false}
-              showHudTag={false}
-              duration={650}
-            />
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#1d1d1f] mb-3">
+              {language === "en" ? (reelsSection?.headingEn || "Capelton in Action.") : (reelsSection?.heading || "Capelton en Acción.")}
+            </h2>
 
             <p className="text-sm sm:text-base text-[#6e6e73] font-normal leading-relaxed">
-              {t(
-                "Conoce cómo construimos en planta, los estándares de materiales y las maniobras de entrega en sitio.",
-                "Take a look at our in-house manufacturing, material standards, and real jobsite delivery maneuvers."
-              )}
+              {language === "en" ? (reelsSection?.subtitleEn || "Real mobile units during manufacturing, rigging, and jobsite deployment.") : (reelsSection?.subtitle || "Unidades reales en fabricación, maniobra y entrega técnica.")}
             </p>
           </div>
         </FadeIn>
 
-        {/* 3 Standalone Reel Cards Grid (Direct Playback right in place) */}
+        {/* Dynamic Reel Cards Grid (Direct Playback right in place) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {REELS_DATA.map((reel, idx) => {
+          {currentReels.map((reel, idx) => {
             const isThisPlaying = playingId === reel.id;
             const progress = progresses[reel.id] || 0;
 
@@ -208,7 +220,7 @@ export default function InstagramCommsConsole() {
                   {/* Top Card Badge Row */}
                   <div className="flex items-center justify-between text-xs mb-3 px-1 text-neutral-500">
                     <span className="font-semibold text-capelton-green text-xs">
-                      {reel.channel} · {t(reel.code, reel.code)}
+                      {language === "en" ? (reel.channelEn || reel.channel) : reel.channel} · {language === "en" ? (reel.codeEn || reel.code) : reel.code}
                     </span>
                     <span className="text-[11px] text-[#86868b]">{reel.duration}</span>
                   </div>
@@ -236,14 +248,16 @@ export default function InstagramCommsConsole() {
                     <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1.5">
                       <button
                         onClick={handleToggleMute}
-                        title={isMuted ? "Activar audio" : "Silenciar"}
+                        title={language === "en" ? (isMuted ? "Unmute audio" : "Mute audio") : (isMuted ? "Activar audio" : "Silenciar")}
+                        aria-label={language === "en" ? (isMuted ? "Unmute audio" : "Mute audio") : (isMuted ? "Activar audio" : "Silenciar")}
                         className="p-1.5 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-sm text-white transition-colors"
                       >
                         {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-capelton-green" />}
                       </button>
                       <button
                         onClick={(e) => handleFullscreen(e, reel.id)}
-                        title="Pantalla completa"
+                        title={t("Pantalla completa", "Full screen")}
+                        aria-label={t("Pantalla completa", "Full screen")}
                         className="p-1.5 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-sm text-white transition-colors hidden sm:block"
                       >
                         <Maximize2 className="w-3.5 h-3.5" />
@@ -280,8 +294,8 @@ export default function InstagramCommsConsole() {
                       <h3 className="text-base sm:text-lg font-bold text-[#1d1d1f] mb-1.5 leading-snug">
                         {t(reel.title, reel.titleEn)}
                       </h3>
-                      <p className="text-xs font-mono text-capelton-green mb-2">
-                        &gt; {t(reel.tagline, reel.taglineEn)}
+                      <p className="text-xs font-semibold text-capelton-green mb-2">
+                        {t(reel.tagline, reel.taglineEn)}
                       </p>
                       <p className="text-xs text-[#515154] leading-relaxed line-clamp-3 mb-3">
                         {t(reel.quote, reel.quoteEn)}
@@ -294,9 +308,9 @@ export default function InstagramCommsConsole() {
                         {(t("es", "en") === "es" ? reel.specs : reel.specsEn).map((spec, i) => (
                           <span
                             key={i}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-black/6 text-[10px] font-mono text-[#515154]"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-black/6 text-[11px] font-medium text-[#515154]"
                           >
-                            <CheckCircle2 className="w-2.5 h-2.5 text-capelton-green" />
+                            <CheckCircle2 className="w-3 h-3 text-capelton-green" />
                             {spec}
                           </span>
                         ))}
@@ -320,17 +334,27 @@ export default function InstagramCommsConsole() {
           })}
         </div>
 
-        {/* Minimalist Bottom Bar with Instagram Link */}
+        {/* Minimalist Bottom Bar with Social Links */}
         <FadeIn direction="up" delay={0.3}>
-          <div className="mt-12 text-center">
+          <div className="mt-12 text-center flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="https://www.facebook.com/capeltonmexico/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#fbfbfd] hover:bg-white border border-black/10 hover:border-[#1877F2]/40 shadow-xs hover:shadow-md transition-all text-xs font-semibold text-[#1d1d1f] group"
+            >
+              <FacebookIcon className="w-4 h-4 text-[#1877F2] group-hover:scale-110 transition-transform" />
+              <span>Facebook /capeltonmexico</span>
+              <ExternalLink className="w-3.5 h-3.5 text-neutral-400 group-hover:text-black transition-colors" />
+            </a>
             <a
               href="https://www.instagram.com/capeltonmexico"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#fbfbfd] hover:bg-white border border-black/10 hover:border-capelton-green/40 shadow-xs hover:shadow-md transition-all text-xs font-semibold text-[#1d1d1f] group"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#fbfbfd] hover:bg-white border border-black/10 hover:border-capelton-green/40 shadow-xs hover:shadow-md transition-all text-xs font-semibold text-[#1d1d1f] group"
             >
               <InstagramIcon className="w-4 h-4 text-capelton-green group-hover:scale-110 transition-transform" />
-              <span>{t("Ver más videos de proyectos en @capeltonmexico", "Watch more project videos on @capeltonmexico")}</span>
+              <span>Instagram @capeltonmexico</span>
               <ExternalLink className="w-3.5 h-3.5 text-neutral-400 group-hover:text-black transition-colors" />
             </a>
           </div>

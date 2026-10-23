@@ -2,124 +2,144 @@
 
 import React from "react";
 import Link from "next/link";
-import { MessageCircle, PhoneCall, ArrowRight } from "lucide-react";
+import { MessageCircle, ArrowRight, Building2 } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
 import SciFiHeading from "@/components/SciFiHeading";
 import { useLanguage } from "@/context/LanguageContext";
+import { useCMSContent } from "@/context/CMSContext";
 import { CONTACT_INFO } from "@/lib/data";
 import { trackWhatsAppClick } from "@/lib/analytics";
 
 export default function AboutSection() {
   const { t, language } = useLanguage();
-
-  const stats = [
-    {
-      value: "+15",
-      label: t("Años de Trayectoria", "Years of Track Record"),
-      sub: t("Manufactura especializada en planta", "Specialized in-house manufacturing"),
-    },
-    {
-      value: "100%",
-      label: t("Cobertura y Entrega", "Logistics & Delivery"),
-      sub: t("Logística y maniobra en todo México", "Transport and crane placement on site"),
-    },
-    {
-      value: "1 Pieza",
-      label: t("Techo de Aluminio", "Seamless Aluminum Roof"),
-      sub: t("Sin uniones ni riesgo de filtraciones", "Zero vulnerable seams, zero leaks"),
-    },
-    {
-      value: "Directo",
-      label: t("Soporte de Fábrica", "Direct Factory Support"),
-      sub: t("Garantía y refacciones sin intermediarios", "Warranty and parts direct from plant"),
-    },
-  ];
+  const { data } = useCMSContent();
+  const cmsAbout = data.aboutSection;
 
   return (
-    <section id="cotizacion-cierre" className="py-24 sm:py-32 bg-[#f5f5f7] text-[#1d1d1f] relative overflow-hidden border-t border-black/5">
+    <section id="cotizacion" className="py-24 sm:py-32 bg-[#f5f5f7] text-[#1d1d1f] relative overflow-hidden border-t border-black/5 scroll-mt-24">
       {/* Ambient Breathing Radial Pulse in Capelton Green */}
       <div className="absolute top-1/2 right-1/4 translate-x-1/2 -translate-y-1/2 w-[700px] h-[450px] bg-gradient-to-r from-capelton-green/10 via-capelton-green/3 to-transparent rounded-full blur-[140px] pointer-events-none animate-pulse duration-[6000ms]" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Text Column */}
-          <div className="lg:col-span-6">
-            <FadeIn direction="up">
-              <span className="text-xs sm:text-sm font-semibold text-capelton-green uppercase tracking-wider block mb-3">
-                {t("FABRICACIÓN DIRECTA · ASESORÍA EN SITIO", "DIRECT MANUFACTURING · FIELD GUIDANCE")}
-              </span>
-              <SciFiHeading
-                text={t(
-                  "¿Listo para cotizar el espacio móvil de tu proyecto?",
-                  "Ready to Configure the Right Workspace for Your Project?"
-                )}
-                as="h2"
-                align="left"
-                className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1d1d1f] leading-[1.1] mb-5"
-                showLaser={false}
-                showHudTag={false}
-                duration={750}
-              />
-              <p className="text-sm sm:text-base text-[#515154] font-normal leading-relaxed mb-8">
-                {t(
-                  "Fabricamos en planta propia con chasis de acero reforzado, muros aislados y techo de aluminio continuo. Recibe asesoría técnica personalizada, planos de distribución y propuesta formal con logística incluida.",
-                  "Manufactured in-house with reinforced steel chassis, continuous thermal insulation, and seamless aluminum roof. Receive tailored technical consultation, floor plans, and a formal proposal with delivery included."
-                )}
-              </p>
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <FadeIn direction="up">
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <span className="text-xs sm:text-sm font-semibold text-capelton-green uppercase tracking-wider block mb-3">
+              {language === "en" ? cmsAbout?.eyebrowEn || "DIRECT MANUFACTURING · TAILORED ADVICE" : cmsAbout?.eyebrow || "FABRICACIÓN DIRECTA · ASESORÍA EN SITIO"}
+            </span>
+            <SciFiHeading
+              text={language === "en"
+                ? cmsAbout?.headingEn || "Ready to Configure the Right Workspace for Your Project?"
+                : cmsAbout?.heading || "¿Listo para cotizar el espacio móvil de tu proyecto?"}
+              as="h2"
+              className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1d1d1f] leading-[1.12] mb-4"
+              showLaser={false}
+              showHudTag={false}
+              duration={700}
+            />
+            <p className="text-sm sm:text-base text-[#515154] font-normal leading-relaxed">
+              {t(
+                "Fabricamos en nuestra planta de Metepec con estructura y chasis de acero de alta resistencia, muros de panel sándwich de 3” ignífugo y pisos SPC mineral. Recibe asesoría técnica directa, planos de distribución y propuesta formal con logística incluida.",
+                "Manufactured in our Metepec facility with high-strength steel chassis, certified 3” fire-resistant sandwich panels, and SPC mineral flooring. Tailored technical consultation, floor plans, and factory proposals with nationwide logistics included."
+              )}
+            </p>
+          </div>
+        </FadeIn>
 
-              <div className="flex flex-col sm:flex-row items-center gap-3 mb-6">
+        {/* Closing Contact Channels Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+          {/* Card 1: Ventas Directas */}
+          <FadeIn direction="up" delay={80}>
+            <div className="bg-white rounded-[28px] p-7 sm:p-9 border border-black/5 shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between h-full">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-capelton-green bg-capelton-green/10 px-3 py-1 rounded-full inline-block mb-4">
+                  {t("Ventas de Fábrica", "Factory Direct Sales")}
+                </span>
+                <h3 className="text-2xl font-bold text-black tracking-tight mb-2">
+                  {t("Fabricación y Venta", "Direct Manufacturing & Sale")}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#6e6e73] font-normal leading-relaxed mb-6">
+                  {t(
+                    "Oficinas móviles, casetas, dormitorios y módulos a la medida para entrega en cualquier estado del país.",
+                    "Mobile offices, portable booths, crew quarters, and custom builds with nationwide logistics."
+                  )}
+                </p>
+              </div>
+
+              <div>
                 <a
                   href={CONTACT_INFO.ventas.waLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackWhatsAppClick("ventas", "closing_cta")}
-                  className="w-full sm:w-auto px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold text-white bg-capelton-green hover:bg-capelton-darkgreen transition-all shadow-[0_4px_15px_rgba(0,177,64,0.3)] hover:shadow-[0_8px_25px_rgba(0,177,64,0.45)] flex items-center justify-center gap-2 group"
+                  onClick={() => trackWhatsAppClick("ventas", "closing_ventas")}
+                  className="w-full py-4 px-6 rounded-full text-xs sm:text-sm font-bold text-white bg-black hover:bg-capelton-green transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2 group"
                 >
                   <MessageCircle className="w-4 h-4 fill-white" />
-                  <span>{t("Solicitar Cotización por WhatsApp", "Request Quote via WhatsApp")}</span>
+                  <span>{t("Cotizar Venta por WhatsApp", "Quote Purchase via WhatsApp")}</span>
                   <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                 </a>
-              </div>
-
-              <Link
-                href="/nosotros"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0066cc] hover:underline group"
-              >
-                <span>
-                  {t(
-                    "Conoce más sobre nuestra historia, valores y planta en Nosotros",
-                    "Learn more about our history, values, and manufacturing plant in About Us"
-                  )}
+                <span className="text-[11px] text-[#86868b] block text-center mt-2.5">
+                  {t("WhatsApp Ventas Directas:", "Direct Sales WhatsApp:")} <strong className="text-black font-semibold">{CONTACT_INFO.ventas.phone}</strong>
                 </span>
-                <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </FadeIn>
-          </div>
-
-          {/* Right Stats Grid (Apple Bento Style) */}
-          <div className="lg:col-span-6">
-            <FadeIn direction="up" delay={150}>
-              <div className="grid grid-cols-2 gap-4 sm:gap-6">
-                {stats.map((stat, i) => (
-                  <div
-                    key={i}
-                    className="bg-white rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 flex flex-col justify-between shadow-2xs border border-black/5 hover:border-capelton-green/40 transition-all"
-                  >
-                    <span className="text-3xl sm:text-4xl font-bold text-black tracking-tight mb-2">
-                      {stat.value}
-                    </span>
-                    <div>
-                      <h4 className="text-xs sm:text-sm font-bold text-black">
-                        {stat.label}
-                      </h4>
-                      <p className="text-[11px] text-[#6e6e73] mt-0.5 leading-snug">{stat.sub}</p>
-                    </div>
-                  </div>
-                ))}
               </div>
-            </FadeIn>
-          </div>
+            </div>
+          </FadeIn>
+
+          {/* Card 2: Rentas */}
+          <FadeIn direction="up" delay={140}>
+            <div className="bg-white rounded-[28px] p-7 sm:p-9 border border-black/5 shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between h-full">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#1d1d1f] bg-[#f5f5f7] px-3 py-1 rounded-full inline-block mb-4">
+                  {t("Renta Inmediata", "Immediate Rental")}
+                </span>
+                <h3 className="text-2xl font-bold text-black tracking-tight mb-2">
+                  {t("Renta Flexible por Proyecto", "Flexible Project Rental")}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#6e6e73] font-normal leading-relaxed mb-6">
+                  {t(
+                    "Unidades disponibles en inventario para entrega rápida en obra sin inversión inicial de capital.",
+                    "Units available in inventory for rapid jobsite delivery without upfront capital investment."
+                  )}
+                </p>
+              </div>
+
+              <div>
+                <a
+                  href={CONTACT_INFO.rentas.waLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick("rentas", "closing_rentas")}
+                  className="w-full py-4 px-6 rounded-full text-xs sm:text-sm font-bold text-white bg-capelton-green hover:bg-capelton-darkgreen transition-all shadow-[0_4px_15px_rgba(0,177,64,0.3)] hover:shadow-[0_8px_25px_rgba(0,177,64,0.45)] flex items-center justify-center gap-2 group"
+                >
+                  <MessageCircle className="w-4 h-4 fill-white" />
+                  <span>{t("Cotizar Renta por WhatsApp", "Quote Rental via WhatsApp")}</span>
+                  <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+                </a>
+                <span className="text-[11px] text-[#86868b] block text-center mt-2.5">
+                  {t("WhatsApp Rentas:", "Rentals WhatsApp:")} <strong className="text-black font-semibold">{CONTACT_INFO.rentas.phone}</strong>
+                </span>
+              </div>
+            </div>
+          </FadeIn>
         </div>
+
+        {/* Bottom Institutional Link */}
+        <FadeIn direction="up" delay={200}>
+          <div className="text-center pt-4 border-t border-black/5">
+            <Link
+              href="/nosotros"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0066cc] hover:underline group"
+            >
+              <Building2 className="w-4 h-4 text-capelton-green" />
+              <span>
+                {t(
+                  "Conoce más sobre nuestra historia, valores y planta de fabricación en Nosotros",
+                  "Learn more about our history, values, and manufacturing plant in About Us"
+                )}
+              </span>
+              <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+        </FadeIn>
       </div>
     </section>
   );

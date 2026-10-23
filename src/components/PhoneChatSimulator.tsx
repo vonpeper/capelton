@@ -1,47 +1,44 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
-import { MessageCircle, PhoneCall, Check, CheckCheck, Send, Sparkles, Clock, ShieldCheck, ArrowRight, CheckCircle2 } from "lucide-react";
+import React from "react";
+import { MessageCircle, CheckCheck, Send, Clock, ArrowRight, CheckCircle2 } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
-import SciFiHeading from "@/components/SciFiHeading";
 import { useLanguage } from "@/context/LanguageContext";
 import { CONTACT_INFO } from "@/lib/data";
 import { trackWhatsAppClick } from "@/lib/analytics";
 
 export default function PhoneChatSimulator() {
   const { t, language } = useLanguage();
-  const [selectedTopic, setSelectedTopic] = useState<string>("renta");
 
   const quickReplies = [
     {
-      id: "obra",
-      label: t("🏢 Cotizar Oficina para mi Obra", "🏢 Quote Field Office for My Site"),
+      id: "oficina",
+      label: t("🏢 Cotizar Oficina Móvil", "🏢 Quote Mobile Office"),
       msg: t(
-        "Hola, me gustaría cotizar una oficina móvil para un equipo de trabajo en mi obra.",
-        "Hello, I would like to quote a mobile office for a field crew on my jobsite."
+        "Hola, me gustaría cotizar una oficina móvil para mi proyecto.",
+        "Hello, I would like to quote a mobile office for my project."
       ),
     },
     {
-      id: "fichas",
-      label: t("📄 Solicitar Fichas Técnicas y Planos", "📄 Request Technical Specs & Plans"),
+      id: "modelos",
+      label: t("📋 Conocer modelos disponibles", "📋 View available models"),
       msg: t(
-        "Hola, deseo recibir las fichas técnicas con planos de distribución de los modelos disponibles.",
-        "Hello, I would like to receive the technical spec sheets with layout floor plans."
+        "Hola, deseo solicitar información sobre los modelos disponibles.",
+        "Hello, I would like to request information about available models."
       ),
     },
     {
       id: "asesor",
-      label: t("💬 Hablar con un Asesor Técnico", "💬 Speak with a Technical Advisor"),
+      label: t("💬 Hablar con un asesor de ventas", "💬 Speak with a sales advisor"),
       msg: t(
-        "Hola, requiero asesoría técnica sobre configuraciones y tiempos de entrega en sitio.",
-        "Hello, I need technical guidance on workspace configurations and on-site delivery timelines."
+        "Hola, me gustaría platicar con un asesor de ventas para mi proyecto.",
+        "Hello, I would like to speak with a sales advisor for my project."
       ),
     },
   ];
 
   return (
-    <section className="py-24 sm:py-32 bg-white text-[#1d1d1f] relative overflow-hidden">
+    <section id="asesoria" className="py-24 sm:py-32 bg-white text-[#1d1d1f] relative overflow-hidden">
       {/* Ambient Breathing Radial Pulse in Capelton Green */}
       <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[450px] bg-gradient-to-r from-capelton-green/10 via-capelton-green/3 to-transparent rounded-full blur-[140px] pointer-events-none animate-pulse duration-[6000ms]" />
 
@@ -51,24 +48,18 @@ export default function PhoneChatSimulator() {
           <div className="lg:col-span-6">
             <FadeIn direction="up">
               <span className="text-xs sm:text-sm font-semibold text-capelton-green uppercase tracking-wider block mb-3">
-                {t("Asesoría Comercial y Técnica", "Commercial & Technical Guidance")}
+                {t("Atención a Ventas", "Sales Support")}
               </span>
-              <SciFiHeading
-                text={t(
+              <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1d1d1f] leading-[1.1] mb-5">
+                {t(
                   "Hablemos de lo que necesita tu proyecto.",
                   "Let's talk about what your project needs."
                 )}
-                as="h2"
-                align="left"
-                className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1d1d1f] leading-[1.1] mb-5"
-                showLaser={false}
-                showHudTag={false}
-                duration={750}
-              />
+              </h2>
               <p className="text-base text-[#6e6e73] font-normal leading-relaxed mb-8">
                 {t(
-                  "Nuestro equipo puede ayudarte a revisar configuraciones, especificaciones técnicas y opciones de entrega para encontrar una solución adecuada a tus tiempos y presupuesto.",
-                  "Our team can help you review configurations, technical specifications, and delivery options to find the right fit for your schedule and budget."
+                  "Escríbenos directamente por WhatsApp. Un asesor de ventas te atenderá de inmediato para conocer tu proyecto, orientarte sobre las opciones disponibles y preparar tu cotización.",
+                  "Message us directly on WhatsApp. A sales advisor will assist you right away to understand your project, guide you through available options, and prepare your quote."
                 )}
               </p>
 
@@ -94,25 +85,47 @@ export default function PhoneChatSimulator() {
                   </div>
                 </a>
 
-                <a
-                  href={CONTACT_INFO.rentas.waLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackWhatsAppClick("rentas", "chat_simulator_channel")}
-                  className="bg-[#f5f5f7] hover:bg-neutral-100 p-4 rounded-2xl border border-black/5 flex items-center gap-3.5 transition-all group"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-capelton-green shadow-sm group-hover:scale-105 transition-transform">
-                    <MessageCircle className="w-4 h-4 fill-capelton-green text-capelton-green" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] text-[#86868b] block font-medium">
-                      {t("WhatsApp Rentas y Logística", "Rentals & Logistics WhatsApp")}
-                    </span>
-                    <strong className="text-sm font-bold text-black group-hover:text-capelton-green transition-colors">
-                      {CONTACT_INFO.rentas.phone}
-                    </strong>
-                  </div>
-                </a>
+                {language === "es" ? (
+                  <a
+                    href={CONTACT_INFO.rentas.waLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackWhatsAppClick("rentas", "chat_simulator_channel")}
+                    className="bg-[#f5f5f7] hover:bg-neutral-100 p-4 rounded-2xl border border-black/5 flex items-center gap-3.5 transition-all group"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-capelton-green shadow-sm group-hover:scale-105 transition-transform">
+                      <MessageCircle className="w-4 h-4 fill-capelton-green text-capelton-green" />
+                    </div>
+                    <div>
+                      <span className="text-[11px] text-[#86868b] block font-medium">
+                        WhatsApp Rentas y Logística
+                      </span>
+                      <strong className="text-sm font-bold text-black group-hover:text-capelton-green transition-colors">
+                        {CONTACT_INFO.rentas.phone}
+                      </strong>
+                    </div>
+                  </a>
+                ) : (
+                  <a
+                    href={CONTACT_INFO.ventas.waLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackWhatsAppClick("ventas", "chat_simulator_channel_us")}
+                    className="bg-[#f5f5f7] hover:bg-neutral-100 p-4 rounded-2xl border border-black/5 flex items-center gap-3.5 transition-all group"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-capelton-green shadow-sm group-hover:scale-105 transition-transform">
+                      <MessageCircle className="w-4 h-4 fill-capelton-green text-capelton-green" />
+                    </div>
+                    <div>
+                      <span className="text-[11px] text-[#86868b] block font-medium">
+                        US Export & Custom Builds
+                      </span>
+                      <strong className="text-sm font-bold text-black group-hover:text-capelton-green transition-colors">
+                        {CONTACT_INFO.ventas.phone}
+                      </strong>
+                    </div>
+                  </a>
+                )}
               </div>
 
               {/* Action Buttons */}
@@ -191,12 +204,12 @@ export default function PhoneChatSimulator() {
                       </span>
                     </div>
 
-                    {/* Client Bubble 1 */}
+                    {/* Client Initial Interaction */}
                     <div className="flex flex-col items-end">
-                      <div className="bg-[#e1f3e7] text-neutral-900 p-2.5 rounded-2xl rounded-tr-xs max-w-[85%] shadow-2xs leading-relaxed">
+                      <div className="bg-[#e1f3e7] text-neutral-900 p-3 rounded-2xl rounded-tr-xs max-w-[88%] shadow-2xs leading-relaxed">
                         {t(
-                          "Hola, necesitamos equipar un frente de obra en Querétaro para unas 8 personas. ¿Qué opción nos recomiendan?",
-                          "Hello, we need to equip a jobsite in Querétaro for around 8 people. What unit do you recommend?"
+                          "Hola, buenas tardes. Me gustaría solicitar informes y cotizar un espacio móvil para mi proyecto.",
+                          "Hello! I would like to request information and quote a mobile workspace for my project."
                         )}
                       </div>
                       <span className="text-[9px] text-[#86868b] mt-0.5 flex items-center gap-0.5">
@@ -204,48 +217,16 @@ export default function PhoneChatSimulator() {
                       </span>
                     </div>
 
-                    {/* Capelton Advisor Bubble 1 */}
+                    {/* Capelton Sales Advisor Initial Interaction */}
                     <div className="flex flex-col items-start">
-                      <div className="bg-white text-neutral-900 p-2.5 rounded-2xl rounded-tl-xs max-w-[90%] shadow-2xs border border-black/5 leading-relaxed">
+                      <div className="bg-white text-neutral-900 p-3 rounded-2xl rounded-tl-xs max-w-[94%] shadow-2xs border border-black/5 leading-relaxed">
                         {t(
-                          "¡Hola! Con gusto. Para 8 personas te sugiero la oficina CM-6M o la CM-8M si necesitan privado gerencial y medio baño integrado.",
-                          "Hello! Gladly. For 8 people we recommend the CM-6M office, or the CM-8M if you need an executive office and private restroom."
-                        )}
-                      </div>
-                      <div className="bg-white text-neutral-900 p-2.5 rounded-2xl max-w-[90%] shadow-2xs border border-black/5 mt-1 leading-relaxed">
-                        {t(
-                          "¿Cuentan con acceso para cama baja y fecha estimada de inicio de obra?",
-                          "Do you have lowboy access on site, and what is your target start date?"
+                          "¡Hola! Con gusto te atendemos. Platícanos, ¿qué tipo de espacio estás buscando y en qué ciudad se ubica tu proyecto? Un asesor de ventas te orientará de inmediato.",
+                          "Hello! We would be glad to help. Tell us, what type of workspace are you looking for and where is your project located? A sales advisor will assist you right away."
                         )}
                       </div>
                       <span className="text-[9px] text-[#86868b] mt-0.5">
                         09:42 AM
-                      </span>
-                    </div>
-
-                    {/* Client Bubble 2 */}
-                    <div className="flex flex-col items-end">
-                      <div className="bg-[#e1f3e7] text-neutral-900 p-2.5 rounded-2xl rounded-tr-xs max-w-[85%] shadow-2xs leading-relaxed">
-                        {t(
-                          "Sí, el acceso está libre y arrancamos en dos semanas.",
-                          "Yes, access is clear and we start in two weeks."
-                        )}
-                      </div>
-                      <span className="text-[9px] text-[#86868b] mt-0.5 flex items-center gap-0.5">
-                        09:43 AM <CheckCheck className="w-3 h-3 text-blue-500" />
-                      </span>
-                    </div>
-
-                    {/* Capelton Advisor Bubble 2 */}
-                    <div className="flex flex-col items-start">
-                      <div className="bg-white text-neutral-900 p-2.5 rounded-2xl rounded-tl-xs max-w-[90%] shadow-2xs border border-black/5 leading-relaxed">
-                        {t(
-                          "Excelente. Te comparto la ficha técnica con plano de distribución y cotización formal con flete.",
-                          "Excellent. I am sharing the spec sheet with layout plans and formal freight quote."
-                        )}
-                      </div>
-                      <span className="text-[9px] text-[#86868b] mt-0.5">
-                        09:43 AM
                       </span>
                     </div>
 

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Nosotros | Capelton México - Ingeniería en Espacios Móviles",
     description:
-      "Más de 15 años diseñando y fabricando oficinas móviles y casetas con estructura de acero Calibre 14 y entrega inmediata en todo México.",
+      "Especialistas en ingeniería y manufactura de oficinas móviles y casetas con estructura de acero y cobertura en todo México.",
     url: "https://capeltonmexico.com/nosotros",
     siteName: "Capelton México",
     locale: "es_MX",

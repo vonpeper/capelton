@@ -1,305 +1,328 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useScroll, AnimatePresence } from "framer-motion";
-import {
-  ShieldCheck,
-  Zap,
-  ThermometerSnowflake,
-  ArrowRight,
-  Maximize2,
-  FileText,
-  CheckCircle2,
-  Layers,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, Layers, ThermometerSnowflake, Zap, X, Eye } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { getWhatsAppUrl } from "@/lib/data";
-import { trackWhatsAppClick } from "@/lib/analytics";
+import { usePdfViewer } from "@/context/PdfViewerContext";
 import FadeIn from "@/components/FadeIn";
-import SciFiHeading from "@/components/SciFiHeading";
 
 interface Hotspot {
   id: string;
-  stageId: number;
-  x: string; // percentage, e.g. "28%"
-  y: string; // percentage, e.g. "76%"
+  stageId: number; // 0: Exterior, 1: Térmico/Estructural, 2: Interior
+  x: string;
+  y: string;
+  name: string;
+  nameEn: string;
   title: string;
   titleEn: string;
   badge: string;
   badgeEn: string;
   description: string;
   descriptionEn: string;
+  badgePosition?: "left" | "right" | "top" | "bottom";
 }
 
 const hotspots: Hotspot[] = [
-  // Stage 0: Exterior
-  {
-    id: "chasis",
-    stageId: 0,
-    x: "28%",
-    y: "76%",
-    title: "Chasis Estructural Reforzado",
-    titleEn: "Reinforced Steel Chassis",
-    badge: "Anti-torsión",
-    badgeEn: "Anti-torsion",
-    description:
-      "Perfiles electrogalvanizados de alta rigidez que soportan traslados severos en terracería y maniobras continuas de izaje sin deformarse.",
-    descriptionEn:
-      "High-rigidity electrogalvanized beams engineered to endure severe unpaved roads and continuous crane lifts without structural deformation.",
-  },
+  // Stage 0: Exterior y Chasis (/images/models/cm10m.png?v=2027)
   {
     id: "techo",
     stageId: 0,
-    x: "65%",
-    y: "24%",
-    title: "Techo de Aluminio de Una Pieza",
+    x: "52%",
+    y: "26.5%",
+    badgePosition: "right",
+    name: "Techo",
+    nameEn: "Roof",
+    title: "Techo de aluminio de una pieza",
     titleEn: "One-Piece Aluminum Roof",
-    badge: "Cero Filtraciones",
-    badgeEn: "Zero Leaks",
+    badge: "Cubierta Continua",
+    badgeEn: "Seamless Roof",
     description:
-      "Cubierta continua sin traslapes ni uniones intermedias que elimina por completo el riesgo de filtraciones y prolonga la vida útil de la unidad.",
+      "Cubierta continua sin traslapes ni uniones intermedias que protege el espacio de lluvia continua y previene filtraciones.",
     descriptionEn:
-      "Continuous seamless roof membrane with no intermediate overlaps, completely eliminating leak risks and maximizing service life.",
+      "Continuous seamless aluminum sheet with no intermediate laps or joints, protecting the workspace from rain and water leaks.",
   },
   {
     id: "ventanas",
     stageId: 0,
-    x: "50%",
-    y: "60%",
-    title: "Ventanas Abatibles",
-    titleEn: "Awning Windows",
-    badge: "Luz y Ventilación",
-    badgeEn: "Light & Air",
+    x: "68.5%",
+    y: "41.5%",
+    badgePosition: "left",
+    name: "Ventanas",
+    nameEn: "Windows",
+    title: "Ventanas con cristal de 6mm",
+    titleEn: "6mm Glass Windows",
+    badge: "Cristal 6mm y Mosquitero",
+    badgeEn: "6mm Glass & Screen",
     description:
-      "Marcos de aluminio de calidad industrial con mosquiteros y sellos herméticos perimetrales contra polvo y lluvia severa.",
+      "Ventanería de aluminio con cancelería industrial, cristal de 6mm, mosquiteros y sellos perimetrales contra polvo y lluvia en obra.",
     descriptionEn:
-      "Heavy-duty aluminum frames equipped with insect screens and perimeter airtight seals against dust and harsh rain.",
+      "Heavy-duty aluminum window frames with 6mm glass, insect screens, and perimeter weather seals against jobsite dust and rain.",
   },
   {
-    id: "accesos",
+    id: "chasis",
     stageId: 0,
-    x: "85%",
-    y: "72%",
-    title: "Accesos y Soportes",
-    titleEn: "Access & Stabilizers",
-    badge: "Despliegue Rápido",
-    badgeEn: "Fast Setup",
+    x: "42%",
+    y: "64%",
+    badgePosition: "left",
+    name: "Chasis",
+    nameEn: "Chassis",
+    title: "Estructura de Acero de Alta Resistencia",
+    titleEn: "High-Strength Steel Chassis",
+    badge: "Acero y Pintura Automotriz",
+    badgeEn: "Steel & Automotive Finish",
     description:
-      "Escalera de servicio integrada y gatos estabilizadores perimetrales para nivelación segura y firme en terrenos irregulares.",
+      "Estructura de acero de alta resistencia y chasis con pintura automotriz, diseñado para soportar traslados en terracería e izaje con grúa.",
     descriptionEn:
-      "Integrated service steps and perimeter leveling jacks engineered for rock-solid stability on unpaved terrain.",
+      "High-strength steel framing and chassis with automotive-grade protective finish, engineered to endure unpaved road transport and crane rigging.",
+  },
+  {
+    id: "escalera",
+    stageId: 0,
+    x: "64.5%",
+    y: "68.5%",
+    badgePosition: "right",
+    name: "Escalera",
+    nameEn: "Steps",
+    title: "Escalera antiderrapante y nivelación",
+    titleEn: "Anti-Slip Steps & Leveling Jacks",
+    badge: "Lámina Antiderrapante",
+    badgeEn: "Anti-Slip Steel",
+    description:
+      "Escalera de lámina de acero antiderrapante color negro y gatos estabilizadores perimetrales para nivelación firme en terrenos irregulares.",
+    descriptionEn:
+      "Black anti-slip steel access steps and perimeter leveling jacks engineered for solid, level positioning on uneven ground.",
   },
 
-  // Stage 1: Thermal Shielding
+  // Stage 1: Muros Aislados de 3” (/images/models/cm10m/perspectiva_clima_2027.webp?v=2027)
   {
     id: "aislamiento",
     stageId: 1,
-    x: "56%",
-    y: "40%",
-    title: "Muros Aislados Termoacústicos",
-    titleEn: "Insulated Thermoacoustic Walls",
-    badge: "-10°C a +45°C",
-    badgeEn: "-10°C to +45°C",
+    x: "53%",
+    y: "44%",
+    badgePosition: "left",
+    name: "Muros 3”",
+    nameEn: "3\" Wall Panels",
+    title: "Muros Panel Sándwich de 3”",
+    titleEn: "3\" Insulated Sandwich Wall Panels",
+    badge: "Lámina Pintro // Ignífugo y Térmico",
+    badgeEn: "Pintro Steel // Fire & Thermal Rated",
     description:
-      "Núcleo de alta densidad con atenuación acústica de hasta 32 dB que reduce hasta un 40% el consumo eléctrico en climatización.",
+      "Panel sándwich de 3 pulgadas con cubierta de lámina pintro blanco brillante: ignífugo, aislante térmico, acústico y resistente al agua.",
     descriptionEn:
-      "High-density thermal core with up to 32 dB acoustic dampening, reducing HVAC electricity consumption by up to 40%.",
+      "3-inch sandwich panels with gloss white pre-painted steel facing: certified fire-retardant, thermal-insulating, sound-dampening, and waterproof.",
   },
   {
-    id: "climatizacion",
+    id: "antitorsion",
     stageId: 1,
-    x: "88%",
-    y: "48%",
-    title: "Sistema de Aire Acondicionado",
-    titleEn: "Air Conditioning System",
+    x: "50%",
+    y: "63.5%",
+    badgePosition: "left",
+    name: "Estructura",
+    nameEn: "Steel Frame",
+    title: "Estructura de Acero",
+    titleEn: "Steel Framing",
+    badge: "Soldadura Certificada",
+    badgeEn: "Certified Welds",
+    description:
+      "Estructura de acero con soldadura reforzada en chasis y bastidor, diseñada para maniobras de izaje y traslados continuos en sitio sin deformarse.",
+    descriptionEn:
+      "Reinforced steel framing with certified welds on chassis and subfloor, engineered for crane rigging and repeated jobsite transport.",
+  },
+  {
+    id: "aire-acondicionado",
+    stageId: 1,
+    x: "76.5%",
+    y: "50.5%",
+    badgePosition: "bottom",
+    name: "Aire Acondicionado",
+    nameEn: "Air Conditioning",
+    title: "Aire Acondicionado Integrado",
+    titleEn: "Integrated Inverter AC",
     badge: "Ahorro Energético",
     badgeEn: "Energy Saving",
     description:
-      "Unidad exterior minisplit de alta eficiencia con ductería oculta y sellado perimetral contra humedad y vibraciones.",
+      "Unidad exterior de aire acondicionado minisplit de alta eficiencia con ductería protegida y sellado perimetral contra humedad.",
     descriptionEn:
-      "High-efficiency outdoor minisplit unit with concealed ductwork and perimeter moisture and vibration seal.",
+      "High-efficiency outdoor minisplit air conditioning unit with concealed ductwork and perimeter moisture seal.",
   },
 
-  // Stage 2: Interior Living & Plug & Play
+  // Stage 2: Habitabilidad Interior (/images/models/cm6m/CM-6-BP-ret.jpg)
+  {
+    id: "led",
+    stageId: 2,
+    x: "66%",
+    y: "17%",
+    name: "Iluminación y Plafón",
+    nameEn: "Lighting & Ceiling",
+    title: "Plafón Reticulado con LED",
+    titleEn: "Drop Ceiling with LED Fixtures",
+    badge: "Plafón con Aislante Oculto",
+    badgeEn: "Ceiling with Hidden Insulation",
+    description:
+      "Plafón reticulado de yeso con aislante térmico oculto y lámparas LED empotradas de bajo consumo para iluminación uniforme y clara.",
+    descriptionEn:
+      "Gypsum drop ceiling with concealed thermal insulation barrier and recessed low-consumption LED lighting fixtures.",
+  },
+  {
+    id: "aire-acondicionado-interior",
+    stageId: 2,
+    x: "61%",
+    y: "36%",
+    name: "Aire Acondicionado",
+    nameEn: "Minisplit AC",
+    title: "Aire Acondicionado Minisplit",
+    titleEn: "Minisplit Air Conditioning",
+    badge: "Control Digital",
+    badgeEn: "Digital Control",
+    description:
+      "Unidad interior de aire acondicionado tipo minisplit silenciosa con control digital de temperatura, programable para jornada laboral continua.",
+    descriptionEn:
+      "Quiet indoor minisplit air conditioning unit with digital temperature control, programmable for continuous work shifts.",
+  },
   {
     id: "electrico",
     stageId: 2,
-    x: "18%",
-    y: "54%",
-    title: "Instalación Eléctrica Norma NOM",
-    titleEn: "NOM-Certified Electrical System",
+    x: "43%",
+    y: "65%",
+    name: "Instalación Eléctrica",
+    nameEn: "Electrical",
+    title: "Instalación eléctrica industrial",
+    titleEn: "Industrial Electrical Installation",
     badge: "Norma NOM",
     badgeEn: "NOM Standard",
     description:
-      "Centro de carga homologado, tomas polarizadas canalizadas y luminarias LED empotradas listas para operar al conectar la acometida.",
+      "Centro de carga con pastillas termomagnéticas, cableado canalizado oculto y contactos de 127V listos para conectar acometida.",
     descriptionEn:
-      "Certified load center, grounded outlets, and recessed LED fixtures ready to operate immediately upon utility connection.",
+      "Load center with breaker protection, concealed wiring, and 127V grounded outlets ready to operate upon utility connection.",
   },
   {
     id: "piso",
     stageId: 2,
-    x: "42%",
-    y: "78%",
-    title: "Piso de Núcleo Rígido SPC",
-    titleEn: "SPC Rigid Core Flooring",
-    badge: "Alto Tráfico",
-    badgeEn: "Heavy-Duty",
+    x: "52%",
+    y: "92%",
+    name: "Piso SPC",
+    nameEn: "SPC Flooring",
+    title: "Piso Laminado SPC Mineral",
+    titleEn: "SPC Mineral Core Flooring",
+    badge: "Impermeable y Antiderrapante",
+    badgeEn: "Waterproof & Anti-Slip",
     description:
-      "Piso vinílico con núcleo de polímero de piedra (SPC), 100% resistente al agua, rayaduras y uso rudo en obras industriales.",
+      "Piso laminado SPC (aleación de minerales con PVC) 100% resistente al agua, antideslizante y de alta resistencia al tránsito en obra.",
     descriptionEn:
-      "Stone polymer composite (SPC) flooring, 100% waterproof and scratch-resistant for heavy jobsite foot traffic.",
-  },
-  {
-    id: "distribucion",
-    stageId: 2,
-    x: "72%",
-    y: "58%",
-    title: "Mobiliario y Distribución",
-    titleEn: "Layout & Furniture",
-    badge: "Plug & Play",
-    badgeEn: "Plug & Play",
-    description:
-      "Estaciones de trabajo modulares, áreas de reunión técnica y opción de medio baño privado según las necesidades de tu operación.",
-    descriptionEn:
-      "Modular workstations, technical meeting space, and optional private restroom configured to your operational needs.",
+      "Stone polymer composite (SPC) mineral-PVC alloy flooring: 100% waterproof, slip-resistant, and built for heavy jobsite foot traffic.",
   },
 ];
 
 export default function AppleScrollytelling() {
   const { t, language } = useLanguage();
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [activeStage, setActiveStage] = useState(0);
+  const { openPdfViewer } = usePdfViewer();
+  const [activeStage, setActiveStage] = useState<number>(0);
   const [activeHotspot, setActiveHotspot] = useState<string | null>(null);
 
-  // High-resolution 2560x1248 official renders from Capelton
+  // Close active popover when pressing Escape
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActiveHotspot(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   const stages = [
     {
       id: 0,
-      src: "/images/CM_10M_Vista_01_cropped.png",
+      src: "/images/models/cm10m.png?v=2027",
       label: "Perspectiva Exterior",
       labelEn: "Exterior Perspective",
       step: "01 / Chasis Estructural",
       stepEn: "01 / Structural Chassis",
-      title: "Chasis Estructural Reforzado",
-      titleEn: "Reinforced Steel Chassis",
-      highlight: "Rigidez estructural certificada",
-      highlightEn: "Certified structural rigidity",
-      metric: "100% Anti-torsión",
-      metricEn: "100% Anti-torsion",
-      metricSub: "Terracería severa",
-      metricSubEn: "Severe terrain",
-      icon: <Layers className="w-5 h-5 text-capelton-green" />,
+      title: "Estructura de Acero de Alta Resistencia",
+      titleEn: "High-Strength Steel Frame",
+      highlight: "Garantía táctica del 100%",
+      highlightEn: "100% Tactical Warranty",
+      metric: "Acero y Pintro",
+      metricEn: "Steel & Pintro",
+      metricSub: "Chasis y pintura automotriz",
+      metricSubEn: "Chassis & automotive finish",
+      icon: <Layers className="w-4 h-4 text-capelton-green" />,
       description:
-        "Estructura rolada en frío y electrogalvanizada. Diseñada para soportar izajes continuos y caminos de terracería sin deformarse.",
+        "Estructura de acero con soldadura reforzada en chasis, bastidor y flecha. Diseñada para soportar izajes con grúa y caminos de terracería sin deformarse.",
       descriptionEn:
-        "Cold-rolled and electrogalvanized frame. Engineered to withstand continuous crane lifts and unpaved terrain without deformation.",
+        "Heavy-duty structural steel frame with reinforced welds on chassis, subfloor, and tongue. Engineered for crane rigging and unpaved terrain without deformation.",
     },
     {
       id: 1,
-      src: "/images/models/cm10m.png",
-      label: "Blindaje Térmico",
-      labelEn: "Thermal Shielding",
-      step: "02 / Aislamiento Continuo",
-      stepEn: "02 / Continuous Insulation",
-      title: "Muros Aislados Termoacústicos",
-      titleEn: "Insulated Thermoacoustic Walls",
-      highlight: "Confort de -10°C a +45°C",
-      highlightEn: "Comfort from -10°C to +45°C",
-      metric: "-40% Energía",
-      metricEn: "-40% Energy",
-      metricSub: "Consumo de clima",
-      metricSubEn: "HVAC consumption",
-      icon: <ThermometerSnowflake className="w-5 h-5 text-capelton-green" />,
+      src: "/images/models/cm10m/perspectiva_clima_2027.webp?v=2027",
+      label: "Muros Aislados",
+      labelEn: "Insulated Walls",
+      step: "02 / Muros y Aislamiento",
+      stepEn: "02 / Walls & Insulation",
+      title: "Muros de Lámina Pintro de 3”",
+      titleEn: "3\" Insulated Pre-Painted Steel Wall Panels",
+      highlight: "Panel Aislado de 3” de Espesor",
+      highlightEn: "3-Inch Insulated Core Panel",
+      metric: "Lámina Pintro 3”",
+      metricEn: "3\" Pre-Painted Steel",
+      metricSub: "Acabado blanco brillante",
+      metricSubEn: "Gloss white interior finish",
+      icon: <ThermometerSnowflake className="w-4 h-4 text-capelton-green" />,
       description:
-        "Núcleo térmico de alta densidad con atenuación acústica de hasta 32 dB. Climatización eficiente en calor desértico o frío extremo.",
+        "Muros perimetrales construidos con panel aislado de lámina pintro de 3 pulgadas de espesor y acabado interior blanco brillante, brindando aislamiento térmico y resistencia en intemperie.",
       descriptionEn:
-        "High-density thermal core with up to 32 dB acoustic dampening. Efficient climate control in desert heat or extreme mountain cold.",
+        "Exterior and interior walls engineered with 3-inch pre-painted steel insulated panels and gloss white interior finish, delivering weather protection and efficient thermal control.",
     },
     {
       id: 2,
-      src: "/images/archived/oficinas_caapelton-04-2-2048x1365.png",
-      label: "Habitabilidad Interior",
-      labelEn: "Interior Living",
-      step: "03 / Despliegue Inmediato",
-      stepEn: "03 / Instant Deployment",
-      title: "Despliegue Plug & Play en 24h",
-      titleEn: "Plug & Play in 24h",
+      src: "/images/models/cm6m/CM-6-BP-ret.jpg",
+      label: "Interiores",
+      labelEn: "Interiors",
+      step: "03 / Habitabilidad",
+      stepEn: "03 / Interior Living",
+      title: "Habitabilidad y Acabados Ejecutivos",
+      titleEn: "Executive Interior & Finishes",
       highlight: "Operativo al conectar acometida",
-      highlightEn: "Fully operational upon grid hookup",
-      metric: "24-48 Horas",
-      metricEn: "24-48 Hours",
-      metricSub: "Instalación en sitio",
-      metricSubEn: "On-site installation",
-      icon: <Zap className="w-5 h-5 text-capelton-green" />,
+      highlightEn: "Fully operational upon hookup",
+      metric: "Plug & Play",
+      metricEn: "Plug & Play",
+      metricSub: "Entrega inmediata",
+      metricSubEn: "Immediate delivery",
+      icon: <Zap className="w-4 h-4 text-capelton-green" />,
       description:
-        "Instalaciones eléctricas industriales ocultas bajo norma NOM, iluminación LED empotrada y acabados ejecutivos listos para trabajar.",
+        "Instalaciones eléctricas industriales bajo norma NOM, piso SPC de alto tránsito, iluminación LED empotrada y acabados ejecutivos listos para trabajar.",
       descriptionEn:
-        "Industrial concealed electrical wiring under NOM standards, recessed LED lighting, and executive finishes ready to work.",
+        "Industrial electrical wiring under NOM standards, high-traffic SPC flooring, recessed LED lighting, and executive finishes ready to work.",
     },
   ];
 
-  // Track scroll progress across the container
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
-  // Synchronize scroll position with active stage
-  useEffect(() => {
-    const unsubscribe = scrollYProgress.on("change", (latest) => {
-      if (latest < 0.35) {
-        setActiveStage(0);
-      } else if (latest < 0.7) {
-        setActiveStage(1);
-      } else {
-        setActiveStage(2);
-      }
-    });
-    return () => unsubscribe();
-  }, [scrollYProgress]);
-
-  const current = stages[activeStage];
+  const currentHotspots = hotspots.filter((h) => h.stageId === activeStage);
+  const activeSpot = currentHotspots.find((h) => h.id === activeHotspot);
 
   return (
     <section
-      id="scrollytelling"
-      ref={containerRef}
-      className="relative h-[280vh] bg-white text-[#1d1d1f]"
+      id="como-construimos"
+      className="relative w-full py-14 sm:py-20 bg-white text-[#1d1d1f]"
+      onClick={() => setActiveHotspot(null)}
     >
-      {/* Sticky Cinematic Viewport Stage */}
-      <div className="sticky top-0 h-screen w-full flex flex-col justify-between items-center px-4 sm:px-6 lg:px-8 py-4 sm:py-6 overflow-hidden">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
         {/* Apple Pearl Ambient Stage Lighting */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-gradient-to-b from-capelton-green/10 via-capelton-green/4 to-transparent rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-b from-capelton-green/10 via-capelton-green/3 to-transparent rounded-full blur-[140px] pointer-events-none" />
 
-        {/* 1. Header & Stage Switcher (Compact, Apple Rhythm) */}
+        {/* 1. Header & Stage Switcher (Clean, no duplicate green title) */}
         <FadeIn direction="up">
-          <div className="relative z-10 text-center max-w-3xl shrink-0 pt-1 sm:pt-2">
-            <p className="text-[11px] sm:text-xs font-semibold text-[#86868b] uppercase tracking-wider mb-1">
-              {t("Cómo construimos • Modelo CM-10M", "How We Build • Model CM-10M")}
-            </p>
-            <SciFiHeading
-              text={t(
-                "Cómo construimos nuestros espacios móviles",
-                "How We Build Our Mobile Spaces"
-              )}
-              as="h2"
-              className="text-xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#1d1d1f] leading-tight"
-              showLaser={false}
-              showHudTag={false}
-              duration={750}
-            />
-            <p className="text-xs sm:text-sm text-[#86868b] mt-1.5 max-w-xl mx-auto">
+          <div className="relative z-10 text-center max-w-3xl shrink-0">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#1d1d1f] leading-tight">
               {t(
-                "Unidad de referencia CM-10M. Las configuraciones y especificaciones varían por modelo.",
-                "Reference unit CM-10M. Configurations and specifications vary by model."
+                "Diseñado para durar. Construido para el trabajo rudo.",
+                "Engineered to endure. Built for heavy-duty work."
               )}
-            </p>
+            </h2>
 
-            {/* Centered Apple View Switcher Pill */}
-            <div className="inline-flex items-center gap-1 p-1 mt-2 sm:mt-2.5 bg-black/[0.04] backdrop-blur-md rounded-full border border-black/8 shadow-xs">
+            {/* View Switcher Pills */}
+            <div className="inline-flex items-center gap-1.5 p-1 bg-black/[0.04] backdrop-blur-md rounded-full border border-black/8 shadow-2xs select-none mt-4">
               {stages.map((stage) => {
                 const label = language === "en" ? stage.labelEn : stage.label;
                 const isActive = activeStage === stage.id;
@@ -307,14 +330,15 @@ export default function AppleScrollytelling() {
                   <button
                     key={stage.id}
                     type="button"
-                    onClick={() => {
+                    onClick={(e) => {
+                      e.stopPropagation();
                       setActiveStage(stage.id);
                       setActiveHotspot(null);
                     }}
-                    className={`px-3 py-1 text-xs rounded-full transition-all duration-200 ${
+                    className={`px-3.5 py-1.5 text-xs sm:text-sm rounded-full transition-all duration-200 cursor-pointer ${
                       isActive
                         ? "bg-black text-white font-semibold shadow-xs"
-                        : "text-[#6e6e73] hover:text-black font-medium"
+                        : "text-[#6e6e73] hover:text-black hover:bg-black/5 font-medium"
                     }`}
                   >
                     {label}
@@ -325,98 +349,194 @@ export default function AppleScrollytelling() {
           </div>
         </FadeIn>
 
-        {/* 2. Responsive 3D Product Stage (Constrained to prevent screen crowding) */}
-        <div className="relative z-10 w-full max-w-5xl flex-1 flex flex-col items-center justify-center min-h-[180px] max-h-[38vh] my-1 sm:my-2">
-          <div className="relative w-full h-full max-w-4xl flex items-center justify-center">
-            {/* 3D Model Image Render Layers */}
-            {stages.map((stage, idx) => (
-              <div
-                key={idx}
-                className={`absolute inset-0 flex items-center justify-center transition-all duration-700 ease-out ${
-                  activeStage === idx
-                    ? "opacity-100 scale-100 filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.08)]"
-                    : "opacity-0 scale-95 pointer-events-none"
-                }`}
-              >
-                <Image
-                  src={stage.src}
-                  alt={language === "en" ? stage.titleEn : stage.title}
-                  fill
-                  priority={idx === 0}
-                  sizes="(max-width: 1280px) 100vw, 1200px"
-                  className="object-contain"
-                />
-              </div>
-            ))}
-
-            {/* Interactive Dynamic Radar Hotspots (Filtered strictly for active stage) */}
-            <div className="absolute inset-0 pointer-events-none">
-              {hotspots
-                .filter((spot) => spot.stageId === activeStage)
-                .map((spot) => {
-                  const isHovered = activeHotspot === spot.id;
-                  const displayTitle = language === "en" ? spot.titleEn : spot.title;
-                  const displayBadge = language === "en" ? spot.badgeEn : spot.badge;
-                  const displayDesc = language === "en" ? spot.descriptionEn : spot.description;
-                  const isBottomHalf = parseInt(spot.y) > 50;
-
-                  return (
-                    <div
-                      key={spot.id}
-                      style={{ left: spot.x, top: spot.y }}
-                      className="absolute transform -translate-x-1/2 -translate-y-1/2 pointer-events-auto transition-all duration-300 opacity-100 scale-100"
-                      onMouseEnter={() => setActiveHotspot(spot.id)}
-                      onMouseLeave={() => setActiveHotspot(null)}
-                      onClick={() => {
-                        setActiveHotspot(activeHotspot === spot.id ? null : spot.id);
-                      }}
-                    >
-                      {/* Pulsing Beacon Dot */}
-                      <div className="relative flex items-center justify-center cursor-pointer group">
-                        <span className="animate-ping absolute inline-flex h-6 w-6 rounded-full bg-capelton-green/40 opacity-75" />
-                        <span className="relative inline-flex items-center justify-center rounded-full h-4 w-4 bg-capelton-green text-white shadow-[0_0_12px_rgba(0,177,64,0.7)] border-2 border-white">
-                          <span className="w-1 h-1 rounded-full bg-white" />
-                        </span>
-
-                        {/* Hotspot Floating Pill Tag */}
-                        <div className="hidden sm:flex absolute left-6 items-center gap-1.5 bg-white/95 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-black/8 shadow-sm whitespace-nowrap transition-all duration-200">
-                          <span className="text-[11px] font-bold text-[#1d1d1f]">
-                            {displayTitle}
-                          </span>
-                          <span className="text-[9px] text-capelton-green font-semibold bg-capelton-green/10 px-1.5 py-0.2 rounded-full">
-                            {displayBadge}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Tooltip Card: opens UPWARDS if spot is in the bottom half so it never overlaps cards below */}
-                      {isHovered && (
-                        <div
-                          className={`absolute ${
-                            isBottomHalf ? "bottom-8" : "top-8"
-                          } left-1/2 -translate-x-1/2 sm:left-6 sm:translate-x-0 w-60 bg-white/95 backdrop-blur-xl p-3.5 rounded-2xl border border-black/10 shadow-xl z-30 animate-in fade-in zoom-in-95 duration-200`}
-                        >
-                          <span className="text-[9px] font-bold text-capelton-green uppercase tracking-wider block mb-0.5">
-                            {displayBadge}
-                          </span>
-                          <h4 className="text-xs font-bold text-black mb-1">
-                            {displayTitle}
-                          </h4>
-                          <p className="text-[11px] text-[#6e6e73] leading-relaxed">
-                            {displayDesc}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
+        {/* 2. Responsive 3D Product Stage with Hotspots */}
+        <div className="relative z-20 w-full max-w-4xl my-6 sm:my-8">
+          <div className="relative w-full aspect-video rounded-2xl bg-gradient-to-b from-[#fbfbfd] to-[#f5f5f7] border border-black/8 shadow-inner select-none">
+            {/* Background Stage Renders (strictly clipped to rounded border) */}
+            <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none">
+              {stages.map((stage, idx) => (
+                <div
+                  key={idx}
+                  className={`absolute inset-0 transition-opacity duration-500 ease-out ${
+                    activeStage === idx
+                      ? "opacity-100 z-10"
+                      : "opacity-0 pointer-events-none z-0"
+                  }`}
+                >
+                  <Image
+                    src={stage.src}
+                    alt={language === "en" ? stage.titleEn : stage.title}
+                    fill
+                    priority={idx === 0}
+                    sizes="(max-width: 1024px) 100vw, 896px"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
             </div>
+
+            {/* Interactive Dynamic Radar Hotspots for Active Stage */}
+            <div className="absolute inset-0 pointer-events-none z-20">
+              {currentHotspots.map((spot) => {
+                const isSelected = activeHotspot === spot.id;
+                const displayName = language === "en" ? spot.nameEn : spot.name;
+                const displayTitle = language === "en" ? spot.titleEn : spot.title;
+                const displayBadge = language === "en" ? spot.badgeEn : spot.badge;
+                const displayDesc = language === "en" ? spot.descriptionEn : spot.description;
+                const spotYNum = parseFloat(spot.y);
+                const spotXNum = parseFloat(spot.x);
+                const isBottomHalf = spotYNum > 55;
+                const isRightHalf = spotXNum > 60;
+                const isLeftHalf = spotXNum < 40;
+                const pos = spot.badgePosition || (isRightHalf ? "left" : "right");
+                const badgePosClass =
+                  pos === "left"
+                    ? "right-full mr-2 top-1/2 -translate-y-1/2"
+                    : pos === "top"
+                    ? "bottom-full mb-1.5 left-1/2 -translate-x-1/2"
+                    : pos === "bottom"
+                    ? "top-full mt-1.5 left-1/2 -translate-x-1/2"
+                    : "left-full ml-2 top-1/2 -translate-y-1/2";
+
+                return (
+                  <div
+                    key={spot.id}
+                    style={{ left: spot.x, top: spot.y }}
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 pointer-events-auto transition-transform duration-200 ${
+                      isSelected ? "z-50 scale-105" : "z-20 hover:scale-105"
+                    }`}
+                    onMouseEnter={() => {
+                      if (typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches) {
+                        setActiveHotspot(spot.id);
+                      }
+                    }}
+                    onMouseLeave={() => {
+                      if (typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches) {
+                        setActiveHotspot(null);
+                      }
+                    }}
+                  >
+                    {/* Hotspot trigger button */}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveHotspot((prev) => (prev === spot.id ? null : spot.id));
+                      }}
+                      className="relative flex items-center justify-center cursor-pointer focus:outline-none group touch-manipulation"
+                      aria-label={displayName}
+                    >
+                      {/* Pulsing Beacon Dot - Centered exactly on (spot.x, spot.y) */}
+                      <span className="relative flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7">
+                        <span className="animate-ping absolute inline-flex h-4 w-4 sm:h-5 sm:w-5 rounded-full bg-capelton-green/50 opacity-75" />
+                        <span className="relative inline-flex items-center justify-center rounded-full h-3.5 w-3.5 sm:h-4 sm:w-4 bg-capelton-green text-white shadow-[0_0_12px_rgba(0,177,64,0.8)] border-2 border-white">
+                          <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-white" />
+                        </span>
+                      </span>
+
+                      {/* Name badge positioned adjacent to dot without shifting dot's anchor */}
+                      <span
+                        className={`absolute ${badgePosClass} px-2 py-0.5 rounded-full backdrop-blur-md border shadow-2xs text-[10px] sm:text-[11px] font-bold transition-all whitespace-nowrap cursor-pointer select-none ${
+                          isSelected
+                            ? "bg-capelton-green text-white border-capelton-green shadow-xs"
+                            : "bg-white/95 text-[#1d1d1f] border-black/10 group-hover:border-capelton-green group-hover:text-capelton-green"
+                        }`}
+                      >
+                        {displayName}
+                      </span>
+                    </button>
+
+                    {/* Popover Card for Desktop: with smart positioning & close button */}
+                    {isSelected && (
+                      <div
+                        onClick={(e) => e.stopPropagation()}
+                        className={`hidden md:block absolute ${
+                          isBottomHalf ? "bottom-full mb-3" : "top-full mt-3"
+                        } ${
+                          isRightHalf
+                            ? "right-0"
+                            : isLeftHalf
+                            ? "left-0"
+                            : "left-1/2 -translate-x-1/2"
+                        } w-60 sm:w-72 max-w-[calc(100vw-2.5rem)] bg-white p-3.5 sm:p-4 rounded-2xl border border-black/10 shadow-[0_20px_50px_rgba(0,0,0,0.2)] z-50 text-left animate-in fade-in zoom-in-95 duration-150`}
+                      >
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-[10px] font-bold text-capelton-green uppercase tracking-wider bg-capelton-green/10 px-2.5 py-0.5 rounded-full">
+                            {displayBadge}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setActiveHotspot(null);
+                            }}
+                            className="p-1 -mr-1 -mt-1 rounded-full text-[#86868b] hover:text-black hover:bg-black/5 transition-colors cursor-pointer"
+                            aria-label={t("Cerrar", "Close")}
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+                        <h4 className="text-xs sm:text-sm font-bold text-[#1d1d1f] mb-1">
+                          {displayTitle}
+                        </h4>
+                        <p className="text-[11px] sm:text-[11.5px] text-[#424245] leading-relaxed">
+                          {displayDesc}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Dedicated Mobile Active Hotspot Information Panel (Cleanly placed below the 3D stage canvas: zero overlap with trailer or spots) */}
+          <div className="md:hidden mt-3 w-full">
+            {activeSpot ? (
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="w-full bg-white p-4 rounded-2xl border border-capelton-green/30 shadow-md text-left transition-all duration-200"
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[10px] font-bold text-capelton-green uppercase tracking-wider bg-capelton-green/10 px-2.5 py-0.5 rounded-full">
+                    {language === "en" ? activeSpot.badgeEn : activeSpot.badge}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveHotspot(null);
+                    }}
+                    className="p-1 -mr-1 -mt-1 rounded-full text-[#86868b] hover:text-black hover:bg-black/5 transition-colors cursor-pointer"
+                    aria-label={t("Cerrar", "Close")}
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+                <h4 className="text-sm font-bold text-[#1d1d1f] mb-1">
+                  {language === "en" ? activeSpot.titleEn : activeSpot.title}
+                </h4>
+                <p className="text-xs text-[#424245] leading-relaxed">
+                  {language === "en" ? activeSpot.descriptionEn : activeSpot.description}
+                </p>
+              </div>
+            ) : (
+              <div className="w-full text-center py-2.5 px-3 bg-black/[0.02] rounded-xl border border-black/5">
+                <span className="text-xs text-[#86868b] inline-flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-capelton-green animate-pulse" />
+                  {t(
+                    "Toca cualquier punto del remolque para ver especificaciones",
+                    "Tap any dot on the trailer to view specifications"
+                  )}
+                </span>
+              </div>
+            )}
           </div>
         </div>
 
-        {/* 3. Modern Dynamic Feature Bento Selector */}
-        <FadeIn direction="up" delay={100} className="w-full max-w-4xl shrink-0 pt-1 pb-1 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3">
+        {/* 3. Bottom 3-Card Stage Selector (Hover & Click driven) */}
+        <FadeIn direction="up" delay={80} className="w-full max-w-4xl pt-1 pb-1 relative z-10">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
             {stages.map((stage) => {
               const isActive = activeStage === stage.id;
               const title = language === "en" ? stage.titleEn : stage.title;
@@ -426,27 +546,28 @@ export default function AppleScrollytelling() {
               return (
                 <div
                   key={stage.id}
-                  onClick={() => {
+                  onClick={(e) => {
+                    e.stopPropagation();
                     setActiveStage(stage.id);
                     setActiveHotspot(null);
                   }}
-                  className={`cursor-pointer rounded-xl p-3 sm:p-3.5 transition-all duration-200 relative border select-none ${
+                  className={`cursor-pointer rounded-2xl p-3 sm:p-4 transition-all duration-200 relative border select-none ${
                     isActive
-                      ? "bg-white border-capelton-green/50 shadow-sm"
-                      : "bg-[#f5f5f7]/70 hover:bg-white border-transparent hover:border-black/5 opacity-80 hover:opacity-100"
+                      ? "bg-white border-capelton-green/50 shadow-md ring-1 ring-capelton-green/20"
+                      : "bg-[#f5f5f7]/70 hover:bg-white border-transparent hover:border-black/5 hover:shadow-2xs opacity-85 hover:opacity-100"
                   }`}
                 >
                   {/* Top Subtle Green Indicator Bar */}
                   {isActive && (
-                    <div className="absolute top-0 left-3 right-3 h-[2px] bg-capelton-green rounded-full" />
+                    <div className="absolute top-0 left-4 right-4 h-[3px] bg-capelton-green rounded-full" />
                   )}
 
                   <div className="flex items-start justify-between mb-1.5">
-                    <div className="w-7 h-7 rounded-lg bg-white flex items-center justify-center shadow-2xs border border-black/5">
+                    <div className="w-7 h-7 rounded-xl bg-white flex items-center justify-center shadow-2xs border border-black/5">
                       {stage.icon}
                     </div>
                     <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full transition-colors ${
+                      className={`text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full transition-colors ${
                         isActive
                           ? "bg-capelton-green/10 text-capelton-green"
                           : "bg-black/5 text-[#86868b]"
@@ -456,10 +577,10 @@ export default function AppleScrollytelling() {
                     </span>
                   </div>
 
-                  <h3 className="text-xs sm:text-sm font-bold text-[#1d1d1f] mb-0.5">
+                  <h3 className="text-xs sm:text-[13px] font-bold text-[#1d1d1f] mb-0.5">
                     {title}
                   </h3>
-                  <p className="text-[11px] text-[#6e6e73] font-normal leading-relaxed line-clamp-2">
+                  <p className="text-[10.5px] text-[#6e6e73] font-normal leading-relaxed line-clamp-2">
                     {desc}
                   </p>
                 </div>
@@ -468,21 +589,21 @@ export default function AppleScrollytelling() {
           </div>
         </FadeIn>
 
-        {/* 4. Bottom Metric Row & CTA Bar */}
-        <FadeIn direction="up" delay={180} className="w-full max-w-4xl shrink-0 pt-2 pb-1 border-t border-black/8 relative z-10">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+        {/* 4. Bottom Specs & Direct Spec Sheet CTA Bar */}
+        <FadeIn direction="up" delay={140} className="w-full max-w-4xl pt-5 pb-1 border-t border-black/8 relative z-10 mt-6">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <div className="flex items-center justify-around w-full sm:w-auto gap-4 sm:gap-8">
               <div>
                 <span className="text-[9px] uppercase tracking-wider text-[#86868b] block">
                   {t("Dimensiones", "Dimensions")}
                 </span>
                 <span className="text-xs sm:text-sm font-bold text-black">
-                  10.0 × 2.5 × 3.4m
+                  10.0 × 2.5 × 3.49m
                 </span>
               </div>
               <div>
                 <span className="text-[9px] uppercase tracking-wider text-[#86868b] block">
-                  {t("Peso neto", "Net weight")}
+                  {t("Peso del remolque", "Trailer weight")}
                 </span>
                 <span className="text-xs sm:text-sm font-bold text-black">
                   2,000 kg
@@ -490,7 +611,7 @@ export default function AppleScrollytelling() {
               </div>
               <div>
                 <span className="text-[9px] uppercase tracking-wider text-[#86868b] block">
-                  {t("Aforo", "Capacity")}
+                  {t("Capacidad sugerida", "Suggested capacity")}
                 </span>
                 <span className="text-xs sm:text-sm font-bold text-capelton-green">
                   {t("7 a 10 personas", "7 to 10 people")}
@@ -498,23 +619,22 @@ export default function AppleScrollytelling() {
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
-              <Link
-                href="/modelos/cm10m"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0066cc] hover:underline"
+            <div className="flex items-center">
+              <button
+                type="button"
+                onClick={() =>
+                  openPdfViewer(
+                    "/fichas-tecnicas/CM-10M.pdf",
+                    "Ficha Técnica Oficial • CM-10M",
+                    "CM-10M"
+                  )
+                }
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0066cc] hover:underline cursor-pointer"
               >
-                <span>{t("Ver ficha completa CM-10M", "View full CM-10M spec sheet")}</span>
+                <Eye className="w-3.5 h-3.5 text-capelton-green" />
+                <span>{t("Consultar Ficha Oficial CM-10M", "Consult Official CM-10M Spec Sheet")}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-              <a
-                href={getWhatsAppUrl("ventas", t("Hola, me interesa conocer más del modelo CM-10M", "Hello, I am interested in learning more about the CM-10M model"))}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackWhatsAppClick("ventas", "scrollytelling_cm10m")}
-                className="px-4 py-1.5 rounded-full text-xs font-bold text-white bg-black hover:bg-capelton-green transition-all shadow-xs"
-              >
-                {t("Cotizar Ventas", "Quote Sales")}
-              </a>
+              </button>
             </div>
           </div>
         </FadeIn>

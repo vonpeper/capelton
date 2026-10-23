@@ -4,12 +4,28 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { MessageCircle, Phone, MapPin, ShieldCheck } from "lucide-react";
-import { categories, CONTACT_INFO } from "@/lib/data";
+import { categories, CONTACT_INFO, SOCIAL_LINKS } from "@/lib/data";
 import { useLanguage } from "@/context/LanguageContext";
 import { usePathname } from "next/navigation";
 import { SITE_CONFIG } from "@/config/site";
 import FadeIn from "@/components/FadeIn";
 import { trackWhatsAppClick, trackPhoneCallClick } from "@/lib/analytics";
+
+function FacebookIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+    </svg>
+  );
+}
+
+function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+    </svg>
+  );
+}
 
 const pulseColumns = [
   { left: "7%", delay: 0, breatheDur: 4.8, beamDur: 5.2, nodeTop: "24%" },
@@ -22,7 +38,7 @@ const pulseColumns = [
 ];
 
 export default function Footer() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const pathname = usePathname();
   const currentYear = new Date().getFullYear();
 
@@ -140,25 +156,50 @@ export default function Footer() {
                   className="inline-flex items-center gap-1.5 text-xs text-capelton-green font-bold px-3 py-1 rounded-full border shadow-[0_0_15px_rgba(0,177,64,0.15)]"
                 >
                   <ShieldCheck className="w-3.5 h-3.5 text-capelton-green" />
-                  {t("Garantía Estructural Certificada", "Certified Structural Warranty")}
+                  {t("Garantía de Fábrica en Chasis y Bastidor", "Direct Factory Warranty on Chassis & Frame")}
                 </span>
+              </div>
+
+              {/* Redes Sociales Oficiales */}
+              <div className="pt-2 flex items-center gap-3">
+                <span className="text-xs text-neutral-400 font-semibold uppercase tracking-wider">
+                  {t("Síguenos:", "Follow Us:")}
+                </span>
+                <a
+                  href={SOCIAL_LINKS.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook Capelton México"
+                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#1877F2] text-white flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-sm"
+                >
+                  <FacebookIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href={SOCIAL_LINKS.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram Capelton México"
+                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] text-white flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-sm"
+                >
+                  <InstagramIcon className="w-4 h-4" />
+                </a>
               </div>
             </div>
 
-            {/* Categorías */}
+            {/* Categorías / US Models */}
             <div className="space-y-3">
               <h4 className="text-xs font-bold uppercase tracking-wider text-white" style={{ color: "#ffffff" }}>
                 {t("Espacios de Trabajo", "Mobile Workspaces")}
               </h4>
               <ul className="space-y-2 text-xs">
-                {categories.slice(0, 7).map((cat) => (
+                {categories.slice(0, 8).map((cat) => (
                   <li key={cat.id}>
                     <Link
                       href={`/categorias/${cat.id}`}
                       className="text-neutral-300 hover:text-capelton-green transition-colors duration-200"
                       style={{ color: "#d1d5db" }}
                     >
-                      {t(cat.name)}
+                      {language === "en" && cat.nameEn ? cat.nameEn : t(cat.name)}
                     </Link>
                   </li>
                 ))}
@@ -178,7 +219,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link href="/#modalidades" className="text-neutral-300 hover:text-capelton-green transition-colors" style={{ color: "#d1d5db" }}>
-                    {t("Renta Flexible para Proyectos", "Jobsite Workspace Options")}
+                    {t("Renta Flexible para Proyectos", "Flexible Rental for Projects")}
                   </Link>
                 </li>
                 <li>
@@ -192,7 +233,7 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#por-que-capelton" className="text-neutral-300 hover:text-capelton-green transition-colors" style={{ color: "#d1d5db" }}>
+                  <Link href="/nosotros#por-que-capelton" className="text-neutral-300 hover:text-capelton-green transition-colors" style={{ color: "#d1d5db" }}>
                     {t("Tres Pilares: Fabricación y Entrega", "Three Pillars: Build & Deliver")}
                   </Link>
                 </li>
@@ -256,8 +297,30 @@ export default function Footer() {
                 <li className="flex items-center gap-2.5">
                   <MapPin className="w-4 h-4 text-capelton-green shrink-0" style={{ color: "#00b140" }} />
                   <span className="text-neutral-300" style={{ color: "#d1d5db" }}>
-                    {t("Cobertura y Envíos a todo México", "Nationwide Coverage & Delivery")}
+                    {t("Cobertura y Envíos a todo México", "Nationwide Coverage & Delivery Across Mexico")}
                   </span>
+                </li>
+                <li className="pt-2 flex items-center gap-3">
+                  <span className="text-neutral-400 font-semibold">{t("Redes:", "Social:")}</span>
+                  <a
+                    href={SOCIAL_LINKS.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-neutral-300 hover:text-white transition-colors"
+                  >
+                    <FacebookIcon className="w-3.5 h-3.5 text-[#1877F2]" />
+                    <span>Facebook</span>
+                  </a>
+                  <span className="text-neutral-600">•</span>
+                  <a
+                    href={SOCIAL_LINKS.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-neutral-300 hover:text-white transition-colors"
+                  >
+                    <InstagramIcon className="w-3.5 h-3.5 text-pink-400" />
+                    <span>Instagram</span>
+                  </a>
                 </li>
               </ul>
             </div>

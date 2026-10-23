@@ -42,10 +42,6 @@ export default function Footer() {
   const pathname = usePathname();
   const currentYear = new Date().getFullYear();
 
-  if (SITE_CONFIG.prelaunchMode && pathname === "/") {
-    return null;
-  }
-
   return (
     <footer
       style={{ backgroundColor: "#000000", color: "#ffffff" }}

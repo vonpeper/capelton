@@ -8,6 +8,7 @@
     "build": "next build",
     "postbuild": "node scripts/restore-api.mjs",
     "deploy:preview": "bash scripts/deploy-preview.sh",
+    "deploy:production": "bash scripts/deploy-production.sh",
     "start": "next start",
     "lint": "next lint"
   },

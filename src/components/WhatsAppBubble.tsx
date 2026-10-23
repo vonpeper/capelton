@@ -13,10 +13,6 @@ export default function WhatsAppBubble() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
-  if (SITE_CONFIG.prelaunchMode && pathname === "/") {
-    return null;
-  }
-
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end select-none">
       {/* Floating Dual Sales / Rentals Selector Card */}

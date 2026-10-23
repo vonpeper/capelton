@@ -152,6 +152,10 @@ export default function Navbar() {
   const pathname = usePathname();
   const activeCategoriesList = categoriesList;
 
+  if (pathname?.startsWith("/cms") || pathname?.startsWith("/admin")) {
+    return null;
+  }
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);

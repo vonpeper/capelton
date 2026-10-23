@@ -14,6 +14,11 @@ import {
   AlertCircle,
   Lock,
   LogOut,
+  User,
+  KeyRound,
+  EyeOff,
+  ShieldAlert,
+  ShieldCheck,
   Image as ImageIcon,
   Video,
   FileText,
@@ -34,6 +39,15 @@ import {
 } from "lucide-react";
 import productsData from "@/data/products.json";
 import { useCMSContent } from "@/context/CMSContext";
+import {
+  AUTHORIZED_EMAIL,
+  validateCredentials,
+  isSessionValid,
+  getSessionUser,
+  destroySession,
+  getLockoutStatus,
+} from "@/lib/cms/cmsAuth";
+import TurnstileWidget from "@/components/TurnstileWidget";
 import {
   HeroContent,
   ReelsSectionContent,
@@ -158,10 +172,19 @@ export default function CMSDashboardPage() {
     importJSON,
   } = useCMSContent();
 
-  // Authentication State
+  // Authentication & Security State
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
-  const [pinInput, setPinInput] = useState<string>("");
-  const [pinError, setPinError] = useState<string>("");
+  const [currentUser, setCurrentUser] = useState<string | null>(null);
+  const [emailInput, setEmailInput] = useState<string>("");
+  const [passwordInput, setPasswordInput] = useState<string>("");
+  const [showPassword, setShowPassword] = useState<boolean>(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [lockout, setLockout] = useState<{ isLocked: boolean; minutesRemaining: number }>({
+    isLocked: false,
+    minutesRemaining: 0,
+  });
 
   // Navigation tab
   const [activeTab, setActiveTab] = useState<
@@ -187,29 +210,54 @@ export default function CMSDashboardPage() {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const auth = sessionStorage.getItem("capelton_cms_auth");
-      if (auth === "true") {
+      if (isSessionValid()) {
         setIsAuthenticated(true);
+        setCurrentUser(getSessionUser() || AUTHORIZED_EMAIL);
+      } else {
+        setIsAuthenticated(false);
+        setLockout(getLockoutStatus());
       }
+
+      // Comprobar validez de sesión periódicamente
+      const interval = setInterval(() => {
+        if (!isSessionValid()) {
+          setIsAuthenticated(false);
+          setLockout(getLockoutStatus());
+        }
+      }, 30000);
+      return () => clearInterval(interval);
     }
   }, []);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Default PIN: capelton2026 or 2026
-    if (pinInput.trim() === "capelton2026" || pinInput.trim() === "2026") {
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
+    setAuthError(null);
+
+    const res = await validateCredentials(emailInput, passwordInput, turnstileToken);
+    if (res.success) {
       setIsAuthenticated(true);
-      sessionStorage.setItem("capelton_cms_auth", "true");
-      setPinError("");
-      showToast("Acceso autorizado al Panel de Marketing", "success");
+      setCurrentUser(getSessionUser() || AUTHORIZED_EMAIL);
+      setAuthError(null);
+      showToast("Acceso autorizado al Panel CMS de Capelton", "success");
     } else {
-      setPinError("PIN incorrecto. (PIN predeterminado: capelton2026)");
+      setAuthError(res.error || "Error al validar credenciales.");
+      setLockout(getLockoutStatus());
     }
+    setIsSubmitting(false);
   };
 
   const handleLogout = () => {
+    destroySession();
     setIsAuthenticated(false);
-    sessionStorage.removeItem("capelton_cms_auth");
+    setCurrentUser(null);
+    setEmailInput("");
+    setPasswordInput("");
+    setTurnstileToken(null);
+    setAuthError(null);
+    showToast("Sesión cerrada correctamente", "info");
   };
 
   const showToast = (message: string, type: "success" | "error" | "info") => {
@@ -280,54 +328,139 @@ export default function CMSDashboardPage() {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#0f1115] text-white flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-[#181b21] rounded-3xl p-8 border border-white/10 shadow-2xl">
-          <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-capelton-green/10 border border-capelton-green/30 mx-auto mb-6 text-capelton-green">
+      <div className="min-h-screen bg-[#0b0d11] text-white flex items-center justify-center p-4 relative overflow-hidden">
+        {/* Glow ambient background in Capelton Green */}
+        <div className="fixed inset-0 pointer-events-none overflow-hidden select-none">
+          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[650px] h-[650px] bg-[radial-gradient(ellipse_at_center,rgba(0,177,64,0.12),transparent_70%)] blur-[120px]" />
+        </div>
+
+        <div className="max-w-md w-full bg-[#14171d] rounded-3xl p-7 sm:p-8 border border-white/10 shadow-2xl relative z-10">
+          <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-capelton-green/10 border border-capelton-green/30 mx-auto mb-6 text-capelton-green shadow-inner">
             <Lock className="w-7 h-7" />
           </div>
+
           <div className="text-center mb-6">
-            <div className="inline-block px-3 py-1 rounded-full bg-capelton-green/10 text-capelton-green text-xs font-mono font-semibold tracking-wider mb-2 uppercase">
-              Capelton México · Marketing
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-capelton-green/10 text-capelton-green text-xs font-mono font-semibold tracking-wider mb-2.5 uppercase border border-capelton-green/20">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              Capelton México · Acceso Seguro
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-white">Panel de Administración CMS</h1>
-            <p className="text-sm text-neutral-400 mt-2">
-              Ingresa el PIN de marketing para gestionar fotografías, textos y videos en vivo.
+            <p className="text-xs text-neutral-400 mt-2 leading-relaxed">
+              Ingresa tus credenciales autorizadas y completa la comprobación de seguridad de Cloudflare para acceder.
             </p>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div>
-              <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-1.5">
-                PIN de Acceso
-              </label>
-              <input
-                type="password"
-                placeholder="capelton2026"
-                value={pinInput}
-                onChange={(e) => setPinInput(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-black/40 border border-neutral-700 text-white placeholder-neutral-500 focus:outline-none focus:border-capelton-green transition-colors text-center text-lg tracking-widest font-mono"
-                autoFocus
-              />
-            </div>
-
-            {pinError && (
-              <div className="text-xs text-red-400 bg-red-950/40 border border-red-800/50 rounded-lg p-2.5 text-center">
-                {pinError}
+          {lockout.isLocked ? (
+            <div className="bg-red-950/40 border border-red-800/60 rounded-2xl p-5 text-center space-y-3">
+              <ShieldAlert className="w-8 h-8 text-red-400 mx-auto" />
+              <h3 className="text-sm font-bold text-red-200 uppercase tracking-wide">
+                Acceso Bloqueado por Seguridad
+              </h3>
+              <p className="text-xs text-red-300 leading-relaxed">
+                Se detectaron múltiples intentos fallidos consecutivos. Por protección de la plataforma, el acceso está bloqueado temporalmente.
+              </p>
+              <div className="text-xs font-mono text-red-400 font-semibold bg-red-900/30 py-1.5 px-3 rounded-lg inline-block">
+                Tiempo restante: ~{lockout.minutesRemaining} minuto(s)
               </div>
-            )}
+            </div>
+          ) : (
+            <form onSubmit={handleLogin} className="space-y-4">
+              {/* Usuario / Correo Electrónico */}
+              <div>
+                <label className="block text-[11px] font-semibold text-neutral-300 uppercase tracking-wider mb-1.5 flex items-center justify-between">
+                  <span>Usuario Autorizado</span>
+                  <span className="text-[10px] text-neutral-500 font-mono">josebautista2104@gmail.com</span>
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-400">
+                    <User className="w-4 h-4" />
+                  </div>
+                  <input
+                    type="email"
+                    required
+                    placeholder="josebautista2104@gmail.com"
+                    value={emailInput}
+                    onChange={(e) => setEmailInput(e.target.value)}
+                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-black/40 border border-neutral-700 text-white placeholder-neutral-500 focus:outline-none focus:border-capelton-green text-sm transition-colors"
+                    autoFocus
+                    autoComplete="username"
+                  />
+                </div>
+              </div>
 
-            <button
-              type="submit"
-              className="w-full py-3.5 rounded-xl bg-capelton-green hover:bg-capelton-darkgreen text-white font-semibold shadow-lg transition-all duration-200 cursor-pointer"
-            >
-              Entrar al Panel
-            </button>
-          </form>
+              {/* Contraseña */}
+              <div>
+                <label className="block text-[11px] font-semibold text-neutral-300 uppercase tracking-wider mb-1.5 flex items-center justify-between">
+                  <span>Contraseña</span>
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-400">
+                    <KeyRound className="w-4 h-4" />
+                  </div>
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    required
+                    placeholder="••••••••••••"
+                    value={passwordInput}
+                    onChange={(e) => setPasswordInput(e.target.value)}
+                    className="w-full pl-10 pr-11 py-3 rounded-xl bg-black/40 border border-neutral-700 text-white placeholder-neutral-500 focus:outline-none focus:border-capelton-green text-sm transition-colors font-mono"
+                    autoComplete="current-password"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-400 hover:text-white transition-colors cursor-pointer"
+                    title={showPassword ? "Ocultar contraseña" : "Ver contraseña"}
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
 
-          <div className="mt-6 pt-6 border-t border-white/5 text-center">
-            <Link href="/" className="text-xs text-neutral-400 hover:text-white transition-colors">
+              {/* Comprobación de Robot Cloudflare Turnstile */}
+              <TurnstileWidget
+                onSuccess={(token) => {
+                  setTurnstileToken(token);
+                  setAuthError(null);
+                }}
+                onExpire={() => setTurnstileToken(null)}
+                onError={() => setTurnstileToken(null)}
+              />
+
+              {/* Alerta de Error */}
+              {authError && (
+                <div className="text-xs text-red-300 bg-red-950/50 border border-red-800/60 rounded-xl p-3 flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                  <span>{authError}</span>
+                </div>
+              )}
+
+              {/* Botón de Acceso */}
+              <button
+                type="submit"
+                disabled={isSubmitting || !turnstileToken || !emailInput.trim() || !passwordInput.trim()}
+                className="w-full py-3.5 rounded-xl bg-capelton-green hover:bg-capelton-darkgreen text-white font-semibold shadow-lg transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              >
+                {isSubmitting ? (
+                  <span>Verificando credenciales...</span>
+                ) : (
+                  <>
+                    <ShieldCheck className="w-4 h-4" />
+                    <span>Ingresar al Panel</span>
+                  </>
+                )}
+              </button>
+            </form>
+          )}
+
+          <div className="mt-6 pt-6 border-t border-white/5 flex items-center justify-between text-xs text-neutral-400">
+            <Link href="/" className="hover:text-white transition-colors">
               ← Volver al sitio principal
             </Link>
+            <span className="text-[10px] text-neutral-500 font-mono flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-capelton-green" />
+              Cloudflare Protected
+            </span>
           </div>
         </div>
       </div>
@@ -418,13 +551,21 @@ export default function CMSDashboardPage() {
             <span>{isSaving ? "Guardando..." : "Guardar Cambios"}</span>
           </button>
 
+          {/* User Badge */}
+          <div className="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-mono">
+            <span className="w-2 h-2 rounded-full bg-capelton-green animate-pulse" />
+            <span className="text-neutral-400">Usuario:</span>
+            <span className="text-white font-medium">{currentUser || AUTHORIZED_EMAIL}</span>
+          </div>
+
           {/* Logout */}
           <button
             onClick={handleLogout}
-            className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-neutral-400 hover:text-white transition-colors cursor-pointer ml-1"
-            title="Cerrar sesión"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-300 hover:text-red-200 text-xs font-medium border border-red-500/20 transition-colors cursor-pointer ml-1"
+            title="Cerrar sesión de forma segura"
           >
-            <LogOut className="w-4 h-4" />
+            <LogOut className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Cerrar Sesión</span>
           </button>
         </div>
       </header>

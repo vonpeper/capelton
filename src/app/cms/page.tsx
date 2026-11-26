@@ -36,19 +36,22 @@ import {
   Search,
   ArrowUp,
   ArrowDown,
+  Activity,
 } from "lucide-react";
 import productsData from "@/data/products.json";
+import initialCmsData from "@/data/cms-content.json";
 import { useCMSContent } from "@/context/CMSContext";
 import {
-  AUTHORIZED_EMAIL,
-  validateCredentials,
   isSessionValid,
   getSessionUser,
   destroySession,
-  getLockoutStatus,
+  isFirstLogin,
 } from "@/lib/cms/cmsAuth";
-import TurnstileWidget from "@/components/TurnstileWidget";
+import AdminLogin from "@/components/AdminLogin";
+import PasswordChangeModal from "@/components/PasswordChangeModal";
+import GoogleIntegrationSection from "@/components/GoogleIntegrationSection";
 import {
+  CMSMasterData,
   HeroContent,
   ReelsSectionContent,
   ReelItemContent,
@@ -62,15 +65,17 @@ import {
   ModelMediaContent,
 } from "@/lib/cms/types";
 
+const typedInitialData = initialCmsData as unknown as CMSMasterData;
+
 // Standard preset catalog images for quick selection
 const PRESET_IMAGES = [
-  { label: "CM-10M Insignia (Fondo Transparente)", src: "/images/models/cm10m.png?v=20261014c" },
+  { label: "CM-10M Insignia (Fondo Transparente)", src: "/images/models/cm10m.webp?v=20261014c" },
   { label: "CM-10M Perspectiva Isométrica", src: "/images/CM_10M_Vista_01_cropped.png" },
-  { label: "CM-14M Unidad Ejecutiva", src: "/images/models/cm14m.png" },
-  { label: "CM-17M Mando Operativo", src: "/images/models/cm17m.png" },
-  { label: "CM-3M Oficina Móvil", src: "/images/models/cm3m.png" },
-  { label: "CMD-12M Dormitorio Masivo", src: "/images/models/cmd12m.png" },
-  { label: "CMS-10M Sanitario Industrial", src: "/images/models/cms10m.png" },
+  { label: "CM-14M Unidad Ejecutiva", src: "/images/models/cm14m.webp" },
+  { label: "CM-17M Mando Operativo", src: "/images/models/cm17m.webp" },
+  { label: "CM-3M Oficina Móvil", src: "/images/models/cm3m.webp" },
+  { label: "CMD-12M Dormitorio Masivo", src: "/images/models/cmd12m.webp" },
+  { label: "CMS-10M Sanitario Industrial", src: "/images/models/cms10m.webp" },
   { label: "CMK-8M Comedor Industrial", src: "/images/models/cmk8m.png" },
   { label: "CMB-10M Minibodega", src: "/images/models/cmb10m.png" },
   { label: "CMM-12CO Clínica Móvil", src: "/images/models/cmm12co.png" },
@@ -154,8 +159,8 @@ const PRESET_FICHAS_EN = [
   { label: "CAP-US-Mobile-Office-8x28-Restroom.pdf • 8×28 ft w/ Restroom", url: "/fichas-tecnicas/CAP-US-Mobile-Office-8x28-Restroom.pdf" },
   { label: "CAP-US-Mobile-Office-8x28-Private-Restroom.pdf • 8×28 ft Private Office w/ Restroom", url: "/fichas-tecnicas/CAP-US-Mobile-Office-8x28-Private-Restroom.pdf" },
   // Portable Booths (Casetas US Offer)
-  { label: "CAP-US-Portable-Booth-4x8.pdf • 4×8 ft Guard Booth", url: "/fichas-tecnicas/CAP-US-Portable-Booth-4x8.pdf" },
   { label: "CAP-US-Portable-Booth-8x8.pdf • 8×8 ft Security Booth (Eq. CMCV-6M2)", url: "/fichas-tecnicas/CAP-US-Portable-Booth-8x8.pdf" },
+  { label: "CAP-US-Portable-Booth-4x8.pdf • 8×8 ft Security Booth (Legacy Alias)", url: "/fichas-tecnicas/CAP-US-Portable-Booth-4x8.pdf" },
 ];
 
 export default function CMSDashboardPage() {
@@ -175,16 +180,10 @@ export default function CMSDashboardPage() {
   // Authentication & Security State
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [currentUser, setCurrentUser] = useState<string | null>(null);
-  const [emailInput, setEmailInput] = useState<string>("");
-  const [passwordInput, setPasswordInput] = useState<string>("");
-  const [showPassword, setShowPassword] = useState<boolean>(false);
-  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
-  const [authError, setAuthError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
-  const [lockout, setLockout] = useState<{ isLocked: boolean; minutesRemaining: number }>({
-    isLocked: false,
-    minutesRemaining: 0,
-  });
+
+  // Password Change State (Obligatorio en primer acceso o voluntario)
+  const [showPasswordChangeModal, setShowPasswordChangeModal] = useState<boolean>(false);
+  const [isMandatoryChange, setIsMandatoryChange] = useState<boolean>(false);
 
   // Navigation tab
   const [activeTab, setActiveTab] = useState<
@@ -199,6 +198,7 @@ export default function CMSDashboardPage() {
     | "projects"
     | "about"
     | "contact"
+    | "google"
   >("hero");
 
   // Notifications
@@ -210,54 +210,69 @@ export default function CMSDashboardPage() {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
+      const searchParams = new URLSearchParams(window.location.search);
+      const requestedTab = searchParams.get("tab");
+      if (
+        requestedTab &&
+        [
+          "hero",
+          "models",
+          "fichas",
+          "reels",
+          "scrolly",
+          "why",
+          "ventarenta",
+          "categories",
+          "projects",
+          "about",
+          "contact",
+          "google",
+        ].includes(requestedTab)
+      ) {
+        setActiveTab(requestedTab as any);
+      }
+
       if (isSessionValid()) {
         setIsAuthenticated(true);
-        setCurrentUser(getSessionUser() || AUTHORIZED_EMAIL);
+        setCurrentUser(getSessionUser() || "Administrador");
+        // Si la sesión está activa pero aún no ha cambiado la clave de fábrica, forzar cambio
+        if (isFirstLogin()) {
+          setIsMandatoryChange(true);
+          setShowPasswordChangeModal(true);
+        }
       } else {
         setIsAuthenticated(false);
-        setLockout(getLockoutStatus());
       }
 
       // Comprobar validez de sesión periódicamente
       const interval = setInterval(() => {
         if (!isSessionValid()) {
           setIsAuthenticated(false);
-          setLockout(getLockoutStatus());
         }
       }, 30000);
       return () => clearInterval(interval);
     }
   }, []);
 
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (isSubmitting) return;
-
-    setIsSubmitting(true);
-    setAuthError(null);
-
-    const res = await validateCredentials(emailInput, passwordInput, turnstileToken);
-    if (res.success) {
-      setIsAuthenticated(true);
-      setCurrentUser(getSessionUser() || AUTHORIZED_EMAIL);
-      setAuthError(null);
-      showToast("Acceso autorizado al Panel CMS de Capelton", "success");
+  const handleLoginSuccess = (session: { email: string; requiresPasswordChange: boolean }) => {
+    setIsAuthenticated(true);
+    setCurrentUser(session.email || getSessionUser() || "Administrador");
+    if (session.requiresPasswordChange) {
+      setIsMandatoryChange(true);
+      setShowPasswordChangeModal(true);
+      showToast("Inicio exitoso. Por seguridad, debes actualizar tu contraseña obligatoriamente.", "info");
     } else {
-      setAuthError(res.error || "Error al validar credenciales.");
-      setLockout(getLockoutStatus());
+      showToast("Acceso autorizado al Panel CMS de Capelton", "success");
     }
-    setIsSubmitting(false);
   };
 
   const handleLogout = () => {
     destroySession();
     setIsAuthenticated(false);
     setCurrentUser(null);
-    setEmailInput("");
-    setPasswordInput("");
-    setTurnstileToken(null);
-    setAuthError(null);
-    showToast("Sesión cerrada correctamente", "info");
+    setShowPasswordChangeModal(false);
+    setIsMandatoryChange(false);
+    showToast("Sesión finalizada exitosamente.", "info");
   };
 
   const showToast = (message: string, type: "success" | "error" | "info") => {
@@ -306,8 +321,16 @@ export default function CMSDashboardPage() {
     try {
       const formData = new FormData();
       formData.append("file", file);
+      const token = typeof window !== "undefined" ? sessionStorage.getItem("capelton_cms_token") || "" : "";
+      const headers: Record<string, string> = {};
+      if (token) {
+        headers["Authorization"] = `Bearer ${token}`;
+        headers["x-cms-secret"] = token;
+      }
+
       const res = await fetch("/api/cms/upload", {
         method: "POST",
+        headers,
         body: formData,
       });
       if (res.ok) {
@@ -327,144 +350,7 @@ export default function CMSDashboardPage() {
   };
 
   if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen bg-[#0b0d11] text-white flex items-center justify-center p-4 relative overflow-hidden">
-        {/* Glow ambient background in Capelton Green */}
-        <div className="fixed inset-0 pointer-events-none overflow-hidden select-none">
-          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[650px] h-[650px] bg-[radial-gradient(ellipse_at_center,rgba(0,177,64,0.12),transparent_70%)] blur-[120px]" />
-        </div>
-
-        <div className="max-w-md w-full bg-[#14171d] rounded-3xl p-7 sm:p-8 border border-white/10 shadow-2xl relative z-10">
-          <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-capelton-green/10 border border-capelton-green/30 mx-auto mb-6 text-capelton-green shadow-inner">
-            <Lock className="w-7 h-7" />
-          </div>
-
-          <div className="text-center mb-6">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-capelton-green/10 text-capelton-green text-xs font-mono font-semibold tracking-wider mb-2.5 uppercase border border-capelton-green/20">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              Capelton México · Acceso Seguro
-            </div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">Panel de Administración CMS</h1>
-            <p className="text-xs text-neutral-400 mt-2 leading-relaxed">
-              Ingresa tus credenciales autorizadas y completa la comprobación de seguridad de Cloudflare para acceder.
-            </p>
-          </div>
-
-          {lockout.isLocked ? (
-            <div className="bg-red-950/40 border border-red-800/60 rounded-2xl p-5 text-center space-y-3">
-              <ShieldAlert className="w-8 h-8 text-red-400 mx-auto" />
-              <h3 className="text-sm font-bold text-red-200 uppercase tracking-wide">
-                Acceso Bloqueado por Seguridad
-              </h3>
-              <p className="text-xs text-red-300 leading-relaxed">
-                Se detectaron múltiples intentos fallidos consecutivos. Por protección de la plataforma, el acceso está bloqueado temporalmente.
-              </p>
-              <div className="text-xs font-mono text-red-400 font-semibold bg-red-900/30 py-1.5 px-3 rounded-lg inline-block">
-                Tiempo restante: ~{lockout.minutesRemaining} minuto(s)
-              </div>
-            </div>
-          ) : (
-            <form onSubmit={handleLogin} className="space-y-4">
-              {/* Usuario / Correo Electrónico */}
-              <div>
-                <label className="block text-[11px] font-semibold text-neutral-300 uppercase tracking-wider mb-1.5 flex items-center justify-between">
-                  <span>Usuario Autorizado</span>
-                  <span className="text-[10px] text-neutral-500 font-mono">josebautista2104@gmail.com</span>
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-400">
-                    <User className="w-4 h-4" />
-                  </div>
-                  <input
-                    type="email"
-                    required
-                    placeholder="josebautista2104@gmail.com"
-                    value={emailInput}
-                    onChange={(e) => setEmailInput(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-black/40 border border-neutral-700 text-white placeholder-neutral-500 focus:outline-none focus:border-capelton-green text-sm transition-colors"
-                    autoFocus
-                    autoComplete="username"
-                  />
-                </div>
-              </div>
-
-              {/* Contraseña */}
-              <div>
-                <label className="block text-[11px] font-semibold text-neutral-300 uppercase tracking-wider mb-1.5 flex items-center justify-between">
-                  <span>Contraseña</span>
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-400">
-                    <KeyRound className="w-4 h-4" />
-                  </div>
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    required
-                    placeholder="••••••••••••"
-                    value={passwordInput}
-                    onChange={(e) => setPasswordInput(e.target.value)}
-                    className="w-full pl-10 pr-11 py-3 rounded-xl bg-black/40 border border-neutral-700 text-white placeholder-neutral-500 focus:outline-none focus:border-capelton-green text-sm transition-colors font-mono"
-                    autoComplete="current-password"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-400 hover:text-white transition-colors cursor-pointer"
-                    title={showPassword ? "Ocultar contraseña" : "Ver contraseña"}
-                  >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-              </div>
-
-              {/* Comprobación de Robot Cloudflare Turnstile */}
-              <TurnstileWidget
-                onSuccess={(token) => {
-                  setTurnstileToken(token);
-                  setAuthError(null);
-                }}
-                onExpire={() => setTurnstileToken(null)}
-                onError={() => setTurnstileToken(null)}
-              />
-
-              {/* Alerta de Error */}
-              {authError && (
-                <div className="text-xs text-red-300 bg-red-950/50 border border-red-800/60 rounded-xl p-3 flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
-                  <span>{authError}</span>
-                </div>
-              )}
-
-              {/* Botón de Acceso */}
-              <button
-                type="submit"
-                disabled={isSubmitting || !turnstileToken || !emailInput.trim() || !passwordInput.trim()}
-                className="w-full py-3.5 rounded-xl bg-capelton-green hover:bg-capelton-darkgreen text-white font-semibold shadow-lg transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-              >
-                {isSubmitting ? (
-                  <span>Verificando credenciales...</span>
-                ) : (
-                  <>
-                    <ShieldCheck className="w-4 h-4" />
-                    <span>Ingresar al Panel</span>
-                  </>
-                )}
-              </button>
-            </form>
-          )}
-
-          <div className="mt-6 pt-6 border-t border-white/5 flex items-center justify-between text-xs text-neutral-400">
-            <Link href="/" className="hover:text-white transition-colors">
-              ← Volver al sitio principal
-            </Link>
-            <span className="text-[10px] text-neutral-500 font-mono flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-capelton-green" />
-              Cloudflare Protected
-            </span>
-          </div>
-        </div>
-      </div>
-    );
+    return <AdminLogin onLoginSuccess={handleLoginSuccess} />;
   }
 
   return (
@@ -492,6 +378,21 @@ export default function CMSDashboardPage() {
         </div>
 
         <div className="flex items-center flex-wrap gap-2">
+          {/* Google Suite & GTM Quick Access */}
+          <button
+            onClick={() => setActiveTab("google")}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+              activeTab === "google"
+                ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/50 shadow-sm shadow-emerald-500/20"
+                : "bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border-emerald-500/30"
+            }`}
+            title="Abrir Centro de Control Google Suite & GTM"
+          >
+            <Activity className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
+            <span>Google Suite & GTM</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          </button>
+
           {/* Live Preview Button */}
           <Link
             href="/preview"
@@ -555,8 +456,22 @@ export default function CMSDashboardPage() {
           <div className="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-mono">
             <span className="w-2 h-2 rounded-full bg-capelton-green animate-pulse" />
             <span className="text-neutral-400">Usuario:</span>
-            <span className="text-white font-medium">{currentUser || AUTHORIZED_EMAIL}</span>
+            <span className="text-white font-medium">{currentUser || "Administrador"}</span>
           </div>
+
+          {/* Cambiar Clave Voluntario */}
+          <button
+            type="button"
+            onClick={() => {
+              setIsMandatoryChange(false);
+              setShowPasswordChangeModal(true);
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white text-xs font-medium border border-white/10 transition-colors cursor-pointer"
+            title="Cambiar contraseña personal de acceso"
+          >
+            <KeyRound className="w-3.5 h-3.5 text-capelton-green" />
+            <span className="hidden xl:inline">Cambiar Clave</span>
+          </button>
 
           {/* Logout */}
           <button
@@ -580,7 +495,8 @@ export default function CMSDashboardPage() {
 
           {[
             { id: "hero", label: "Hero Principal", icon: <Sparkles className="w-4 h-4 text-capelton-green" /> },
-            { id: "models", label: "Modelos y Renders 3D", badge: "31", icon: <Box className="w-4 h-4 text-cyan-400" /> },
+            { id: "google", label: "Google Suite & GTM", badge: "Live", icon: <Activity className="w-4 h-4 text-emerald-400" /> },
+            { id: "models", label: "Modelos y Renders 3D", badge: "30", icon: <Box className="w-4 h-4 text-cyan-400" /> },
             { id: "fichas", label: "Fichas Técnicas (ES / EN)", badge: "Matriz", icon: <FileText className="w-4 h-4 text-rose-400" /> },
             { id: "reels", label: "Videos / Reels Instagram", icon: <Video className="w-4 h-4 text-pink-400" /> },
             { id: "scrolly", label: "Despiece 3D Scrolly", icon: <Layers className="w-4 h-4 text-emerald-400" /> },
@@ -603,7 +519,13 @@ export default function CMSDashboardPage() {
               {item.icon}
               <span className="flex-1">{item.label}</span>
               {"badge" in item && item.badge && (
-                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">
+                <span
+                  className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-bold ${
+                    item.id === "google"
+                      ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                      : "bg-cyan-500/20 text-cyan-300"
+                  }`}
+                >
                   {item.badge}
                 </span>
               )}
@@ -621,7 +543,7 @@ export default function CMSDashboardPage() {
           {/* TAB 1: HERO */}
           {activeTab === "hero" && (
             <SectionHero
-              hero={data.hero}
+              hero={data?.hero || typedInitialData.hero}
               onChange={(nextHero) => updateSection("hero", nextHero)}
               onUploadImage={uploadImageToServer}
             />
@@ -630,7 +552,7 @@ export default function CMSDashboardPage() {
           {/* TAB 2: MODELOS Y RENDERS 3D */}
           {activeTab === "models" && (
             <SectionModels
-              modelsMedia={data.modelsMedia}
+              modelsMedia={data?.modelsMedia || typedInitialData.modelsMedia}
               onUpdateModel={updateModelMedia}
               onUploadImage={uploadImageToServer}
             />
@@ -639,7 +561,7 @@ export default function CMSDashboardPage() {
           {/* TAB: FICHAS TÉCNICAS (MATRIZ GLOBAL ES / EN) */}
           {activeTab === "fichas" && (
             <SectionFichasMatrix
-              modelsMedia={data.modelsMedia}
+              modelsMedia={data?.modelsMedia || typedInitialData.modelsMedia}
               onUpdateModel={updateModelMedia}
               onUploadPDF={uploadImageToServer}
             />
@@ -648,7 +570,7 @@ export default function CMSDashboardPage() {
           {/* TAB 2: REELS & VIDEOS */}
           {activeTab === "reels" && (
             <SectionReels
-              reelsSection={data.reelsSection}
+              reelsSection={data?.reelsSection || typedInitialData.reelsSection}
               onChange={(nextReels) => updateSection("reelsSection", nextReels)}
               onUploadImage={uploadImageToServer}
             />
@@ -657,7 +579,7 @@ export default function CMSDashboardPage() {
           {/* TAB 3: SCROLLYTELLING */}
           {activeTab === "scrolly" && (
             <SectionScrollytelling
-              scrolly={data.scrollytelling}
+              scrolly={data?.scrollytelling || typedInitialData.scrollytelling}
               onChange={(nextScrolly) => updateSection("scrollytelling", nextScrolly)}
               onUploadImage={uploadImageToServer}
             />
@@ -666,7 +588,7 @@ export default function CMSDashboardPage() {
           {/* TAB 4: WHY CAPELTON */}
           {activeTab === "why" && (
             <SectionWhyCapelton
-              why={data.whyCapelton}
+              why={data?.whyCapelton || typedInitialData.whyCapelton}
               onChange={(nextWhy) => updateSection("whyCapelton", nextWhy)}
               onUploadImage={uploadImageToServer}
             />
@@ -675,7 +597,7 @@ export default function CMSDashboardPage() {
           {/* TAB 5: VENTA VS RENTA */}
           {activeTab === "ventarenta" && (
             <SectionVentaRenta
-              ventaRenta={data.ventaRenta}
+              ventaRenta={data?.ventaRenta || typedInitialData.ventaRenta}
               onChange={(nextVR) => updateSection("ventaRenta", nextVR)}
             />
           )}
@@ -683,7 +605,7 @@ export default function CMSDashboardPage() {
           {/* TAB 6: CATEGORIES BENTO */}
           {activeTab === "categories" && (
             <SectionCategories
-              categoriesGrid={data.categoryGrid}
+              categoriesGrid={data?.categoryGrid || typedInitialData.categoryGrid}
               onChange={(nextGrid) => updateSection("categoryGrid", nextGrid)}
               onUploadImage={uploadImageToServer}
             />
@@ -692,7 +614,7 @@ export default function CMSDashboardPage() {
           {/* TAB 7: PROJECTS */}
           {activeTab === "projects" && (
             <SectionProjects
-              projectsSection={data.projectsSection}
+              projectsSection={data?.projectsSection || typedInitialData.projectsSection}
               onChange={(nextProj) => updateSection("projectsSection", nextProj)}
               onUploadImage={uploadImageToServer}
             />
@@ -701,7 +623,7 @@ export default function CMSDashboardPage() {
           {/* TAB 8: ABOUT */}
           {activeTab === "about" && (
             <SectionAbout
-              about={data.aboutSection}
+              about={data?.aboutSection || typedInitialData.aboutSection}
               onChange={(nextAbout) => updateSection("aboutSection", nextAbout)}
             />
           )}
@@ -709,10 +631,13 @@ export default function CMSDashboardPage() {
           {/* TAB 9: CONTACT */}
           {activeTab === "contact" && (
             <SectionContact
-              contact={data.contactSettings}
+              contact={data?.contactSettings || typedInitialData.contactSettings}
               onChange={(nextContact) => updateSection("contactSettings", nextContact)}
             />
           )}
+
+          {/* TAB 10: GOOGLE SUITE & GTM */}
+          {activeTab === "google" && <GoogleIntegrationSection />}
         </main>
       </div>
 
@@ -737,6 +662,22 @@ export default function CMSDashboardPage() {
           <span>{toast.message}</span>
         </div>
       )}
+
+      {/* Modal de Cambio de Contraseña (Obligatorio en primer acceso o voluntario) */}
+      <PasswordChangeModal
+        isOpen={showPasswordChangeModal}
+        isMandatory={isMandatoryChange}
+        onSuccess={() => {
+          setShowPasswordChangeModal(false);
+          setIsMandatoryChange(false);
+          showToast("Contraseña personalizada guardada con éxito", "success");
+        }}
+        onClose={() => {
+          if (!isMandatoryChange) {
+            setShowPasswordChangeModal(false);
+          }
+        }}
+      />
     </div>
   );
 }
@@ -1266,13 +1207,13 @@ function SectionReels({
       titleEn: "New Showcase Video",
       tagline: "Calidad y rigidez comprobada.",
       taglineEn: "Certified structural quality.",
-      quote: "Fabricación de alta ingeniería para obra e industria.",
-      quoteEn: "High engineering manufacturing for industrial sites.",
+      quote: "Fabricación especializada para obra e industria.",
+      quoteEn: "Specialized manufacturing for industrial sites.",
       specs: ["Acero Reforzado", "Entrega Inmediata"],
       specsEn: ["Reinforced Steel", "Immediate Delivery"],
       videoSrc: "/videos/reel-1.mp4",
       posterSrc: "/videos/reel-1.jpg",
-      instagramUrl: "https://www.instagram.com/capeltonmexico/",
+      instagramUrl: "https://www.instagram.com/capelton_co/",
       duration: "0:30",
     };
     onChange({ ...reelsSection, reels: [...reelsSection.reels, newReel] });
@@ -2045,7 +1986,7 @@ function SectionModels({
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
   const categoriesList = [
-    { id: "all", label: "Todos (31)" },
+    { id: "all", label: "Todos (30)" },
     { id: "oficinas", label: "Oficinas Móviles" },
     { id: "casetas", label: "Casetas de Vigilancia" },
     { id: "sanitarios", label: "Sanitarios" },
@@ -2178,7 +2119,7 @@ function SectionModels({
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-white tracking-tight">Modelos y Renders 3D</h2>
             <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-semibold border border-cyan-500/30">
-              31 Modelos Activos
+              30 Modelos Activos
             </span>
           </div>
           <p className="text-xs text-neutral-400 mt-1">
@@ -2522,7 +2463,7 @@ function SectionFichasMatrix({
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
   const categoriesList = [
-    { id: "all", label: "Todos (31)" },
+    { id: "all", label: "Todos (30)" },
     { id: "oficinas", label: "Oficinas Móviles" },
     { id: "casetas", label: "Casetas" },
     { id: "sanitarios", label: "Sanitarios" },

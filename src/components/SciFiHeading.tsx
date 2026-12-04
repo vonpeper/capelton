@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 
 interface SciFiHeadingProps {
   text?: string;
@@ -23,6 +22,7 @@ interface SciFiHeadingProps {
  * - Font: Kanit (Standard family)
  * - Weight: Bold (700) / SemiBold (600) — NO SUPER BOLD (no 900 Black)
  * - Color: Neutral dark (#1d1d1f / #222) — NO arbitrary colors, NO laser glow, NO matrix scramble
+ * - Pure GPU CSS rendering without runtime animation overhead (Zero TBT impact)
  */
 export default function SciFiHeading({
   text,
@@ -30,7 +30,6 @@ export default function SciFiHeading({
   as: Component = "h1",
   className = "",
   align = "center",
-  delay = 100,
 }: SciFiHeadingProps) {
   const contentLines = lines || (text ? [text] : []);
   const fullText = contentLines.join(" ");
@@ -43,15 +42,7 @@ export default function SciFiHeading({
       : "text-center items-center";
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{
-        duration: 0.6,
-        delay: delay > 10 ? (delay / 1000) * 0.4 : delay * 0.4,
-        ease: [0.16, 1, 0.3, 1],
-      }}
+    <div
       className={`relative flex flex-col ${alignClasses} select-text`}
       aria-label={fullText}
     >
@@ -62,6 +53,6 @@ export default function SciFiHeading({
           </span>
         ))}
       </Component>
-    </motion.div>
+    </div>
   );
 }

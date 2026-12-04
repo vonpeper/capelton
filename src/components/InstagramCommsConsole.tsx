@@ -64,56 +64,56 @@ interface ReelItem {
 const REELS_DATA: ReelItem[] = [
   {
     id: 1,
-    channel: "Planta de Fabricación",
-    channelEn: "Manufacturing Plant",
-    code: "ESTRUCTURA",
-    codeEn: "STRUCTURE",
-    title: "Ingeniería y Rigidez Estructural",
-    titleEn: "Engineering & Structural Rigidity",
-    tagline: "Acero reforzado y muros aislados.",
-    taglineEn: "Reinforced steel & insulated walls.",
+    channel: "Fabricación",
+    channelEn: "Manufacturing",
+    code: "FABRICACIÓN",
+    codeEn: "MANUFACTURING",
+    title: "Proceso de fabricación",
+    titleEn: "Manufacturing Process",
+    tagline: "Acero reforzado y aislamiento termoacústico.",
+    taglineEn: "Reinforced steel & thermo-acoustic insulation.",
     quote:
-      "Fabricación con chasis electrogalvanizado y pisos de uso rudo para responder a la operación de tu empresa.",
+      "Fabricación con chasis de acero con protección anticorrosiva y pisos de uso rudo para responder a la operación de tu empresa.",
     quoteEn:
-      "Engineered with electrogalvanized steel chassis and heavy-duty flooring built to last.",
+      "Engineered with anti-corrosion protected steel chassis and heavy-duty flooring built to last.",
     specs: ["Acero Reforzado", "Piso SPC", "Muros Aislados"],
     specsEn: ["Reinforced Steel", "SPC Floor", "Insulated Walls"],
     videoSrc: "/videos/reel-1.mp4",
-    posterSrc: "/videos/reel-1.jpg",
+    posterSrc: "/videos/reel-1.webp",
     instagramUrl: "https://www.instagram.com/p/DdmVHWHBuyK/",
     duration: "0:41",
   },
   {
     id: 2,
-    channel: "Filosofía Capelton",
-    channelEn: "Capelton Standards",
+    channel: "Control de Calidad",
+    channelEn: "Quality Control",
     code: "CALIDAD",
     codeEn: "QUALITY",
-    title: "Estándares de Fabricación",
-    titleEn: "Manufacturing Standards",
-    tagline: "Supervisión directa en planta.",
+    title: "Control de calidad y acabados",
+    titleEn: "Quality Control & Finishes",
+    tagline: "Supervisión técnica directa en planta.",
     taglineEn: "Direct plant quality oversight.",
     quote:
-      "Procesos certificados y acabados durables en cada entrega técnica a nivel nacional.",
+      "Procesos homologados y acabados durables en cada entrega técnica a nivel nacional.",
     quoteEn:
-      "Certified processes and durable finishes delivered nationwide.",
+      "Standardized processes and durable finishes delivered nationwide.",
     specs: ["Procesos Homologados", "Acabados de Uso Rudo", "Supervisión en Planta"],
     specsEn: ["Standardized Process", "Heavy-Duty Finishes", "Plant QA Oversight"],
     videoSrc: "/videos/reel-2.mp4",
-    posterSrc: "/videos/reel-2.jpg",
+    posterSrc: "/videos/reel-2.webp",
     instagramUrl: "https://www.instagram.com/p/Dd4Oc68xq9e/",
     duration: "0:38",
   },
   {
     id: 3,
     channel: "Maniobra y Entrega",
-    channelEn: "On-Site Rigging",
+    channelEn: "Rigging & Delivery",
     code: "ENTREGA",
     codeEn: "DELIVERY",
-    title: "Maniobra y Entrega en Sitio",
-    titleEn: "On-Site Rigging & Delivery",
-    tagline: "Maniobra milimétrica con grúa.",
-    taglineEn: "Precision crane rigging.",
+    title: "Entrega de unidades",
+    titleEn: "Unit Delivery",
+    tagline: "Maniobra milimétrica y nivelación en sitio.",
+    taglineEn: "Precision crane rigging & site leveling.",
     quote:
       "Despliegue de módulos de hasta 14 metros con traslado en plataforma y nivelación en obra.",
     quoteEn:
@@ -121,7 +121,7 @@ const REELS_DATA: ReelItem[] = [
     specs: ["Hasta 14 Metros", "Maniobra con Grúa", "Entrega Nacional"],
     specsEn: ["Up to 14 Meters", "Crane Rigging", "Nationwide Logistics"],
     videoSrc: "/videos/reel-3.mp4",
-    posterSrc: "/videos/reel-3.jpg",
+    posterSrc: "/videos/reel-3.webp",
     instagramUrl: "https://www.instagram.com/p/DcwQZTRBlhu/",
     duration: "0:35",
   },
@@ -219,8 +219,8 @@ export default function InstagramCommsConsole() {
                 <div className="group flex flex-col h-full bg-[#fbfbfd] rounded-2xl sm:rounded-3xl border border-black/8 hover:border-capelton-green/40 transition-all duration-300 p-4 sm:p-5 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)]">
                   {/* Top Card Badge Row */}
                   <div className="flex items-center justify-between text-xs mb-3 px-1 text-neutral-500">
-                    <span className="font-semibold text-capelton-green text-xs">
-                      {language === "en" ? (reel.channelEn || reel.channel) : reel.channel} · {language === "en" ? (reel.codeEn || reel.code) : reel.code}
+                    <span className="font-semibold text-capelton-green text-[11px] uppercase tracking-wider">
+                      {language === "en" ? (reel.codeEn || reel.code) : reel.code}
                     </span>
                     <span className="text-[11px] text-[#86868b]">{reel.duration}</span>
                   </div>
@@ -348,13 +348,13 @@ export default function InstagramCommsConsole() {
               <ExternalLink className="w-3.5 h-3.5 text-neutral-400 group-hover:text-black transition-colors" />
             </a>
             <a
-              href="https://www.instagram.com/capeltonmexico"
+              href="https://www.instagram.com/capelton_co/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#fbfbfd] hover:bg-white border border-black/10 hover:border-capelton-green/40 shadow-xs hover:shadow-md transition-all text-xs font-semibold text-[#1d1d1f] group"
             >
               <InstagramIcon className="w-4 h-4 text-capelton-green group-hover:scale-110 transition-transform" />
-              <span>Instagram @capeltonmexico</span>
+              <span>Instagram @capelton_co</span>
               <ExternalLink className="w-3.5 h-3.5 text-neutral-400 group-hover:text-black transition-colors" />
             </a>
           </div>

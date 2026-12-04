@@ -166,11 +166,20 @@ export interface ProjectItemContent {
   title: string;
   titleEn: string;
   location: string;
+  locationEn?: string;
   category: string;
   categoryEn: string;
   image: string;
   description: string;
   descriptionEn: string;
+  status?: string;
+  statusEn?: string;
+  need?: string;
+  needEn?: string;
+  solution?: string;
+  solutionEn?: string;
+  operation?: string;
+  operationEn?: string;
 }
 
 export interface ProjectsSectionContent {

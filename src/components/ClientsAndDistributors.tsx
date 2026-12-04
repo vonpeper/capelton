@@ -7,6 +7,8 @@ import { ArrowUpRight, ShieldCheck, MapPin, X, MessageCircle, CheckCircle2, Aler
 import FadeIn from "@/components/FadeIn";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCMSContent } from "@/context/CMSContext";
+import { CONTACT_INFO } from "@/lib/data";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 const verifiedClientLogos = [
   { name: "CFE", src: "/images/clients/Logo_CFE-1.svg" },
@@ -48,12 +50,16 @@ const projects = [
     category: "Complejo Habitacional & Cocina",
     categoryEn: "Housing Complex & Kitchen",
     image: "/images/proyectos/CFE.webp",
+    status: "Proyecto concluido y entregado",
+    statusEn: "Completed and delivered project",
     brief: "Módulos de dormitorio masivo y cocina industrial para cuadrillas de mantenimiento hidroeléctrico.",
     briefEn: "High-capacity sleeper modules and industrial kitchen unit for hydroelectric maintenance crews.",
-    need: "Alojamiento y servicios de alimentación para cuadrillas técnicas en sitio remoto de alta exigencia.",
-    needEn: "Housing and dining facilities for technical crews deployed at a demanding remote worksite.",
-    solution: "Módulos habitacionales CM con aislamiento térmico y unidad de cocina industrial equipada.",
-    solutionEn: "Insulated CM sleeper modules combined with fully equipped industrial kitchen unit.",
+    need: "Alojamiento y servicios de alimentación para cuadrillas técnicas durante maniobras en presa hidroeléctrica en sitio remoto.",
+    needEn: "Housing and dining facilities for technical crews deployed at a demanding remote hydroelectric worksite.",
+    solution: "Complejo modular con dormitorios masivos aislados térmicamente y unidad de cocina industrial equipada.",
+    solutionEn: "Insulated modular sleeper complex combined with fully equipped industrial kitchen unit.",
+    operation: "Hospedaje continuo y preparación de alimentos en sitio para el personal técnico sin desplazamientos diarios.",
+    operationEn: "Continuous on-site accommodation and dining services for technical crews, eliminating daily transit.",
   },
   {
     title: "SEMAR • Secretaría de Marina",
@@ -63,12 +69,16 @@ const projects = [
     category: "Mando Operativo CM-17M",
     categoryEn: "Operational Command CM-17M",
     image: "/images/proyectos/AIFA.webp",
+    status: "Proyecto concluido y entregado",
+    statusEn: "Completed and delivered project",
     brief: "Espacio insignia de 17 metros para oficinas de supervisión y centro de control estratégico en sitio.",
     briefEn: "17-meter flagship unit for on-site executive supervision and strategic airfield command.",
-    need: "Centro de supervisión y coordinación operativa de gran escala durante trabajos de despliegue.",
+    need: "Centro de mando y supervisión en sitio de gran escala durante despliegues y control perimetral.",
     needEn: "Large-scale on-site supervision and command center during strategic airfield deployment.",
-    solution: "Oficina móvil insignia CM-17M de 17 metros con áreas privadas de mando y sala de juntas.",
-    solutionEn: "Flagship 17-meter CM-17M mobile office with private command quarters and conference room.",
+    solution: "Oficina móvil insignia CM-17M de 17 metros con áreas privadas de mando y sala técnica de juntas.",
+    solutionEn: "Flagship 17-meter CM-17M mobile office with private command quarters and technical conference room.",
+    operation: "Coordinación técnica, supervisión de obra aeroportuaria y centro de juntas estratégicas en pista.",
+    operationEn: "Technical coordination, airfield worksite supervision, and strategic meeting center directly on site.",
   },
   {
     title: "Michelin Car Center",
@@ -78,12 +88,16 @@ const projects = [
     category: "Comercial & Módulo de Atención",
     categoryEn: "Commercial & Mobile Workshop",
     image: "/images/proyectos/MICHELIN.webp",
+    status: "Proyecto concluido y entregado",
+    statusEn: "Completed and delivered project",
     brief: "Módulo de atención corporativa y recepción de clientes con acabados ejecutivos de rápida instalación.",
     briefEn: "Corporate customer service and reception unit with executive finishes deployed rapidly.",
-    need: "Punto de atención al cliente y ventas de rápida instalación sin obra civil permanente.",
+    need: "Módulo de recepción comercial y punto de venta ágil en predio urbano sin requerir obra civil permanente.",
     needEn: "Customer service and retail consultation point deployed rapidly without permanent civil construction.",
     solution: "Módulo ejecutivo CM-6M climatizado con piso SPC, ventanería panorámica y acabados corporativos.",
     solutionEn: "Executive climate-controlled CM-6M unit with SPC flooring, panoramic windows, and corporate finish.",
+    operation: "Atención comercial a clientes, asesoría técnica de neumáticos y recepción administrativa en patio.",
+    operationEn: "Commercial customer reception, technical tire consultation, and on-site administrative handovers.",
   },
   {
     title: "Liverpool Car Center",
@@ -93,12 +107,16 @@ const projects = [
     category: "Logística y Servicio",
     categoryEn: "Logistics & Service",
     image: "/images/proyectos/LIVERPOOL.webp",
+    status: "Proyecto concluido y entregado",
+    statusEn: "Completed and delivered project",
     brief: "Espacio climatizado de rápida instalación para control administrativo y servicios técnicos automotrices.",
     briefEn: "Rapid-installation climate-controlled office for fleet management and automotive technical services.",
-    need: "Espacio técnico de control operativo contiguo a zona de maniobra de servicio.",
+    need: "Espacio de control logístico y técnico contiguo a zona de maniobras automotrices.",
     needEn: "Technical operations office positioned directly adjacent to busy vehicle service bays.",
-    solution: "Módulo móvil reforzado con distribución adaptada para supervisión y entrega de unidades.",
+    solution: "Módulo móvil reforzado con distribución adaptada para supervisión operativa y entrega técnica.",
     solutionEn: "Heavy-duty mobile workspace configured for site supervision and client vehicle handovers.",
+    operation: "Control administrativo de flotilla vehicular, recepción de insumos y entrega de unidades.",
+    operationEn: "Fleet administrative management, parts reception, and vehicle handover operations.",
   },
   {
     title: "Juzgado Itinerante",
@@ -108,12 +126,16 @@ const projects = [
     category: "Poder Judicial",
     categoryEn: "Judicial Branch",
     image: "/images/proyectos/JURADO.webp",
+    status: "Proyecto concluido y entregado",
+    statusEn: "Completed and delivered project",
     brief: "Oficina móvil adaptada para impartición de justicia y audiencias periciales en campo.",
     briefEn: "Mobile office adapted for judicial proceedings and on-site expert hearings.",
-    need: "Módulo digno y climatizado para atención ciudadana y audiencias periciales foráneas.",
+    need: "Espacio digno, privado y climatizado para audiencias periciales y atención ciudadana foránea.",
     needEn: "Dignified, climate-controlled space for public hearings and itinerant court proceedings.",
-    solution: "Unidad CM-10M con doble privado, aislamiento termoacústico y cableado estructurado.",
+    solution: "Unidad CM-10M con doble privado, aislamiento termoacústico y cableado estructurado para cómputo.",
     solutionEn: "CM-10M mobile office with private hearing rooms, thermo-acoustic insulation, and data cabling.",
+    operation: "Impartición de audiencias periciales foráneas, desahogo de pruebas y atención ciudadana directa.",
+    operationEn: "Itinerant judicial hearings, forensic expert evaluations, and direct citizen legal attention.",
   },
   {
     title: "Unidad Médica Comunitaria",
@@ -123,12 +145,16 @@ const projects = [
     category: "Salud Comunitaria",
     categoryEn: "Community Health",
     image: "/images/proyectos/MASTO.webp",
+    status: "Proyecto concluido y entregado",
+    statusEn: "Completed and delivered project",
     brief: "Clínica móvil con acabados sanitarios y aire acondicionado para brigadas de salud preventiva.",
     briefEn: "Mobile clinic with sanitary finishes and high-efficiency climate control for preventive health brigades.",
-    need: "Consultorio móvil de diagnóstico preventivo con condiciones sanitarias certificables.",
+    need: "Consultorio móvil de diagnóstico preventivo y mastografía con condiciones higiénicas certificables.",
     needEn: "Preventive health screening mobile clinic adhering to certifiable sanitation protocols.",
-    solution: "Módulo de salud con superficies lavables antibacterianas, aire acondicionado y área de auscultación.",
+    solution: "Módulo de salud con superficies lavables antibacterianas, climatización Minisplit y área privada de auscultación.",
     solutionEn: "Mobile healthcare unit with washable antimicrobial surfaces, Minisplit HVAC, and clinical examination space.",
+    operation: "Brigadas itinerantes de mastografía y consultas médicas de prevención en comunidades de difícil acceso.",
+    operationEn: "Itinerant mammography brigades and preventive clinical consultations in communities without fixed clinics.",
   },
 ];
 
@@ -232,6 +258,10 @@ export default function ClientsAndDistributors() {
       needEn: (cmsMatch as any).needEn || p.needEn,
       solution: (cmsMatch as any).solution || p.solution,
       solutionEn: (cmsMatch as any).solutionEn || p.solutionEn,
+      operation: (cmsMatch as any).operation || p.operation,
+      operationEn: (cmsMatch as any).operationEn || p.operationEn,
+      status: (cmsMatch as any).status || p.status,
+      statusEn: (cmsMatch as any).statusEn || p.statusEn,
       brief: (cmsMatch as any).description || p.brief,
       briefEn: (cmsMatch as any).descriptionEn || p.briefEn,
     };
@@ -275,7 +305,7 @@ export default function ClientsAndDistributors() {
                   >
                     <Image
                       src={client.src}
-                      alt={client.name}
+                      alt={`Logotipo institucional ${client.name} - Cliente de Capelton México`}
                       fill
                       sizes="200px"
                       className="object-contain"
@@ -300,7 +330,7 @@ export default function ClientsAndDistributors() {
                   {t("EN TERRITORIO REAL", "ON THE GROUND")}
                 </span>
                 <h3 className="text-3xl sm:text-4xl font-bold text-black tracking-tight leading-[1.12]">
-                  {t("Proyectos entregados en campo", "Field Projects & Deliveries")}
+                  {t("Proyectos y clientes seleccionados", "Selected Projects & Clients")}
                 </h3>
                 <p className="text-xs sm:text-sm text-[#6e6e73] font-normal leading-relaxed mt-2 max-w-xl">
                   {t(
@@ -319,7 +349,7 @@ export default function ClientsAndDistributors() {
             </div>
           </FadeIn>
 
-          {/* Grid de Proyectos: Imagen, Título blanco y Ubicación en texto pequeño */}
+          {/* Grid de Proyectos: Imagen, Título blanco, Ubicación y Badge de estado */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {activeProjects.map((proj, idx) => {
               const title = language === "en" && proj.titleEn ? proj.titleEn : proj.title;
@@ -335,7 +365,7 @@ export default function ClientsAndDistributors() {
                     {/* Background Image */}
                     <Image
                       src={proj.image}
-                      alt={title}
+                      alt={`${title} - Solución modular instalada en ${location} | Capelton México`}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -343,6 +373,14 @@ export default function ClientsAndDistributors() {
 
                     {/* Gradient Overlay for high-contrast white text */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10 group-hover:from-black/90 transition-colors" />
+
+                    {/* Top Status Badge */}
+                    <div className="absolute top-4 left-4 z-10">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-black/60 backdrop-blur-md text-white border border-white/15 shadow-sm">
+                        <span className="w-1.5 h-1.5 rounded-full bg-capelton-green" />
+                        {language === "en" ? "Project Delivered" : "Proyecto entregado"}
+                      </span>
+                    </div>
 
                     {/* Card Content: Título blanco y ubicación en texto pequeño */}
                     <div className="absolute bottom-0 inset-x-0 p-6 flex flex-col justify-end">
@@ -354,7 +392,7 @@ export default function ClientsAndDistributors() {
                         <span>{location}</span>
                       </div>
                       <span className="text-[11px] font-semibold text-white/60 group-hover:text-white flex items-center gap-1 mt-3 transition-colors">
-                        {t("Ver explicación breve", "View brief details")} &rarr;
+                        {t("Ver caso de aplicación", "View application case")} &rarr;
                       </span>
                     </div>
                   </div>
@@ -388,7 +426,7 @@ export default function ClientsAndDistributors() {
               <div className="relative w-48 h-16 shrink-0 flex items-center justify-center p-2 bg-[#fbfbfd] rounded-xl border border-black/5">
                 <Image
                   src="/images/clients/logo-vexon-oficial.png"
-                  alt="Distribuidor Autorizado Capelton"
+                  alt="VEXON (Distribución y Logística de Módulos) - Distribuidor Autorizado Capelton en Metepec / Toluca, Estado de México"
                   fill
                   className="object-contain p-1"
                 />
@@ -399,6 +437,13 @@ export default function ClientsAndDistributors() {
                     <ShieldCheck className="w-3.5 h-3.5 text-capelton-green" />
                     {t("Distribuidor Autorizado de Fábrica", "Authorized Factory Distributor")}
                   </span>
+                </div>
+                <h4 className="text-base font-bold text-black mb-0.5">
+                  VEXON (Distribución y Logística de Módulos)
+                </h4>
+                <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs text-[#6e6e73] font-medium mb-2">
+                  <MapPin className="w-3.5 h-3.5 text-capelton-green shrink-0" />
+                  <span>{t("Metepec / Valle de Toluca, Estado de México", "Metepec / Toluca Valley, State of Mexico")}</span>
                 </div>
                 <p className="text-xs text-[#515154] leading-relaxed">
                   {t(
@@ -417,8 +462,8 @@ export default function ClientsAndDistributors() {
                   {t("Aviso importante:", "Important notice:")}{" "}
                 </strong>
                 {t(
-                  "Para garantizar la autenticidad, certificación estructural y validez total de la garantía de fábrica, adquiera sus unidades únicamente a través de distribuidores autorizados o directamente con Capelton.",
-                  "To ensure authenticity, certified engineering compliance, and full factory warranty validity, acquire your units exclusively through authorized distributors or directly with Capelton."
+                  "Para garantizar la autenticidad, calidad constructiva y validez total de la garantía de fábrica, adquiera sus unidades únicamente a través de distribuidores autorizados o directamente con Capelton.",
+                  "To ensure authenticity, constructive quality, and full factory warranty validity, acquire your units exclusively through authorized distributors or directly with Capelton."
                 )}
               </p>
             </div>
@@ -430,11 +475,14 @@ export default function ClientsAndDistributors() {
       {selectedProject && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200"
-          onClick={() => setSelectedProject(null)}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setSelectedProject(null);
+            }
+          }}
         >
           <div
             className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative animate-in zoom-in-95 duration-200 border border-black/5"
-            onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
             <button
@@ -450,7 +498,7 @@ export default function ClientsAndDistributors() {
             <div className="relative w-full h-48 sm:h-56 rounded-2xl overflow-hidden mb-5 bg-neutral-100">
               <Image
                 src={selectedProject.image}
-                alt={language === "en" && selectedProject.titleEn ? selectedProject.titleEn : selectedProject.title}
+                alt={`${language === "en" && selectedProject.titleEn ? selectedProject.titleEn : selectedProject.title} - Proyecto modular entregado en ${language === "en" && selectedProject.locationEn ? selectedProject.locationEn : selectedProject.location} | Capelton México`}
                 fill
                 className="object-cover"
               />
@@ -465,7 +513,7 @@ export default function ClientsAndDistributors() {
             </div>
 
             {/* Header info */}
-            <div className="mb-4 pr-6">
+            <div className="mb-3 pr-6">
               <span className="text-[11px] font-semibold text-capelton-green uppercase tracking-wider block mb-1">
                 {language === "en" && selectedProject.categoryEn
                   ? selectedProject.categoryEn
@@ -478,10 +526,20 @@ export default function ClientsAndDistributors() {
               </h3>
             </div>
 
+            {/* Status Badge */}
+            <div className="mb-4">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-capelton-green/10 text-capelton-green border border-capelton-green/20">
+                <CheckCircle2 className="w-3.5 h-3.5 text-capelton-green" />
+                {language === "en"
+                  ? (selectedProject.statusEn || "Completed and delivered project")
+                  : (selectedProject.status || "Proyecto concluido y entregado")}
+              </span>
+            </div>
+
             {/* Explicación Breve */}
-            <div className="mb-6 p-4 rounded-2xl bg-[#f5f5f7] border border-black/5">
+            <div className="mb-5 p-4 rounded-2xl bg-[#f5f5f7] border border-black/5">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#86868b] block mb-1">
-                {t("Explicación breve", "Brief Overview")}
+                {t("Resumen del proyecto", "Project Summary")}
               </span>
               <p className="text-xs sm:text-sm text-[#1d1d1f] leading-relaxed">
                 {language === "en" && selectedProject.briefEn
@@ -490,34 +548,62 @@ export default function ClientsAndDistributors() {
               </p>
             </div>
 
-            {/* Need & Solution bullets */}
-            <div className="space-y-2 mb-6 text-xs text-[#515154]">
-              <div className="flex items-start gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-capelton-green shrink-0 mt-0.5" />
-                <div>
-                  <strong className="text-black">{language === "en" ? "Need: " : "Necesidad: "}</strong>
-                  <span>{language === "en" && selectedProject.needEn ? selectedProject.needEn : selectedProject.need}</span>
+            {/* 3 Casos de aplicación estructurados */}
+            <div className="space-y-3 mb-6">
+              <div className="p-3.5 rounded-xl bg-white border border-neutral-200/80 shadow-2xs">
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="w-5 h-5 rounded-full bg-capelton-green/10 text-capelton-green font-bold text-[11px] flex items-center justify-center shrink-0">
+                    1
+                  </span>
+                  <strong className="text-xs font-bold text-black uppercase tracking-wide">
+                    {language === "en" ? "Client Need" : "Necesidad del cliente"}
+                  </strong>
                 </div>
+                <p className="text-xs text-[#515154] pl-7 leading-relaxed">
+                  {language === "en" && selectedProject.needEn ? selectedProject.needEn : selectedProject.need}
+                </p>
               </div>
-              <div className="flex items-start gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-capelton-green shrink-0 mt-0.5" />
-                <div>
-                  <strong className="text-black">{language === "en" ? "Delivered Solution: " : "Solución entregada: "}</strong>
-                  <span>{language === "en" && selectedProject.solutionEn ? selectedProject.solutionEn : selectedProject.solution}</span>
+
+              <div className="p-3.5 rounded-xl bg-white border border-neutral-200/80 shadow-2xs">
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="w-5 h-5 rounded-full bg-capelton-green/10 text-capelton-green font-bold text-[11px] flex items-center justify-center shrink-0">
+                    2
+                  </span>
+                  <strong className="text-xs font-bold text-black uppercase tracking-wide">
+                    {language === "en" ? "Modular Solution Delivered" : "Solución modular entregada"}
+                  </strong>
                 </div>
+                <p className="text-xs text-[#515154] pl-7 leading-relaxed">
+                  {language === "en" && selectedProject.solutionEn ? selectedProject.solutionEn : selectedProject.solution}
+                </p>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-white border border-neutral-200/80 shadow-2xs">
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="w-5 h-5 rounded-full bg-capelton-green/10 text-capelton-green font-bold text-[11px] flex items-center justify-center shrink-0">
+                    3
+                  </span>
+                  <strong className="text-xs font-bold text-black uppercase tracking-wide">
+                    {language === "en" ? "Operational Use of the Unit" : "Uso operativo de la unidad"}
+                  </strong>
+                </div>
+                <p className="text-xs text-[#515154] pl-7 leading-relaxed">
+                  {language === "en" && selectedProject.operationEn ? selectedProject.operationEn : selectedProject.operation}
+                </p>
               </div>
             </div>
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-3">
               <a
-                href={`https://wa.me/525529640104?text=${encodeURIComponent(
+                href={`${CONTACT_INFO.ventas.waLink}?text=${encodeURIComponent(
                   language === "en"
                     ? `Hello, I would like to request information on a project similar to: ${selectedProject.titleEn || selectedProject.title}`
                     : `Hola, me interesa conocer información de un proyecto similar a: ${selectedProject.title}`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("ventas", `portfolio_project_${selectedProject.title}`)}
                 className="w-full py-3 px-5 rounded-full text-xs font-semibold text-white bg-black hover:bg-capelton-green transition-all shadow-sm flex items-center justify-center gap-2"
               >
                 <MessageCircle className="w-3.5 h-3.5 fill-white" />

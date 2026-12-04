@@ -34,3 +34,56 @@ if (fs.existsSync(adminHtml)) {
   console.log("Generated out/admin/index.html for trailing slash compatibility.");
 }
 
+const usHtml = path.join(rootDir, "out", "us.html");
+const usDir = path.join(rootDir, "out", "us");
+if (fs.existsSync(usHtml)) {
+  fs.mkdirSync(usDir, { recursive: true });
+  fs.copyFileSync(usHtml, path.join(usDir, "index.html"));
+  console.log("Generated out/us/index.html for trailing slash compatibility.");
+}
+
+const adminGoogleHtml = path.join(rootDir, "out", "admin", "google.html");
+const adminGoogleDir = path.join(rootDir, "out", "admin", "google");
+if (fs.existsSync(adminGoogleHtml)) {
+  fs.mkdirSync(adminGoogleDir, { recursive: true });
+  fs.copyFileSync(adminGoogleHtml, path.join(adminGoogleDir, "index.html"));
+  console.log("Generated out/admin/google/index.html for trailing slash compatibility.");
+}
+
+const cmsGoogleHtml = path.join(rootDir, "out", "cms", "google.html");
+const cmsGoogleDir = path.join(rootDir, "out", "cms", "google");
+if (fs.existsSync(cmsGoogleHtml)) {
+  fs.mkdirSync(cmsGoogleDir, { recursive: true });
+  fs.copyFileSync(cmsGoogleHtml, path.join(cmsGoogleDir, "index.html"));
+  console.log("Generated out/cms/google/index.html for trailing slash compatibility.");
+}
+
+const usPagesToSync = [
+  "products",
+  "how-we-build",
+  "custom-builds",
+  "projects",
+  "about",
+  "contact",
+  "our-company",
+  "privacy",
+  "privacy-policy",
+];
+
+for (const pageName of usPagesToSync) {
+  const usPageHtml = path.join(rootDir, "out", "us", `${pageName}.html`);
+  const rootPageHtml = path.join(rootDir, "out", `${pageName}.html`);
+  const rootPageDir = path.join(rootDir, "out", pageName);
+  const usPageDir = path.join(rootDir, "out", "us", pageName);
+
+  if (fs.existsSync(usPageHtml)) {
+    fs.copyFileSync(usPageHtml, rootPageHtml);
+    fs.mkdirSync(rootPageDir, { recursive: true });
+    fs.copyFileSync(usPageHtml, path.join(rootPageDir, "index.html"));
+    fs.mkdirSync(usPageDir, { recursive: true });
+    fs.copyFileSync(usPageHtml, path.join(usPageDir, "index.html"));
+    console.log(`Synchronized out/${pageName} and out/us/${pageName} from out/us/${pageName}.html.`);
+  }
+}
+
+

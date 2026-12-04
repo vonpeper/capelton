@@ -8,13 +8,13 @@
     "headlineEn": "Mobile offices and tailored modular spaces.",
     "subtitle": "Fabricamos espacios móviles que se adaptan a tu forma de trabajar.",
     "subtitleEn": "We build mobile spaces that adapt to the way you work.",
-    "ctaPrimaryText": "Cotizar Venta",
-    "ctaPrimaryTextEn": "Direct Sale Quote",
+    "ctaPrimaryText": "Solicitar cotización",
+    "ctaPrimaryTextEn": "Request a Quote",
     "ctaPrimaryLink": "https://wa.link/n81wvt",
-    "ctaSecondaryText": "Cotizar Renta",
-    "ctaSecondaryTextEn": "Rental Quote",
-    "ctaSecondaryLink": "https://wa.link/x5qgqf",
-    "flagshipImage": "/images/models/cm10m.png?v=20261014c",
+    "ctaSecondaryText": "Explorar productos",
+    "ctaSecondaryTextEn": "Explore Products",
+    "ctaSecondaryLink": "#catalogo",
+    "flagshipImage": "/images/models/cm10m-720w.webp?v=2027",
     "flagshipFootnote": "",
     "flagshipFootnoteEn": "",
     "logisticsBanner": "RED LOGÍSTICA CAPELTON MÉXICO • COBERTURA EN LOS 32 ESTADOS",
@@ -30,16 +30,16 @@
     "reels": [
       {
         "id": 1,
-        "channel": "Planta de Fabricación",
-        "channelEn": "Manufacturing Plant",
-        "code": "ESTRUCTURA",
-        "codeEn": "STRUCTURE",
-        "title": "Ingeniería y Rigidez Estructural",
-        "titleEn": "Engineering & Structural Rigidity",
+        "channel": "Fabricación",
+        "channelEn": "Manufacturing",
+        "code": "FABRICACIÓN",
+        "codeEn": "MANUFACTURING",
+        "title": "Proceso de fabricación",
+        "titleEn": "Manufacturing Process",
         "tagline": "Acero reforzado y muros aislados.",
         "taglineEn": "Reinforced steel & insulated walls.",
-        "quote": "Fabricación con chasis electrogalvanizado y pisos de uso rudo para responder a la operación de tu empresa.",
-        "quoteEn": "Engineered with electrogalvanized steel chassis and heavy-duty flooring built to last.",
+        "quote": "Fabricación con chasis de acero con protección anticorrosiva y pisos de uso rudo para responder a la operación de tu empresa.",
+        "quoteEn": "Engineered with anti-corrosion protected steel chassis and heavy-duty flooring built to last.",
         "specs": [
           "Acero Reforzado",
           "Piso SPC",
@@ -51,22 +51,22 @@
           "Insulated Walls"
         ],
         "videoSrc": "/videos/reel-1.mp4",
-        "posterSrc": "/videos/reel-1.jpg",
+        "posterSrc": "/videos/reel-1.webp",
         "instagramUrl": "https://www.instagram.com/p/DdmVHWHBuyK/",
         "duration": "0:41"
       },
       {
         "id": 2,
-        "channel": "Filosofía Capelton",
-        "channelEn": "Capelton Standards",
+        "channel": "Control de Calidad",
+        "channelEn": "Quality Control",
         "code": "CALIDAD",
         "codeEn": "QUALITY",
-        "title": "Estándares de Fabricación",
-        "titleEn": "Manufacturing Standards",
+        "title": "Control de calidad y acabados",
+        "titleEn": "Quality Control & Finishes",
         "tagline": "Supervisión directa en planta.",
         "taglineEn": "Direct plant quality oversight.",
-        "quote": "Procesos certificados y acabados durables en cada entrega técnica a nivel nacional.",
-        "quoteEn": "Certified processes and durable finishes delivered nationwide.",
+        "quote": "Procesos estandarizados y acabados durables en cada entrega técnica a nivel nacional.",
+        "quoteEn": "Standardized processes and durable finishes delivered nationwide.",
         "specs": [
           "Procesos Homologados",
           "Acabados de Uso Rudo",
@@ -78,18 +78,18 @@
           "Plant QA Oversight"
         ],
         "videoSrc": "/videos/reel-2.mp4",
-        "posterSrc": "/videos/reel-2.jpg",
+        "posterSrc": "/videos/reel-2.webp",
         "instagramUrl": "https://www.instagram.com/p/Dd4Oc68xq9e/",
         "duration": "0:38"
       },
       {
         "id": 3,
         "channel": "Maniobra y Entrega",
-        "channelEn": "On-Site Rigging",
+        "channelEn": "Rigging & Delivery",
         "code": "ENTREGA",
         "codeEn": "DELIVERY",
-        "title": "Maniobra y Entrega en Sitio",
-        "titleEn": "On-Site Rigging & Delivery",
+        "title": "Entrega de unidades",
+        "titleEn": "Unit Delivery",
         "tagline": "Maniobra milimétrica con grúa.",
         "taglineEn": "Precision crane rigging.",
         "quote": "Despliegue de módulos de hasta 14 metros con traslado en plataforma y nivelación en obra.",
@@ -105,7 +105,7 @@
           "Nationwide Logistics"
         ],
         "videoSrc": "/videos/reel-3.mp4",
-        "posterSrc": "/videos/reel-3.jpg",
+        "posterSrc": "/videos/reel-3.webp",
         "instagramUrl": "https://www.instagram.com/p/DcwQZTRBlhu/",
         "duration": "0:35"
       }
@@ -115,7 +115,7 @@
     "stages": [
       {
         "id": 0,
-        "src": "/images/models/cm10m.png?v=2027",
+        "src": "/images/models/cm10m-720w.webp?v=2027",
         "label": "Perspectiva Exterior",
         "labelEn": "Exterior Perspective",
         "step": "01 / Chasis Estructural",
@@ -133,7 +133,7 @@
       },
       {
         "id": 1,
-        "src": "/images/models/cm10m/perspectiva_clima_2027.webp?v=2027",
+        "src": "/images/models/cm10m/perspectiva_clima_2027-720w.webp?v=2027",
         "label": "Muros Aislados",
         "labelEn": "Insulated Walls",
         "step": "02 / Muros y Aislamiento",
@@ -147,23 +147,23 @@
         "metricSub": "Acabado blanco brillante",
         "metricSubEn": "Gloss white interior finish",
         "description": "Muros exteriores e interiores con panel sándwich de 3 pulgadas pintro blanco brillante (ignífugo, termoacústico y resistente al agua).",
-        "descriptionEn": "Exterior and interior walls built with 3-inch gloss white pre-painted sandwich panels (fire-resistant, thermal-acoustic, and waterproof)."
+        "descriptionEn": "Exterior and interior walls built with 3-inch gloss white pre-painted sandwich panels (flame-retardant, thermal-acoustic, and waterproof)."
       },
       {
         "id": 2,
-        "src": "/images/models/cm6m/CM-6-BP-ret.jpg?v=2027",
+        "src": "/images/models/cm6m/CM-6-BP-ret-720w.webp?v=2027",
         "label": "Habitabilidad Interior",
         "labelEn": "Interior Living",
-        "step": "03 / Despliegue Inmediato",
-        "stepEn": "03 / Instant Deployment",
-        "title": "Despliegue Plug & Play en 24h",
-        "titleEn": "Plug & Play in 24h",
+        "step": "03 / Despliegue en Sitio",
+        "stepEn": "03 / On-Site Deployment",
+        "title": "Despliegue Plug & Play en Sitio",
+        "titleEn": "Plug & Play On-Site Deployment",
         "highlight": "Operativo al conectar acometida",
         "highlightEn": "Fully operational upon grid hookup",
-        "metric": "24-48 Horas",
-        "metricEn": "24-48 Hours",
-        "metricSub": "Instalación en sitio",
-        "metricSubEn": "On-site installation",
+        "metric": "Disponibilidad",
+        "metricEn": "Availability",
+        "metricSub": "Sujeta a confirmación",
+        "metricSubEn": "Subject to confirmation",
         "description": "Instalaciones eléctricas industriales ocultas bajo norma NOM, iluminación LED empotrada y acabados ejecutivos listos para trabajar.",
         "descriptionEn": "Industrial concealed electrical wiring under NOM standards, recessed LED lighting, and executive finishes ready to work."
       }
@@ -200,8 +200,8 @@
         "y": "64%",
         "title": "Estructura y Chasis de Acero",
         "titleEn": "High-Strength Steel Frame & Chassis",
-        "badge": "Anti-torsión",
-        "badgeEn": "Anti-torsion",
+        "badge": "Alta Rigidez",
+        "badgeEn": "High Rigidity",
         "description": "Estructura y chasis de acero de alta resistencia protegidos con acabado de pintura automotriz para soportar traslados severos y maniobras de izaje.",
         "descriptionEn": "High-strength steel structure and chassis with automotive-grade finish engineered for severe road transit and continuous crane rigging."
       },
@@ -223,11 +223,11 @@
         "x": "53%",
         "y": "44%",
         "title": "Muros de Panel Sándwich de 3”",
-        "titleEn": "3\" Fire-Resistant Sandwich Panels",
+        "titleEn": "3\" Flame-Retardant Sandwich Panels",
         "badge": "3” // Ignífugo y Térmico",
-        "badgeEn": "3” // Fire-Resistant & Thermal",
+        "badgeEn": "3” // Flame-Retardant & Thermal",
         "description": "Panel sándwich de 3 pulgadas de espesor con lámina pintro blanco brillante: ignífugo, aislante térmico, acústico y 100% resistente al agua.",
-        "descriptionEn": "3-inch insulated sandwich panel with gloss white pre-painted steel facing: fire-resistant, thermal-acoustic insulation, and 100% waterproof."
+        "descriptionEn": "3-inch insulated sandwich panel with gloss white pre-painted steel facing: flame-retardant, thermal-acoustic insulation, and 100% waterproof."
       },
       {
         "id": "antitorsion",
@@ -236,8 +236,8 @@
         "y": "63.5%",
         "title": "Estructura y Bastidor",
         "titleEn": "Chassis & Frame Rigidity",
-        "badge": "Soldadura Certificada",
-        "badgeEn": "Certified Welds",
+        "badge": "Soldadura Reforzada",
+        "badgeEn": "Reinforced Welds",
         "description": "Estructura de acero con soldadura reforzada en chasis y bastidor, diseñada para maniobras de izaje y traslados continuos en sitio sin deformarse.",
         "descriptionEn": "Reinforced steel framing with certified welds on chassis and subfloor, engineered for crane rigging and repeated jobsite transport."
       },
@@ -248,8 +248,8 @@
         "y": "50.5%",
         "title": "Sistema de Aire Acondicionado",
         "titleEn": "Air Conditioning System",
-        "badge": "Ahorro Energético",
-        "badgeEn": "Energy Saving",
+        "badge": "Eficiencia Térmica",
+        "badgeEn": "Thermal Efficiency",
         "description": "Unidad exterior minisplit de alta eficiencia con ductería oculta y sellado perimetral contra humedad y vibraciones.",
         "descriptionEn": "High-efficiency outdoor minisplit unit with concealed ductwork and perimeter moisture and vibration seal."
       },
@@ -304,10 +304,10 @@
     ]
   },
   "whyCapelton": {
-    "eyebrow": "POR QUÉ CAPELTON",
-    "eyebrowEn": "WHY CAPELTON",
-    "heading": "Tres fundamentos que definen cómo trabajamos.",
-    "headingEn": "Three Principles Behind Every Workspace We Build.",
+    "eyebrow": "LO QUE NOS DISTINGUE",
+    "eyebrowEn": "WHAT SETS US APART",
+    "heading": "Lo que nos distingue está en cómo trabajamos.",
+    "headingEn": "What Sets Us Apart Is How We Work.",
     "subtitle": "Diseñamos para la rutina en campo, construimos con rigidez estructural y acompañamos cada entrega sin intermediarios.",
     "subtitleEn": "We design for daily jobsite realities, build with structural rigidity, and support every delivery directly from the factory.",
     "pillars": [
@@ -319,7 +319,7 @@
         "titleEn": "Engineered Around Field Teams & Daily Operations.",
         "description": "Analizamos las actividades, el aforo y las condiciones de cada sitio para entregar distribuciones funcionales listas para operar.",
         "descriptionEn": "We analyze daily workflows, headcount, and site conditions to deliver ergonomic, turnkey functional layouts.",
-        "image": "/images/CM_10M_Vista_01_cropped.png",
+        "image": "/images/CM_10M_Vista_01_cropped.webp",
         "modalTitle": "Entendemos tu Operación",
         "modalTitleEn": "Understand the Operation",
         "modalSubtitle": "Espacios de trabajo funcionales que responden a lo que realmente pasa en obra.",
@@ -345,23 +345,23 @@
         "eyebrow": "Pilar 2 · Fabricamos con propósito",
         "eyebrowEn": "Pillar 2 · Build with Purpose",
         "title": "Chasis de acero automotriz, panel sándwich de 3” ignífugo y pisos SPC mineral.",
-        "titleEn": "High-Strength Steel Chassis, 3\" Fire-Resistant Sandwich Panels & SPC Stone Mineral Flooring.",
+        "titleEn": "High-Strength Steel Chassis, 3\" Flame-Retardant Sandwich Panels & SPC Stone Mineral Flooring.",
         "description": "Estructura de acero de alta resistencia con pintura automotriz, muros de panel sándwich de 3 pulgadas y plafón con aislante térmico oculto.",
         "descriptionEn": "High-strength steel frame with automotive-grade finish, 3-inch insulated sandwich panels, and recessed thermal ceiling.",
-        "image": "/images/models/cm10m.png?v=20261014c",
+        "image": "/images/models/cm10m-thumb.webp?v=2027",
         "modalTitle": "Fabricamos con Propósito",
         "modalTitleEn": "Build with Purpose",
-        "modalSubtitle": "Materiales certificados y ensamblaje industrial para resistir intemperie y traslados continuos.",
-        "modalSubtitleEn": "Certified materials and industrial assembly engineered for extreme weather and repeated transit.",
+        "modalSubtitle": "Materiales de alta durabilidad y ensamblaje industrial para resistir intemperie y traslados continuos.",
+        "modalSubtitleEn": "High-durability materials and industrial assembly engineered for extreme weather and repeated transit.",
         "points": [
           "Estructura y chasis de acero de alta resistencia protegidos con pintura automotriz para máxima durabilidad ante la intemperie.",
-          "Muros de panel sándwich de 3” (lámina pintro blanco brillante, certificado ignífugo, aislante térmico, aislante acústico y resistente al agua).",
+          "Muros de panel sándwich de 3” (lámina pintro blanco brillante, con propiedades ignífugas, aislante térmico, aislante acústico y resistente al agua).",
           "Plafón reticulado de yeso con aislante térmico oculto y ventanería de aluminio con cristal de 6mm y mosquiteros.",
           "Instalación eléctrica bajo norma NOM con luminarias LED, contactos 127V y centro de carga industrial."
         ],
         "pointsEn": [
           "High-strength steel chassis and frame protected with automotive-grade paint for lasting weather resilience.",
-          "3-inch sandwich wall panels (gloss white pre-painted steel, certified fire-resistant, thermal/acoustic insulator, and waterproof).",
+          "3-inch sandwich wall panels (gloss white pre-painted steel, flame-retardant properties, thermal/acoustic insulator, and waterproof).",
           "Gypsum grid ceiling with concealed thermal insulation, 6mm glass aluminum windows, and mosquito screens.",
           "NOM-standard electrical system with LED lighting, 127V outlets, and industrial load distribution center."
         ],
@@ -373,8 +373,8 @@
         "id": "acompanamiento",
         "eyebrow": "Pilar 3 · Acompañamos cada entrega",
         "eyebrowEn": "Pillar 3 · Deliver with Care",
-        "title": "Garantía táctica del 100%, logística nacional y respaldo directo de fábrica.",
-        "titleEn": "100% Tactical Warranty, Nationwide Logistics & Direct Factory Support.",
+        "title": "Garantía directa de fábrica, logística nacional y respaldo técnico.",
+        "titleEn": "Direct Factory Warranty, Nationwide Logistics & Technical Support.",
         "description": "Más de una década resolviendo necesidades críticas para más de 300 clientes al año desde nuestra planta en Metepec, Estado de México.",
         "descriptionEn": "Over a decade resolving critical space requirements for 300+ clients annually from our manufacturing plant in Metepec, State of Mexico.",
         "image": "/images/proyectos/CFE.webp",
@@ -383,16 +383,16 @@
         "modalSubtitle": "Atención directa de especialistas técnicos en cada fase del despliegue.",
         "modalSubtitleEn": "Direct support from engineering specialists at every stage of the project.",
         "points": [
-          "Garantía táctica del 100% en estructura, materiales y mano de obra directamente con el fabricante.",
+          "Garantía directa de fábrica en estructura, materiales y ensambles con soporte técnico continuo.",
           "Logística y maniobra en plataforma y cama baja con cobertura en los 32 estados de la República Mexicana.",
           "Asistencia técnica directa desde planta en Metepec, Edo. Méx., con disponibilidad de refacciones y soporte continuo.",
-          "Flexibilidad total de adquisición en venta de unidades nuevas y renta mensual de catálogo con entrega inmediata."
+          "Flexibilidad total de adquisición en venta de unidades nuevas y renta mensual de catálogo con disponibilidad sujeta a confirmación según modelo."
         ],
         "pointsEn": [
-          "100% tactical warranty covering structure, materials, and workmanship directly from the factory.",
+          "Direct factory warranty covering structure, materials, and assemblies directly from the manufacturer.",
           "Dedicated logistics, flatbed freight, and crane placement across all 32 Mexican states.",
           "Direct technical assistance from our Metepec facility, with ready spare parts and continuous post-delivery support.",
-          "Complete acquisition flexibility with direct sales of new units and immediate-delivery rental stock."
+          "Complete acquisition flexibility with direct sales of new units and rental stock subject to model availability."
         ],
         "ctaText": "Hablar con un asesor técnico",
         "ctaTextEn": "Talk to a technical advisor",
@@ -411,8 +411,8 @@
       "badge": "Venta Directa",
       "title": "Compra y Fabricación",
       "titleEn": "Direct Purchase & Manufacturing",
-      "description": "Unidades nuevas fabricadas en nuestra planta de Metepec con panel sándwich de 3” ignífugo, chasis de acero automotriz y garantía directa del 100%.",
-      "descriptionEn": "Brand-new modular units built at our Metepec plant with 3\" fire-resistant panels, automotive-finish steel frame, and full factory warranty.",
+      "description": "Unidades nuevas fabricadas en nuestra planta de Metepec con panel sándwich de 3” ignífugo, chasis de acero automotriz y garantía directa de fábrica.",
+      "descriptionEn": "Brand-new modular units built at our Metepec plant with 3\" flame-retardant panels, automotive-finish steel frame, and direct factory warranty.",
       "features": [
         {
           "text": "Fabricación directa en Metepec, Estado de México, sin intermediarios.",
@@ -420,31 +420,31 @@
         },
         {
           "text": "Panel sándwich de 3” ignífugo y termoacústico con acabados lavables de alta durabilidad.",
-          "textEn": "3-inch fire-resistant and thermal-acoustic sandwich panels with durable, washable surfaces."
+          "textEn": "3-inch flame-retardant and thermal-acoustic sandwich panels with durable, washable surfaces."
         },
         {
           "text": "Pisos laminados SPC de aleación mineral y chasis con pintura automotriz de larga vida.",
           "textEn": "SPC mineral-alloy flooring and high-strength steel chassis with automotive protective coating."
         },
         {
-          "text": "Catálogo adaptable en distribución y rotulación con garantía táctica integral del 100%.",
-          "textEn": "Customizable layouts and corporate branding, backed by 100% tactical factory warranty."
+          "text": "Catálogo adaptable en distribución y rotulación con garantía directa de fábrica.",
+          "textEn": "Customizable layouts and corporate branding, backed by direct factory warranty."
         }
       ],
-      "ctaText": "Cotizar compra de unidad",
-      "ctaTextEn": "Request Factory Quote",
+      "ctaText": "Cotizar compra",
+      "ctaTextEn": "Quote Purchase",
       "ctaType": "ventas"
     },
     "rentaCard": {
       "badge": "Renta Flexible",
       "title": "Arrendamiento Inmediato",
       "titleEn": "Flexible Immediate Rental",
-      "description": "Solución ágil para frentes de obra temporales y proyectos por fases, con alta disponibilidad de inventario y entrega técnica inmediata.",
-      "descriptionEn": "Agile solution for temporary project fronts, offering high inventory availability and immediate on-site delivery.",
+      "description": "Solución ágil para frentes de obra temporales y proyectos por fases, con alta disponibilidad de inventario y coordinación de entrega en sitio.",
+      "descriptionEn": "Agile solution for temporary project fronts, offering high inventory availability and on-site delivery coordination.",
       "features": [
         {
-          "text": "Alta disponibilidad en inventario con entrega técnica inmediata a nivel nacional.",
-          "textEn": "High inventory availability ready for rapid nationwide deployment."
+          "text": "Alta disponibilidad en inventario y asesoría para despliegue ágil en sitio.",
+          "textEn": "High inventory availability ready for agile deployment on site."
         },
         {
           "text": "Unidades listas para operar con aire acondicionado Minisplit e instalación eléctrica NOM.",
@@ -459,16 +459,16 @@
           "textEn": "Direct ongoing technical maintenance and factory support throughout the lease term."
         }
       ],
-      "ctaText": "Cotizar renta mensual",
-      "ctaTextEn": "Quote Monthly Rental",
+      "ctaText": "Consultar disponibilidad",
+      "ctaTextEn": "Check Availability",
       "ctaType": "rentas"
     }
   },
   "categoryGrid": {
-    "eyebrow": "ESPACIOS MÓVILES",
-    "eyebrowEn": "MOBILE SPACES",
-    "heading": "8 Líneas Especializadas de Espacios Móviles.",
-    "headingEn": "8 Specialized Mobile Space Lines.",
+    "eyebrow": "SOLUCIONES MÓVILES",
+    "eyebrowEn": "MOBILE SOLUTIONS",
+    "heading": "Soluciones móviles para cada operación.",
+    "headingEn": "Mobile Solutions for Every Operation.",
     "subtitle": "Diseñadas y configuradas para cubrir desde puestos de vigilancia perimetral hasta complejos habitacionales completos en campo.",
     "subtitleEn": "Engineered from perimeter guard booths to complete turnkey base camps.",
     "categories": [
@@ -482,7 +482,7 @@
         "taglineEn": "Mobile offices engineered to adapt to your project and environment, combining comfort, functionality, and executive finishes.",
         "modelsLabel": "8 modelos",
         "modelsLabelEn": "8 models",
-        "image": "/images/models/cm10m.png?v=20261014c"
+        "image": "/images/models/cm10m-thumb.webp?v=2027"
       },
       {
         "id": "casetas",
@@ -494,7 +494,7 @@
         "taglineEn": "Portable security and perimeter control booths equipped with panoramic visibility, climate control, and efficient lighting.",
         "modelsLabel": "2 modelos",
         "modelsLabelEn": "2 models",
-        "image": "/images/models/cmv6m2.png"
+        "image": "/images/models/cmv6m2-thumb.webp?v=2027"
       },
       {
         "id": "dormitorios",
@@ -506,7 +506,7 @@
         "taglineEn": "Comfort and functionality in one space: engineered for crew rest, recovery, and optimal jobsite living.",
         "modelsLabel": "4 modelos",
         "modelsLabelEn": "4 models",
-        "image": "/images/models/cmd12m.png"
+        "image": "/images/models/cmd12m-thumb.webp?v=2027"
       },
       {
         "id": "sanitarios",
@@ -518,7 +518,7 @@
         "taglineEn": "Hygiene facilities ready for transport, installation, and immediate operation across any active project.",
         "modelsLabel": "3 modelos",
         "modelsLabelEn": "3 models",
-        "image": "/images/models/cms10m.png"
+        "image": "/images/models/cms10m-thumb.webp?v=2027"
       },
       {
         "id": "comedores",
@@ -530,7 +530,7 @@
         "taglineEn": "Where work moves, dining follows: hygienic, comfortable spaces built for durable long-term performance.",
         "modelsLabel": "3 modelos",
         "modelsLabelEn": "3 models",
-        "image": "/images/models/cmk8m.png"
+        "image": "/images/models/cmk8m-thumb.webp?v=2027"
       },
       {
         "id": "contenedores",
@@ -542,7 +542,7 @@
         "taglineEn": "Heavy-duty secure modules combining versatility, strength, and protection for jobsite equipment and materials.",
         "modelsLabel": "3 modelos",
         "modelsLabelEn": "3 models",
-        "image": "/images/categoria-almacenes.png?v=20261014c"
+        "image": "/images/categoria-almacenes-thumb.webp?v=2027"
       },
       {
         "id": "consultorios",
@@ -554,7 +554,7 @@
         "taglineEn": "On-site occupational healthcare units featuring certified medical finishes, technology, and field agility.",
         "modelsLabel": "2 modelos",
         "modelsLabelEn": "2 models",
-        "image": "/images/models/cmm12co.png"
+        "image": "/images/models/cmm12co-thumb.webp?v=2027"
       },
       {
         "id": "edificios-modulares",
@@ -566,17 +566,17 @@
         "taglineEn": "Multi-unit modular assemblies engineered to create expansive, functional complexes tailored to your project.",
         "modelsLabel": "A la medida",
         "modelsLabelEn": "Engineered to Order",
-        "image": "/images/models/hotel12x60.png"
+        "image": "/images/models/hotel12x60-thumb.webp?v=2027"
       }
     ]
   },
   "projectsSection": {
     "eyebrow": "CASOS DE ÉXITO EN CAMPO",
     "eyebrowEn": "REAL JOBSITE DEPLOYMENTS",
-    "heading": "Despliegues reales en los sectores más exigentes de México.",
-    "headingEn": "Real Deployments in Mexico's Most Demanding Sectors.",
-    "subtitle": "Unidades en operación con las principales dependencias gubernamentales, empresas de energía y corporativos industriales.",
-    "subtitleEn": "Operational workspaces deployed for leading energy firms, government agencies, and industrial contractors.",
+    "heading": "Proyectos y clientes seleccionados",
+    "headingEn": "Selected Projects & Clients",
+    "subtitle": "Unidades concluidas y entregadas para las principales dependencias gubernamentales, empresas de energía y corporativos industriales.",
+    "subtitleEn": "Completed and delivered units for leading energy firms, government agencies, and industrial contractors.",
     "projects": [
       {
         "id": "cfe",
@@ -587,8 +587,16 @@
         "category": "Complejo Habitacional & Cocina",
         "categoryEn": "Housing Complex & Kitchen",
         "image": "/images/proyectos/CFE.webp",
+        "status": "Proyecto concluido y entregado",
+        "statusEn": "Completed and delivered project",
         "description": "Módulos de dormitorio masivo y cocina industrial CMK para cuadrillas de mantenimiento hidroeléctrico.",
-        "descriptionEn": "High-capacity sleeper modules and CMK industrial kitchen for hydroelectric maintenance crews."
+        "descriptionEn": "High-capacity sleeper modules and CMK industrial kitchen for hydroelectric maintenance crews.",
+        "need": "Alojamiento digno y seguro para personal técnico en zonas remotas de difícil acceso.",
+        "needEn": "Safe, dignified lodging for technical crews in remote hydroelectric locations.",
+        "solution": "Complejo modular con dormitorios climatizados, sanitarios completos y cocina industrial.",
+        "solutionEn": "Modular complex featuring climate-controlled dorms, complete restrooms, and industrial kitchen.",
+        "operation": "Hospedaje continuo y preparación de alimentos en sitio para el personal técnico sin desplazamientos diarios.",
+        "operationEn": "Continuous on-site accommodation and dining services for technical crews, eliminating daily transit."
       },
       {
         "id": "semar",
@@ -599,8 +607,16 @@
         "category": "Mando Operativo CM-17M",
         "categoryEn": "Operational Command CM-17M",
         "image": "/images/proyectos/AIFA.webp",
+        "status": "Proyecto concluido y entregado",
+        "statusEn": "Completed and delivered project",
         "description": "Espacio insignia de 17 metros para oficinas de alta dirección y centro de control estratégico.",
-        "descriptionEn": "17-meter flagship unit for executive management offices and strategic control center."
+        "descriptionEn": "17-meter flagship unit for executive management offices and strategic control center.",
+        "need": "Centro de mando y supervisión en sitio de gran escala durante despliegues y control perimetral.",
+        "needEn": "Large-scale on-site supervision and command center during strategic airfield deployment.",
+        "solution": "Oficina móvil insignia CM-17M de 17 metros con áreas privadas de mando y sala técnica de juntas.",
+        "solutionEn": "Flagship 17-meter CM-17M mobile office with private command quarters and technical conference room.",
+        "operation": "Coordinación técnica, supervisión de obra aeroportuaria y centro de juntas estratégicas en pista.",
+        "operationEn": "Technical coordination, airfield worksite supervision, and strategic meeting center directly on site."
       },
       {
         "id": "michelin",
@@ -611,8 +627,16 @@
         "category": "Comercial & Taller Móvil",
         "categoryEn": "Commercial & Mobile Workshop",
         "image": "/images/proyectos/MICHELIN.webp",
+        "status": "Proyecto concluido y entregado",
+        "statusEn": "Completed and delivered project",
         "description": "Módulo de atención corporativa y recepción de clientes con acabados ejecutivos.",
-        "descriptionEn": "Corporate customer service and reception unit with executive finishes."
+        "descriptionEn": "Corporate customer service and reception unit with executive finishes.",
+        "need": "Módulo de recepción comercial y punto de venta ágil en predio urbano sin requerir obra civil permanente.",
+        "needEn": "Customer service and retail consultation point deployed rapidly without permanent civil construction.",
+        "solution": "Módulo ejecutivo CM-6M climatizado con piso SPC, ventanería panorámica y acabados corporativos.",
+        "solutionEn": "Executive climate-controlled CM-6M unit with SPC flooring, panoramic windows, and corporate finish.",
+        "operation": "Atención comercial a clientes, asesoría técnica de neumáticos y recepción administrativa en patio.",
+        "operationEn": "Commercial customer reception, technical tire consultation, and on-site administrative handovers."
       },
       {
         "id": "liverpool",
@@ -623,8 +647,16 @@
         "category": "Logística y Servicio",
         "categoryEn": "Logistics & Service",
         "image": "/images/proyectos/LIVERPOOL.webp",
+        "status": "Proyecto concluido y entregado",
+        "statusEn": "Completed and delivered project",
         "description": "Espacio climatizado de rápida instalación para servicios técnicos automotrices.",
-        "descriptionEn": "Rapid-installation climate-controlled space for automotive technical services."
+        "descriptionEn": "Rapid-installation climate-controlled space for automotive technical services.",
+        "need": "Espacio de control logístico y técnico contiguo a zona de maniobras automotrices.",
+        "needEn": "Technical operations office positioned directly adjacent to busy vehicle service bays.",
+        "solution": "Módulo móvil reforzado con distribución adaptada para supervisión operativa y entrega técnica.",
+        "solutionEn": "Heavy-duty mobile workspace configured for site supervision and client vehicle handovers.",
+        "operation": "Control administrativo de flotilla vehicular, recepción de insumos y entrega de unidades.",
+        "operationEn": "Fleet administrative management, parts reception, and vehicle handover operations."
       },
       {
         "id": "juzgado",
@@ -635,8 +667,16 @@
         "category": "Poder Judicial",
         "categoryEn": "Judicial Branch",
         "image": "/images/proyectos/JURADO.webp",
+        "status": "Proyecto concluido y entregado",
+        "statusEn": "Completed and delivered project",
         "description": "Oficina móvil adaptada para impartición de justicia y audiencias periciales en campo.",
-        "descriptionEn": "Mobile office adapted for judicial proceedings and on-site expert hearings."
+        "descriptionEn": "Mobile office adapted for judicial proceedings and on-site expert hearings.",
+        "need": "Espacio digno, privado y climatizado para audiencias periciales y atención ciudadana foránea.",
+        "needEn": "Dignified, climate-controlled space for public hearings and itinerant court proceedings.",
+        "solution": "Unidad CM-10M con doble privado, aislamiento termoacústico y cableado estructurado para cómputo.",
+        "solutionEn": "CM-10M mobile office with private hearing rooms, thermo-acoustic insulation, and data cabling.",
+        "operation": "Impartición de audiencias periciales foráneas, desahogo de pruebas y atención ciudadana directa.",
+        "operationEn": "Itinerant judicial hearings, forensic expert evaluations, and direct citizen legal attention."
       },
       {
         "id": "mastografia",
@@ -647,8 +687,16 @@
         "category": "Salud Comunitaria",
         "categoryEn": "Community Health",
         "image": "/images/proyectos/MASTO.webp",
+        "status": "Proyecto concluido y entregado",
+        "statusEn": "Completed and delivered project",
         "description": "Clínica móvil con acabados sanitarios y aire acondicionado para brigadas de salud.",
-        "descriptionEn": "Mobile clinic with sanitary finishes and high-efficiency climate control for health brigades."
+        "descriptionEn": "Mobile clinic with sanitary finishes and high-efficiency climate control for health brigades.",
+        "need": "Consultorio móvil de diagnóstico preventivo y mastografía con condiciones higiénicas certificables.",
+        "needEn": "Preventive health screening mobile clinic adhering to certifiable sanitation protocols.",
+        "solution": "Módulo de salud con superficies lavables antibacterianas, climatización Minisplit y área privada de auscultación.",
+        "solutionEn": "Mobile healthcare unit with washable antimicrobial surfaces, Minisplit HVAC, and clinical examination space.",
+        "operation": "Brigadas itinerantes de mastografía y consultas médicas de prevención en comunidades de difícil acceso.",
+        "operationEn": "Itinerant mammography brigades and preventive clinical consultations in communities without fixed clinics."
       }
     ]
   },
@@ -679,7 +727,7 @@
         "label": "Panel Sándwich Pintro",
         "labelEn": "3\" Sandwich Panels",
         "sub": "Ignífugo, termoacústico y lavable",
-        "subEn": "Fire-resistant, thermal & washable"
+        "subEn": "Flame-retardant, thermal & washable"
       },
       {
         "value": "100%",
@@ -698,7 +746,7 @@
     "rentasPhone": "55 7948 3632",
     "rentasPhoneFormatted": "+52 55 7948 3632",
     "rentasWaLink": "https://wa.link/x5qgqf",
-    "rentasDescription": "Renta mensual de casetas y oficinas con entrega inmediata",
+    "rentasDescription": "Renta mensual de casetas y oficinas según disponibilidad",
     "email": "ventas@capeltonmexico.com",
     "location": "Planta y oficinas: Metepec, Estado de México",
     "schedule": "Lunes a Sábado hasta las 6:00 pm"
@@ -707,11 +755,11 @@
     "cm3m": {
       "slug": "cm3m",
       "modelCode": "CM-3M",
-      "title": "Oficina Móvil CM-3M",
+      "title": "Oficina móvil de 3 metros | CM-3M",
       "category": "oficinas",
       "categoryName": "Oficinas Móviles",
       "images": [
-        "/images/models/cm3m.png?v=2027",
+        "/images/models/cm3m.webp?v=2027",
         "/images/models/cm3m/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cm3m/perspectiva_clima_2027.webp?v=2027",
         "/images/models/cm3m/planta_3d_operativa_2027.webp?v=2027",
@@ -723,11 +771,11 @@
     "cm4m": {
       "slug": "cm4m",
       "modelCode": "CM-4M",
-      "title": "Oficina Móvil CM-4M",
+      "title": "Oficina móvil de 4 metros | CM-4M",
       "category": "oficinas",
       "categoryName": "Oficinas Móviles",
       "images": [
-        "/images/models/cm4m.png?v=2027",
+        "/images/models/cm4m.webp?v=2027",
         "/images/models/cm4m/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cm4m/perspectiva_clima_2027.webp?v=2027",
         "/images/models/cm4m/planta_3d_operativa_2027.webp?v=2027",
@@ -739,11 +787,11 @@
     "cm6m": {
       "slug": "cm6m",
       "modelCode": "CM-6M",
-      "title": "Oficina Móvil CM-6M",
+      "title": "Oficina móvil de 6 metros | CM-6M",
       "category": "oficinas",
       "categoryName": "Oficinas Móviles",
       "images": [
-        "/images/models/cm6m.png?v=2027",
+        "/images/models/cm6m.webp?v=2027",
         "/images/models/cm6m/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cm6m/perspectiva_clima_2027.webp?v=2027",
         "/images/models/cm6m/planta_3d_privado_bano_2027.webp?v=2027",
@@ -758,11 +806,11 @@
     "cm8m": {
       "slug": "cm8m",
       "modelCode": "CM-8M",
-      "title": "Oficina Ejecutiva CM-8M",
+      "title": "Oficina móvil de 8 metros | CM-8M",
       "category": "oficinas",
       "categoryName": "Oficinas Móviles",
       "images": [
-        "/images/models/cm8m.png?v=2027",
+        "/images/models/cm8m.webp?v=2027",
         "/images/models/cm8m/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cm8m/perspectiva_clima_2027.webp?v=2027",
         "/images/models/cm8m/planta_3d_privado_bano_2027.webp?v=2027",
@@ -777,11 +825,11 @@
     "cm10m": {
       "slug": "cm10m",
       "modelCode": "CM-10M",
-      "title": "Oficina Ejecutiva CM-10M",
+      "title": "Oficina móvil de 10 metros | CM-10M",
       "category": "oficinas",
       "categoryName": "Oficinas Móviles",
       "images": [
-        "/images/models/cm10m.png?v=2027",
+        "/images/models/cm10m.webp?v=2027",
         "/images/models/cm10m/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cm10m/perspectiva_clima_2027.webp?v=2027",
         "/images/models/cm10m/planta_3d_privado_bano_2027.webp?v=2027",
@@ -795,11 +843,11 @@
     "cm12m": {
       "slug": "cm12m",
       "modelCode": "CM-12M",
-      "title": "Oficina Macro CM-12M",
+      "title": "Oficina móvil de 12 metros | CM-12M",
       "category": "oficinas",
       "categoryName": "Oficinas Móviles",
       "images": [
-        "/images/models/cm12m.png?v=2027",
+        "/images/models/cm12m.webp?v=2027",
         "/images/models/cm12m/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cm12m/perspectiva_clima_2027.webp?v=2027",
         "/images/models/cm12m/planta_3d_privado_bano_2027.webp?v=2027",
@@ -814,11 +862,11 @@
     "cm14m": {
       "slug": "cm14m",
       "modelCode": "CM-14M",
-      "title": "Oficina Doble Privado CM-14M",
+      "title": "Oficina móvil doble privado de 14 metros | CM-14M",
       "category": "oficinas",
       "categoryName": "Oficinas Móviles",
       "images": [
-        "/images/models/cm14m.png?v=2027",
+        "/images/models/cm14m.webp?v=2027",
         "/images/models/cm14m/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cm14m/perspectiva_clima_2027.webp?v=2027",
         "/images/models/cm14m/planta_3d_privado_bano_2027.webp?v=2027",
@@ -833,11 +881,11 @@
     "cm17m": {
       "slug": "cm17m",
       "modelCode": "CM-17M",
-      "title": "Oficina Master CM-17M",
+      "title": "Oficina móvil master de 17 metros | CM-17M",
       "category": "oficinas",
       "categoryName": "Oficinas Móviles",
       "images": [
-        "/images/models/cm17m.png?v=2027",
+        "/images/models/cm17m.webp?v=2027",
         "/images/models/cm17m/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cm17m/perspectiva_clima_2027.webp?v=2027",
         "/images/models/cm17m/planta_3d_privado_bano_2027.webp?v=2027",
@@ -852,11 +900,11 @@
     "cmvc3m2": {
       "slug": "cmvc3m2",
       "modelCode": "CMVC-3M2",
-      "title": "Caseta de Vigilancia CMVC-3M2",
+      "title": "Caseta de vigilancia compacta | CMVC-3M2",
       "category": "casetas",
       "categoryName": "Casetas",
       "images": [
-        "/images/models/cmvc3m2.png?v=2027",
+        "/images/models/cmvc3m2.webp?v=2027",
         "/images/models/cmvc3m2/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cmvc3m2/perspectiva_posterior_2027.webp?v=2027",
         "/images/models/cmvc3m2/planta_3d_distribucion_2027.webp?v=2027"
@@ -867,11 +915,11 @@
     "cmv6m2": {
       "slug": "cmv6m2",
       "modelCode": "CMCV-6M2",
-      "title": "Caseta de Vigilancia CMCV-6M2",
+      "title": "Caseta de vigilancia panorámica | CMCV-6M2",
       "category": "casetas",
       "categoryName": "Casetas",
       "images": [
-        "/images/models/cmv6m2.png?v=2027",
+        "/images/models/cmv6m2.webp?v=2027",
         "/images/models/cmv6m2/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cmv6m2/perspectiva_posterior_2027.webp?v=2027",
         "/images/models/cmv6m2/planta_3d_distribucion_2027.webp?v=2027"
@@ -883,11 +931,11 @@
     "cml6x16": {
       "slug": "cml6x16",
       "modelCode": "CML-6X16",
-      "title": "Remolque Sanitario CML-6X16",
+      "title": "Remolque sanitario doble cabina | CML-6X16",
       "category": "sanitarios",
       "categoryName": "Sanitarios Móviles",
       "images": [
-        "/images/models/cml6x16.png?v=2027",
+        "/images/models/cml6x16.webp?v=2027",
         "/images/models/cml6x16/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cml6x16/perspectiva_posterior_2027.webp?v=2027",
         "/images/models/cml6x16/planta_3d_distribucion_2027.webp?v=2027"
@@ -898,11 +946,11 @@
     "cmd4ib": {
       "slug": "cmd4ib",
       "modelCode": "CMD-4IB",
-      "title": "Dormitorio Móvil CMD-4IB",
+      "title": "Dormitorio móvil de 4 camas | CMD-4IB",
       "category": "dormitorios",
       "categoryName": "Dormitorios Móviles",
       "images": [
-        "/images/models/cmd4ib.png?v=2027",
+        "/images/models/cmd4ib.webp?v=2027",
         "/images/models/cmd4ib/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cmd4ib/perspectiva_clima_2027.webp?v=2027",
         "/images/models/cmd4ib/planta_3d_distribucion_2027.webp?v=2027"
@@ -913,11 +961,11 @@
     "cmdbc6m": {
       "slug": "cmdbc6m",
       "modelCode": "CMDBC-6M",
-      "title": "Dormitorio con Baño CMDBC-6M",
+      "title": "Dormitorio móvil con baño | CMDBC-6M",
       "category": "dormitorios",
       "categoryName": "Dormitorios Móviles",
       "images": [
-        "/images/models/cmdbc6m.png?v=2027",
+        "/images/models/cmdbc6m.webp?v=2027",
         "/images/models/cmdbc6m/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cmdbc6m/perspectiva_posterior_2027.webp?v=2027",
         "/images/models/cmdbc6m/planta_3d_distribucion_2027.webp?v=2027"
@@ -928,11 +976,11 @@
     "cmd10br": {
       "slug": "cmd10br",
       "modelCode": "CMD-10BR",
-      "title": "Dormitorio con Baño CMD-10BR",
+      "title": "Dormitorio móvil con baño privado | CMD-10BR",
       "category": "dormitorios",
       "categoryName": "Dormitorios Móviles",
       "images": [
-        "/images/models/cmd10br.png?v=2027",
+        "/images/models/cmd10br.webp?v=2027",
         "/images/models/cmd10br/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cmd10br/perspectiva_posterior_2027.webp?v=2027",
         "/images/models/cmd10br/planta_3d_distribucion_2027.webp?v=2027"
@@ -943,11 +991,11 @@
     "cmdc10m": {
       "slug": "cmdc10m",
       "modelCode": "CMDC-10M",
-      "title": "Dormitorio Compartido CMDC-10M",
+      "title": "Dormitorio móvil compartido de 10 metros | CMDC-10M",
       "category": "dormitorios",
       "categoryName": "Dormitorios Móviles",
       "images": [
-        "/images/models/cmdc10m.png?v=2027",
+        "/images/models/cmdc10m.webp?v=2027",
         "/images/models/cmdc10m/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cmdc10m/perspectiva_posterior_2027.webp?v=2027",
         "/images/models/cmdc10m/planta_3d_distribucion_2027.webp?v=2027"
@@ -958,11 +1006,11 @@
     "cmd12m": {
       "slug": "cmd12m",
       "modelCode": "CMD-12M",
-      "title": "Dormitorio Masivo CMD-12M",
+      "title": "Dormitorio móvil de alta capacidad de 12 metros | CMD-12M",
       "category": "dormitorios",
       "categoryName": "Dormitorios Móviles",
       "images": [
-        "/images/models/cmd12m.png?v=2027",
+        "/images/models/cmd12m.webp?v=2027",
         "/images/models/cmd12m/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cmd12m/perspectiva_posterior_2027.webp?v=2027",
         "/images/models/cmd12m/planta_3d_distribucion_2027.webp?v=2027"
@@ -973,11 +1021,11 @@
     "cmd12x60": {
       "slug": "cmd12x60",
       "modelCode": "CMD-12X60",
-      "title": "Campamento Modular CMD-12X60",
+      "title": "Campamento modular dormitorio | CMD-12X60",
       "category": "dormitorios",
       "categoryName": "Dormitorios Móviles",
       "images": [
-        "/images/models/cmd12x60.png?v=2027",
+        "/images/models/cmd12x60.webp?v=2027",
         "/images/models/cmd12x60/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cmd12x60/perspectiva_posterior_2027.webp?v=2027",
         "/images/models/cmd12x60/planta_3d_distribucion_2027.webp?v=2027"
@@ -988,11 +1036,11 @@
     "hotel12x60": {
       "slug": "hotel12x60",
       "modelCode": "HOTEL-12X60",
-      "title": "Dormitorio Múltiple HOTEL-12X60",
+      "title": "Módulo habitacional múltiple | HOTEL-12X60",
       "category": "dormitorios",
       "categoryName": "Dormitorios Móviles",
       "images": [
-        "/images/models/hotel12x60.png?v=2027",
+        "/images/models/hotel12x60.webp?v=2027",
         "/images/models/hotel12x60/elevacion_lateral_2027.webp?v=2027",
         "/images/models/hotel12x60/perspectiva_posterior_2027.webp?v=2027",
         "/images/models/hotel12x60/planta_3d_distribucion_2027.webp?v=2027"
@@ -1003,11 +1051,11 @@
     "cms10m": {
       "slug": "cms10m",
       "modelCode": "CMS-10M",
-      "title": "Módulo Sanitario CMS-10M",
+      "title": "Módulo sanitario móvil de 10 metros | CMS-10M",
       "category": "sanitarios",
       "categoryName": "Sanitarios Móviles",
       "images": [
-        "/images/models/cms10m.png?v=2027",
+        "/images/models/cms10m.webp?v=2027",
         "/images/models/cms10m/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cms10m/perspectiva_posterior_2027.webp?v=2027",
         "/images/models/cms10m/planta_3d_distribucion_2027.webp?v=2027"
@@ -1018,11 +1066,11 @@
     "cmb10m": {
       "slug": "cmb10m",
       "modelCode": "CMB-10M",
-      "title": "Sanitario con Regaderas CMB-10M",
+      "title": "Módulo sanitario con regaderas de 10 metros | CMB-10M",
       "category": "sanitarios",
       "categoryName": "Sanitarios Móviles",
       "images": [
-        "/images/models/cmb10m.png?v=2027",
+        "/images/models/cmb10m.webp?v=2027",
         "/images/models/cmb10m/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cmb10m/perspectiva_posterior_2027.webp?v=2027",
         "/images/models/cmb10m/planta_3d_distribucion_2027.webp?v=2027"
@@ -1033,11 +1081,11 @@
     "cmk6m": {
       "slug": "cmk6m",
       "modelCode": "CMK-6M",
-      "title": "Comedor Móvil CMK-6M",
+      "title": "Comedor móvil de 6 metros | CMK-6M",
       "category": "comedores",
       "categoryName": "Comedores Móviles",
       "images": [
-        "/images/models/cmk6m.png?v=2027",
+        "/images/models/cmk6m.webp?v=2027",
         "/images/models/cmk6m/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cmk6m/perspectiva_posterior_2027.webp?v=2027",
         "/images/models/cmk6m/planta_3d_distribucion_2027.webp?v=2027"
@@ -1048,11 +1096,11 @@
     "cmk8m": {
       "slug": "cmk8m",
       "modelCode": "CMK-8M",
-      "title": "Comedor Móvil CMK-8M",
+      "title": "Comedor móvil de 8 metros | CMK-8M",
       "category": "comedores",
       "categoryName": "Comedores Móviles",
       "images": [
-        "/images/models/cmk8m.png?v=2027",
+        "/images/models/cmk8m.webp?v=2027",
         "/images/models/cmk8m/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cmk8m/perspectiva_posterior_2027.webp?v=2027",
         "/images/models/cmk8m/planta_3d_distribucion_2027.webp?v=2027"
@@ -1063,11 +1111,11 @@
     "cmm12co": {
       "slug": "cmm12co",
       "modelCode": "CMM-12CO",
-      "title": "Comedor Masivo CMM-12CO",
+      "title": "Comedor móvil de alta capacidad de 12 metros | CMM-12CO",
       "category": "comedores",
       "categoryName": "Comedores Móviles",
       "images": [
-        "/images/models/cmm12co.png?v=2027",
+        "/images/models/cmm12co.webp?v=2027",
         "/images/models/cmm12co/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cmm12co/perspectiva_posterior_2027.webp?v=2027",
         "/images/models/cmm12co/planta_3d_distribucion_2027.webp?v=2027"
@@ -1078,11 +1126,11 @@
     "minibodega-casa-seca": {
       "slug": "minibodega-casa-seca",
       "modelCode": "MB-CS4Y6",
-      "title": "Minibodega Caja Seca MB-CS4Y6",
+      "title": "Minibodega de almacenamiento caja seca | MB-CS4Y6",
       "category": "contenedores",
       "categoryName": "Minibodegas",
       "images": [
-        "/images/models/minibodega-casa-seca.png?v=2027",
+        "/images/models/minibodega-casa-seca.webp?v=2027",
         "/images/models/minibodega-casa-seca/caja_seca_4m_fija_2027.webp?v=2027",
         "/images/models/minibodega-casa-seca/caja_seca_4m_remolque_2027.webp?v=2027",
         "/images/models/minibodega-casa-seca/caja_seca_4m_lateral_2027.webp?v=2027",
@@ -1098,11 +1146,11 @@
     "minibodega-contenedor": {
       "slug": "minibodega-contenedor",
       "modelCode": "MB-CON4Y6",
-      "title": "Minibodega Contenedor MB-CON4Y6",
+      "title": "Minibodega de resguardo tipo contenedor | MB-CON4Y6",
       "category": "contenedores",
       "categoryName": "Minibodegas",
       "images": [
-        "/images/models/minibodega-contenedor.png?v=2027",
+        "/images/models/minibodega-contenedor.webp?v=2027",
         "/images/models/minibodega-contenedor/bodega_contenedor_4m_fija_2027.webp?v=2027",
         "/images/models/minibodega-contenedor/bodega_contenedor_4m_remolque_2027.webp?v=2027",
         "/images/models/minibodega-contenedor/bodega_contenedor_6m_fija_2027.webp?v=2027",
@@ -1116,14 +1164,14 @@
     "bodega8x32": {
       "slug": "bodega8x32",
       "modelCode": "MINIBODEGA-8X32",
-      "title": "Minibodega 8X32-BODEGA",
+      "title": "Almacén móvil de inventarios | 8X32-BODEGA",
       "category": "contenedores",
       "categoryName": "Minibodegas",
       "images": [
-        "/images/models/bodega8x32.png?v=20261014c",
-        "/images/models/bodega8x32/BODEGA_8X32_VISTA_01.png?v=20261014c",
-        "/images/models/bodega8x32/BODEGA_8X32_VISTA_02.png?v=20261014c",
-        "/images/models/bodega8x32/BODEGA_8X32_VISTA_03.png?v=20261014c"
+        "/images/models/bodega8x32.webp?v=2027",
+        "/images/models/bodega8x32/BODEGA_8X32_VISTA_01.webp?v=2027",
+        "/images/models/bodega8x32/BODEGA_8X32_VISTA_02.webp?v=2027",
+        "/images/models/bodega8x32/BODEGA_8X32_VISTA_03.webp?v=2027"
       ],
       "blueprintUrl": "",
       "technicalSheetUrl": "/fichas-tecnicas/8X32-BODEGA.pdf"
@@ -1131,11 +1179,11 @@
     "cm4-mm": {
       "slug": "cm4-mm",
       "modelCode": "CM-4MM",
-      "title": "Consultorio Médico CM-4MM",
+      "title": "Consultorio médico móvil de 4 metros | CM-4MM",
       "category": "consultorios",
       "categoryName": "Consultorios Móviles",
       "images": [
-        "/images/models/cm4-mm.png?v=2027",
+        "/images/models/cm4-mm.webp?v=2027",
         "/images/models/cm4-mm/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cm4-mm/perspectiva_clima_2027.webp?v=2027",
         "/images/models/cm4-mm/planta_3d_distribucion_2027.webp?v=2027"
@@ -1146,11 +1194,11 @@
     "cm6-mm": {
       "slug": "cm6-mm",
       "modelCode": "CM-6MM",
-      "title": "Consultorio Médico CM-6MM",
+      "title": "Consultorio médico móvil de 6 metros | CM-6MM",
       "category": "consultorios",
       "categoryName": "Consultorios Móviles",
       "images": [
-        "/images/models/cm6-mm.png?v=2027",
+        "/images/models/cm6-mm.webp?v=2027",
         "/images/models/cm6-mm/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cm6-mm/perspectiva_clima_2027.webp?v=2027",
         "/images/models/cm6-mm/planta_3d_distribucion_2027.webp?v=2027"
@@ -1161,11 +1209,11 @@
     "cm8-mm": {
       "slug": "cm8-mm",
       "modelCode": "CM-8MM",
-      "title": "Consultorio Médico CM-8MM",
+      "title": "Consultorio médico móvil de 8 metros | CM-8MM",
       "category": "consultorios",
       "categoryName": "Consultorios Móviles",
       "images": [
-        "/images/models/cm8-mm.png?v=2027",
+        "/images/models/cm8-mm.webp?v=2027",
         "/images/models/cm8-mm/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cm8-mm/perspectiva_clima_2027.webp?v=2027",
         "/images/models/cm8-mm/planta_3d_distribucion_2027.webp?v=2027"
@@ -1176,11 +1224,11 @@
     "cm10-mm": {
       "slug": "cm10-mm",
       "modelCode": "CM-10MM",
-      "title": "Consultorio Médico CM-10MM",
+      "title": "Consultorio médico móvil de 10 metros | CM-10MM",
       "category": "consultorios",
       "categoryName": "Consultorios Móviles",
       "images": [
-        "/images/models/cm10-mm.png?v=2027",
+        "/images/models/cm10-mm.webp?v=2027",
         "/images/models/cm10-mm/elevacion_lateral_2027.webp?v=2027",
         "/images/models/cm10-mm/perspectiva_clima_2027.webp?v=2027",
         "/images/models/cm10-mm/planta_3d_distribucion_2027.webp?v=2027"

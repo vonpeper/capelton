@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useId } from "react";
-import { motion } from "framer-motion";
+import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
 
 // Bandera SVG de Estados Unidos (precisa, nítida y ultraligera)
@@ -109,7 +108,28 @@ export default function LanguageSwitcher({
   showLabels = true,
 }: LanguageSwitcherProps) {
   const { language, setLanguage } = useLanguage();
-  const id = useId();
+  const [usHref, setUsHref] = React.useState("https://capelton.us");
+
+  React.useEffect(() => {
+    if (typeof window !== "undefined") {
+      const isLocalOrPrev =
+        window.location.hostname === "localhost" ||
+        window.location.hostname.includes("127.0.0.1") ||
+        window.location.hostname.startsWith("prev.");
+      if (isLocalOrPrev) {
+        setUsHref("/us");
+      }
+    }
+  }, []);
+
+  const handleSwitchToES = (e: React.MouseEvent) => {
+    if (typeof window !== "undefined" && window.location.pathname.startsWith("/us")) {
+      e.preventDefault();
+      window.location.href = "/";
+    } else {
+      setLanguage("es");
+    }
+  };
 
   return (
     <div
@@ -120,7 +140,7 @@ export default function LanguageSwitcher({
       {/* Opción México / Español */}
       <button
         type="button"
-        onClick={() => setLanguage("es")}
+        onClick={handleSwitchToES}
         className={`relative z-10 inline-flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[10.5px] sm:text-xs font-semibold transition-all duration-200 cursor-pointer select-none ${
           language === "es"
             ? "text-[#1d1d1f] font-bold"
@@ -131,39 +151,30 @@ export default function LanguageSwitcher({
         aria-pressed={language === "es"}
       >
         {language === "es" && (
-          <motion.div
-            layoutId={`activeLangPill-${id}`}
-            className="absolute inset-0 bg-white rounded-full shadow-[0_1px_3px_rgba(0,0,0,0.12),0_1px_1px_rgba(0,0,0,0.06)] border border-black/8 -z-10"
-            transition={{ type: "spring", stiffness: 500, damping: 35 }}
-          />
+          <span className="absolute inset-0 bg-white rounded-full shadow-[0_1px_3px_rgba(0,0,0,0.12),0_1px_1px_rgba(0,0,0,0.06)] border border-black/8 -z-10 transition-all duration-200" />
         )}
         <MexicoFlag className="w-4 h-2.5 sm:w-[18px] sm:h-[12px]" />
         {showLabels && <span className="tracking-tight leading-none">ES</span>}
       </button>
 
       {/* Opción USA / English */}
-      <button
-        type="button"
-        onClick={() => setLanguage("en")}
+      <a
+        href={usHref}
         className={`relative z-10 inline-flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[10.5px] sm:text-xs font-semibold transition-all duration-200 cursor-pointer select-none ${
           language === "en"
             ? "text-[#1d1d1f] font-bold"
             : "text-[#6e6e73] hover:text-[#1d1d1f] opacity-70 hover:opacity-100"
         }`}
-        title="English (United States)"
-        aria-label="Switch to English (United States)"
+        title="English (United States) - Visit capelton.us"
+        aria-label="Visit Capelton US (English)"
         aria-pressed={language === "en"}
       >
         {language === "en" && (
-          <motion.div
-            layoutId={`activeLangPill-${id}`}
-            className="absolute inset-0 bg-white rounded-full shadow-[0_1px_3px_rgba(0,0,0,0.12),0_1px_1px_rgba(0,0,0,0.06)] border border-black/8 -z-10"
-            transition={{ type: "spring", stiffness: 500, damping: 35 }}
-          />
+          <span className="absolute inset-0 bg-white rounded-full shadow-[0_1px_3px_rgba(0,0,0,0.12),0_1px_1px_rgba(0,0,0,0.06)] border border-black/8 -z-10 transition-all duration-200" />
         )}
         <USAFlag className="w-4 h-2.5 sm:w-[18px] sm:h-[12px]" />
         {showLabels && <span className="tracking-tight leading-none">EN</span>}
-      </button>
+      </a>
     </div>
   );
 }

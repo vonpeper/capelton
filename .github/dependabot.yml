@@ -1,0 +1,30 @@
+version: 2
+updates:
+  # Revisión mensual de actualizaciones y seguridad de dependencias npm (Next.js, React, etc.)
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      day: "monday"
+      time: "06:00"
+      timezone: "America/Mexico_City"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "security"
+      - "monthly-update"
+    commit-message:
+      prefix: "chore(deps)"
+
+  # Revisión mensual de actualizaciones en GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      day: "monday"
+      time: "06:00"
+      timezone: "America/Mexico_City"
+    open-pull-requests-limit: 5
+    labels:
+      - "actions"
+      - "monthly-update"

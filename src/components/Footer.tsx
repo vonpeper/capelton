@@ -42,7 +42,15 @@ export default function Footer() {
   const pathname = usePathname();
   const currentYear = new Date().getFullYear();
 
-  if (pathname?.startsWith("/cms") || pathname?.startsWith("/admin")) {
+  if (
+    pathname?.startsWith("/cms") ||
+    pathname?.startsWith("/admin") ||
+    pathname?.startsWith("/us") ||
+    pathname?.startsWith("/models") ||
+    (typeof window !== "undefined" &&
+      (window.location.hostname.includes("capelton.us") ||
+        window.location.hostname.startsWith("us.")))
+  ) {
     return null;
   }
 
@@ -141,6 +149,8 @@ export default function Footer() {
                   alt="Capelton México"
                   width={500}
                   height={79}
+                  loading="lazy"
+                  decoding="async"
                   className="h-7 sm:h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                 />
               </Link>

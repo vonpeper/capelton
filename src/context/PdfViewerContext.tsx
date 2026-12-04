@@ -7,7 +7,12 @@ import React, {
   useCallback,
   ReactNode,
 } from "react";
-import ProtectedPdfModal from "@/components/ProtectedPdfModal";
+import dynamic from "next/dynamic";
+import { trackFichaTecnicaClick } from "@/lib/gtm";
+
+const ProtectedPdfModal = dynamic(() => import("@/components/ProtectedPdfModal"), {
+  ssr: false,
+});
 
 interface PdfViewerState {
   isOpen: boolean;
@@ -37,6 +42,7 @@ export function PdfViewerProvider({ children }: { children: ReactNode }) {
   const openPdfViewer = useCallback(
     (url: string, title?: string, modelCode?: string) => {
       if (!url) return;
+      trackFichaTecnicaClick(url, modelCode || title);
       setViewerState({
         isOpen: true,
         pdfUrl: url,

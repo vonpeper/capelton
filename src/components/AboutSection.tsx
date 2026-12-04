@@ -39,7 +39,7 @@ export default function AboutSection() {
             <p className="text-sm sm:text-base text-[#515154] font-normal leading-relaxed">
               {t(
                 "Fabricamos en nuestra planta de Metepec con estructura y chasis de acero de alta resistencia, muros de panel sándwich de 3” ignífugo y pisos SPC mineral. Recibe asesoría técnica directa, planos de distribución y propuesta formal con logística incluida.",
-                "Manufactured in our Metepec facility with high-strength steel chassis, certified 3” fire-resistant sandwich panels, and SPC mineral flooring. Tailored technical consultation, floor plans, and factory proposals with nationwide logistics included."
+                "Manufactured in our Metepec facility with high-strength steel chassis, certified 3” flame-retardant sandwich panels, and SPC mineral flooring. Tailored technical consultation, floor plans, and factory proposals with nationwide logistics included."
               )}
             </p>
           </div>
@@ -78,7 +78,13 @@ export default function AboutSection() {
                   <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                 </a>
                 <span className="text-[11px] text-[#86868b] block text-center mt-2.5">
-                  {t("WhatsApp Ventas Directas:", "Direct Sales WhatsApp:")} <strong className="text-black font-semibold">{CONTACT_INFO.ventas.phone}</strong>
+                  {t("Llamada directa:", "Direct call:")}{" "}
+                  <a
+                    href={CONTACT_INFO.ventas.telHref}
+                    className="text-black hover:text-capelton-green font-semibold transition-colors"
+                  >
+                    {CONTACT_INFO.ventas.phone}
+                  </a>
                 </span>
               </div>
             </div>
@@ -115,7 +121,13 @@ export default function AboutSection() {
                   <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                 </a>
                 <span className="text-[11px] text-[#86868b] block text-center mt-2.5">
-                  {t("WhatsApp Rentas:", "Rentals WhatsApp:")} <strong className="text-black font-semibold">{CONTACT_INFO.rentas.phone}</strong>
+                  {t("Llamada directa:", "Direct call:")}{" "}
+                  <a
+                    href={CONTACT_INFO.rentas.telHref}
+                    className="text-black hover:text-capelton-green font-semibold transition-colors"
+                  >
+                    {CONTACT_INFO.rentas.phone}
+                  </a>
                 </span>
               </div>
             </div>

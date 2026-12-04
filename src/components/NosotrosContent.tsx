@@ -23,6 +23,7 @@ import FadeIn from "@/components/FadeIn";
 import SciFiHeading from "@/components/SciFiHeading";
 import { useLanguage } from "@/context/LanguageContext";
 import { CONTACT_INFO } from "@/lib/data";
+import { trackWhatsAppClick } from "@/lib/analytics";
 import WhyCapelton from "@/components/WhyCapelton";
 import PhoneChatSimulator from "@/components/PhoneChatSimulator";
 
@@ -34,8 +35,8 @@ export default function NosotrosContent() {
       value: "10 Años",
       label: t("Años de Experiencia", "Years of Experience"),
       sub: t(
-        "Pioneros 100% mexicanos en soluciones móviles de alto rendimiento",
-        "100% Mexican pioneers in high-performance mobile spaces"
+        "Fabricación de soluciones móviles confiables y adaptables",
+        "Manufacturing reliable and adaptable mobile solutions"
       ),
     },
     {
@@ -47,8 +48,8 @@ export default function NosotrosContent() {
       ),
     },
     {
-      value: "31",
-      label: t("Modelos de Catálogo", "Catalog Models"),
+      value: "30",
+      label: t("Configuraciones de Catálogo", "Catalog Configurations"),
       sub: t(
         "Oficinas, dormitorios, sanitarios, comedores y clínicas modulares",
         "Offices, dorms, restrooms, diners, and modular clinics"
@@ -69,16 +70,16 @@ export default function NosotrosContent() {
       icon: <Layers className="w-6 h-6 text-capelton-green" />,
       title: t("Estructura de Acero de Alta Resistencia", "High-Strength Steel Frame"),
       desc: t(
-        "Estructura y chasis de acero de alta resistencia con pintura automotriz y escalera antiderrapante. Máxima rigidez contra torsión en terracería.",
-        "High-strength steel framing and chassis with automotive-grade protective finish and anti-slip stairs. Engineered against off-road torsion."
+        "Estructura y chasis de acero de alta resistencia con pintura automotriz y escalera antiderrapante. Chasis de acero estructural con alta rigidez en terracería.",
+        "High-strength steel framing and chassis with automotive-grade protective finish and anti-slip stairs. Heavy-duty structural steel chassis with high rigidity for rough terrain."
       ),
     },
     {
       icon: <ThermometerSnowflake className="w-6 h-6 text-capelton-green" />,
       title: t("Muros Panel Sándwich de 3”", "3\" Insulated Sandwich Panels"),
       desc: t(
-        "Panel sándwich de 3 pulgadas con lámina pintro y pintura al horno. Certificado: ignífugo, aislante térmico, aislante acústico y resistente al agua.",
-        "3-inch sandwich panels with pre-painted steel enamel facing. Certified fire-retardant, thermal-insulating, acoustic-dampening, and waterproof."
+        "Panel sándwich de 3 pulgadas con lámina pintro y pintura al horno. Con propiedades ignífugas, aislante térmico, aislante acústico y resistente al agua.",
+        "3-inch sandwich panels with pre-painted steel enamel facing. Flame-retardant, thermal-insulating, acoustic-dampening, and waterproof properties."
       ),
     },
     {
@@ -91,10 +92,10 @@ export default function NosotrosContent() {
     },
     {
       icon: <ShieldCheck className="w-6 h-6 text-capelton-green" />,
-      title: t("Garantía Táctica del 100%", "100% Tactical Warranty"),
+      title: t("Garantía Directa de Fábrica", "Direct Factory Warranty"),
       desc: t(
-        "Cubrimos 100% defectos de estructura, materiales y acabados bajo condiciones operativas reales, respaldados con mantenimiento preventivo.",
-        "100% warranty covering structure, materials, and finishes under real jobsite operating conditions, backed by proactive maintenance."
+        "Cobertura directa en estructura, materiales y ensambles bajo condiciones operativas reales, respaldada por nuestro equipo técnico.",
+        "Direct coverage on structure, materials, and assemblies under real operating conditions, backed by our technical team."
       ),
     },
   ];
@@ -150,20 +151,20 @@ export default function NosotrosContent() {
             lines={
               language === "en"
                 ? [
-                    "Mobile work environments.",
-                    "Safe, efficient, and highly engineered."
+                    "We build spaces",
+                    "for businesses on the move."
                   ]
                 : [
-                    "Espacios de trabajo móviles.",
-                    "Seguros, eficientes y de alta ingeniería."
+                    "Fabricamos espacios",
+                    "para empresas en movimiento."
                   ]
             }
             className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[#1d1d1f] leading-[1.05] mb-6"
             showLaser={true}
             showHudTag={true}
             hudTag={t(
-              "INGENIERÍA Y MANUFACTURA // CALIDAD DE PLANTA",
-              "ENGINEERING & MANUFACTURING // FACTORY QUALITY"
+              "DISEÑO Y MANUFACTURA // CALIDAD DE PLANTA",
+              "DESIGN & MANUFACTURING // FACTORY QUALITY"
             )}
             align="center"
             delay={200}
@@ -171,11 +172,11 @@ export default function NosotrosContent() {
           <p className="text-base sm:text-xl text-[#6e6e73] font-normal leading-relaxed max-w-3xl mx-auto mb-10">
             {language === "en" ? (
               <>
-                At <strong className="text-black font-semibold">Capelton Mexico</strong> we specialize in the design, manufacture, and customization of mobile offices and modular spaces for the most demanding industries across the country.
+                At <strong className="text-black font-semibold">CAPELTON</strong> we design and manufacture mobile offices and modular solutions that respond to the needs of each operation. We combine experience, manufacturing processes, and dedicated service to deliver functional, reliable, and adaptable workspaces.
               </>
             ) : (
               <>
-                En <strong className="text-black font-semibold">Capelton de México</strong> somos especialistas en el diseño, fabricación y personalización de oficinas móviles y espacios modulares para las industrias más exigentes del país.
+                En <strong className="text-black font-semibold">CAPELTON</strong> diseñamos y fabricamos oficinas móviles y soluciones modulares que responden a las necesidades de cada operación. Combinamos experiencia, procesos de fabricación y atención cercana para ofrecer espacios funcionales, confiables y adaptables.
               </>
             )}
           </p>
@@ -185,33 +186,33 @@ export default function NosotrosContent() {
               href={CONTACT_INFO.ventas.waLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold text-white bg-capelton-green hover:bg-capelton-darkgreen transition-all shadow-md flex items-center justify-center gap-2"
+              onClick={() => trackWhatsAppClick("ventas", "nosotros_mid_cta")}
+              className="w-full sm:w-auto px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-white bg-capelton-green hover:bg-capelton-darkgreen transition-all shadow-sm hover:shadow inline-flex items-center justify-center gap-2 whitespace-nowrap active:scale-[0.98]"
             >
-              <MessageCircle className="w-4 h-4 fill-white" />
+              <MessageCircle className="w-4 h-4 fill-white shrink-0" />
               <span>{t("WhatsApp Ventas", "WhatsApp Sales")}</span>
-              <span className="text-[11px] opacity-80 font-normal">{CONTACT_INFO.ventas.phone}</span>
             </a>
             {language === "es" ? (
               <a
                 href={CONTACT_INFO.rentas.waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold text-black bg-[#f5f5f7] hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 border border-black/8"
+                onClick={() => trackWhatsAppClick("rentas", "nosotros_mid_cta")}
+                className="w-full sm:w-auto px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-[#1d1d1f] bg-[#f5f5f7] hover:bg-neutral-200 transition-colors inline-flex items-center justify-center gap-2 border border-black/8 whitespace-nowrap active:scale-[0.98]"
               >
-                <MessageCircle className="w-4 h-4 text-capelton-green" />
+                <MessageCircle className="w-4 h-4 text-capelton-green shrink-0" />
                 <span>WhatsApp Rentas</span>
-                <span className="text-[11px] text-[#6e6e73] font-normal">{CONTACT_INFO.rentas.phone}</span>
               </a>
             ) : (
               <a
                 href={CONTACT_INFO.ventas.waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold text-black bg-[#f5f5f7] hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 border border-black/8"
+                onClick={() => trackWhatsAppClick("ventas", "nosotros_mid_cta_us")}
+                className="w-full sm:w-auto px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-[#1d1d1f] bg-[#f5f5f7] hover:bg-neutral-200 transition-colors inline-flex items-center justify-center gap-2 border border-black/8 whitespace-nowrap active:scale-[0.98]"
               >
-                <MessageCircle className="w-4 h-4 text-capelton-green" />
+                <MessageCircle className="w-4 h-4 text-capelton-green shrink-0" />
                 <span>Custom Builds & Export Desk</span>
-                <span className="text-[11px] text-[#6e6e73] font-normal">{CONTACT_INFO.ventas.phone}</span>
               </a>
             )}
             <a
@@ -219,11 +220,10 @@ export default function NosotrosContent() {
               target="_blank"
               rel="noopener noreferrer"
               download="Capelton-Brochure-Oficial.pdf"
-              className="w-full sm:w-auto px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold text-black bg-white hover:bg-neutral-50 transition-all flex items-center justify-center gap-2 border border-black/15 shadow-xs hover:shadow-sm group"
+              className="w-full sm:w-auto px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-[#1d1d1f] bg-white hover:bg-neutral-50 transition-all inline-flex items-center justify-center gap-2 border border-black/12 shadow-xs hover:shadow-sm group whitespace-nowrap active:scale-[0.98]"
             >
-              <Download className="w-4 h-4 text-capelton-green group-hover:translate-y-0.5 transition-transform" />
-              <span>{t("Descargar Brochure Oficial", "Download Official Brochure")}</span>
-              <span className="text-[10px] text-[#6e6e73] font-semibold bg-neutral-100 px-2 py-0.5 rounded-full">PDF</span>
+              <Download className="w-4 h-4 text-capelton-green group-hover:translate-y-0.5 transition-transform shrink-0" />
+              <span>{t("Descargar Brochure", "Download Brochure")}</span>
             </a>
           </div>
         </div>
@@ -256,31 +256,31 @@ export default function NosotrosContent() {
             {t("Nuestra Esencia", "Our Essence")}
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold text-black tracking-tight mb-6">
-            {t("¿Quiénes somos en Capelton de México?", "Who are we at Capelton Mexico?")}
+            {t("¿Quiénes somos en CAPELTON?", "Who are we at CAPELTON?")}
           </h2>
           <div className="space-y-5 text-sm sm:text-base text-[#515154] leading-relaxed">
             {language === "en" ? (
               <>
                 <p>
-                  We are a <strong className="text-black font-semibold">100% Mexican company</strong>, pioneer in the design and manufacture of high-performance mobile offices and modular workspaces. With <strong className="text-black font-semibold">over a decade of market experience</strong>, we have established ourselves as an industry benchmark through exceptional manufacturing quality, functional engineering, custom solutions, and efficient customer service.
+                  We are a <strong className="text-black font-semibold">Mexican company</strong> specialized in the design and manufacture of mobile offices and modular solutions. With <strong className="text-black font-semibold">over a decade of experience</strong> in the market, we stand out for our manufacturing processes, functional design, adaptable configurations, and dedicated customer service.
                 </p>
                 <p>
-                  Our products are <strong className="text-black font-semibold">built to endure</strong>, combining durability, versatility, and practicality to adapt to any environment. Whether through purchase or flexible rental, we deliver mobile solutions tailored to your exact operational requirements with factory-backed reliability.
+                  Our workspaces are <strong className="text-black font-semibold">designed to respond to each operation</strong>, combining durability, versatility, and practicality to adapt to any work environment. Whether through purchase or rental, we offer mobile solutions tailored to your site or business needs, ensuring functionality and trust in every delivery.
                 </p>
                 <p>
-                  Headquartered with manufacturing plant in <strong className="text-black font-semibold">Metepec, State of Mexico</strong>, we resolve critical workspace and camp logistics for <strong className="text-black font-semibold">more than 300 clients annually</strong> across all 32 Mexican states.
+                  With manufacturing facility in <strong className="text-black font-semibold">Metepec, State of Mexico</strong>, we serve projects for <strong className="text-black font-semibold">more than 300 clients annually</strong> across construction, industry, energy, logistics, and services nationwide.
                 </p>
               </>
             ) : (
               <>
                 <p>
-                  Somos una <strong className="text-black font-semibold">empresa 100% mexicana</strong>, pionera en el diseño y fabricación de oficinas móviles de alto rendimiento. Con <strong className="text-black font-semibold">más de una década de experiencia</strong> en el mercado, nos hemos consolidado como referente en la industria, destacando por nuestra calidad de manufactura, diseño funcional, personalización a medida y servicio al cliente eficiente.
+                  Somos una <strong className="text-black font-semibold">empresa mexicana</strong> especializada en el diseño y fabricación de oficinas móviles y soluciones modulares. Con <strong className="text-black font-semibold">más de una década de experiencia</strong> en el mercado, destacamos por nuestros procesos de fabricación, diseño funcional, configuraciones adaptables y atención cercana.
                 </p>
                 <p>
-                  Nuestros productos están <strong className="text-black font-semibold">pensados para quedarse</strong>, combinando durabilidad, versatilidad y practicidad para adaptarse a cualquier entorno. Ya sea en venta o renta, ofrecemos soluciones móviles que se ajustan a tus necesidades, garantizando flexibilidad y confianza en cada proyecto.
+                  Nuestros espacios están <strong className="text-black font-semibold">diseñados para responder a cada operación</strong>, combinando durabilidad, versatilidad y practicidad para adaptarse a cualquier entorno de trabajo. Ya sea en venta o renta, ofrecemos soluciones móviles que se ajustan a los requerimientos de tu obra o empresa, garantizando funcionalidad y confianza en cada entrega.
                 </p>
                 <p>
-                  Con planta de fabricación matriz en <strong className="text-black font-semibold">Metepec, Estado de México</strong>, resolvemos lo crítico para <strong className="text-black font-semibold">más de 300 clientes al año</strong> en sectores como construcción, industria pesada, energía, salud y minería en todo el territorio nacional.
+                  Con planta de fabricación en <strong className="text-black font-semibold">Metepec, Estado de México</strong>, atendemos proyectos para <strong className="text-black font-semibold">más de 300 clientes al año</strong> en sectores como construcción, industria, energía, logística y servicios en todo el territorio nacional.
                 </p>
               </>
             )}
@@ -309,9 +309,9 @@ export default function NosotrosContent() {
               target="_blank"
               rel="noopener noreferrer"
               download="Capelton-Brochure-Oficial.pdf"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold text-white bg-black hover:bg-capelton-green transition-all shadow-sm hover:shadow-md shrink-0 group self-start md:self-auto"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-white bg-black hover:bg-capelton-green transition-all shadow-sm hover:shadow-md shrink-0 group self-start md:self-auto whitespace-nowrap active:scale-[0.98]"
             >
-              <Download className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
+              <Download className="w-4 h-4 group-hover:translate-y-0.5 transition-transform shrink-0" />
               <span>{t("Descargar Brochure (PDF)", "Download Brochure (PDF)")}</span>
             </a>
           </div>
@@ -357,7 +357,7 @@ export default function NosotrosContent() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div>
             <span className="text-xs font-semibold uppercase tracking-wider text-capelton-green block mb-1">
-              {t("Portafolio en Operación", "Active Portfolio")}
+              {t("Proyectos Entregados", "Delivered Projects")}
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-black tracking-tight">
               {t("Presencia comprobada en territorio nacional", "Proven Presence Nationwide")}
@@ -365,8 +365,8 @@ export default function NosotrosContent() {
           </div>
           <p className="text-xs sm:text-sm text-[#86868b] max-w-md">
             {t(
-              "Módulos activos entregados a dependencias de gobierno y firmas transnacionales.",
-              "Active modules deployed for government agencies and transnational enterprises."
+              "Módulos entregados a dependencias de gobierno y firmas transnacionales.",
+              "Modules delivered to government agencies and transnational enterprises."
             )}
           </p>
         </div>
@@ -380,7 +380,7 @@ export default function NosotrosContent() {
               <div className="relative w-full h-56 bg-neutral-200 overflow-hidden">
                 <Image
                   src={proj.image}
-                  alt={proj.title}
+                  alt={`${proj.title} - Proyecto modular entregado en ${proj.location} | Capelton México`}
                   fill
                   sizes="(max-width: 768px) 100vw, 400px"
                   className="object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -408,7 +408,7 @@ export default function NosotrosContent() {
       {/* 8. CTA Final Institucional */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="bg-[#1d1d1f] text-white rounded-[36px] p-8 sm:p-14 shadow-2xl relative overflow-hidden">
-          <div className="relative z-10 max-w-2xl mx-auto">
+          <div className="relative z-10 max-w-3xl mx-auto">
             <span className="text-xs font-bold text-capelton-accent uppercase tracking-wider block mb-2">
               {t("Tu Proyecto en Manos Expertas", "Your Project in Expert Hands")}
             </span>
@@ -418,50 +418,57 @@ export default function NosotrosContent() {
                 "Deploy your workspace wherever you need it."
               )}
             </h2>
-            <p className="text-sm sm:text-base text-neutral-300 font-normal leading-relaxed mb-8">
+            <p className="text-sm sm:text-base text-neutral-300 font-normal leading-relaxed mb-8 max-w-2xl mx-auto">
               {t(
                 "Elaboramos presupuestos formales para venta o renta inmediata con logística y nivelación en obra incluida.",
                 "We provide formal proposals for immediate purchase or rental with logistics and on-site placement included."
               )}
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            {/* Botones de acción limpios y minimalistas: 0 saltos de línea, información concisa */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5 mb-5">
               <a
                 href={CONTACT_INFO.ventas.waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold text-white bg-capelton-green hover:bg-capelton-darkgreen transition-all shadow-md flex items-center justify-center gap-2"
+                onClick={() => trackWhatsAppClick("ventas", "nosotros_bottom_cta")}
+                className="w-full sm:w-auto px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-white bg-capelton-green hover:bg-capelton-darkgreen transition-all shadow-md hover:shadow-lg inline-flex items-center justify-center gap-2 whitespace-nowrap active:scale-[0.98]"
               >
-                <MessageCircle className="w-4 h-4 fill-white" />
+                <MessageCircle className="w-4 h-4 fill-white shrink-0" />
                 <span>{t("WhatsApp Ventas", "WhatsApp Sales")}</span>
-                <span className="text-[11px] opacity-80 font-normal">55 2964 0104</span>
               </a>
+
               <a
                 href={CONTACT_INFO.rentas.waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all flex items-center justify-center gap-2"
+                onClick={() => trackWhatsAppClick("rentas", "nosotros_bottom_cta")}
+                className="w-full sm:w-auto px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/15 hover:border-white/25 transition-all inline-flex items-center justify-center gap-2 whitespace-nowrap active:scale-[0.98]"
               >
-                <MessageCircle className="w-4 h-4 text-capelton-green" />
+                <MessageCircle className="w-4 h-4 text-capelton-green shrink-0" />
                 <span>{t("WhatsApp Rentas", "WhatsApp Rentals")}</span>
-                <span className="text-[11px] text-white/80 font-normal">55 7948 3632</span>
               </a>
+
               <a
                 href="/brochure-capelton.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 download="Capelton-Brochure-Oficial.pdf"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-neutral-200 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all flex items-center justify-center gap-2 group"
+                className="w-full sm:w-auto px-6 py-3 rounded-full text-xs sm:text-sm font-medium text-neutral-200 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all inline-flex items-center justify-center gap-2 whitespace-nowrap group active:scale-[0.98]"
               >
-                <Download className="w-4 h-4 text-capelton-accent group-hover:translate-y-0.5 transition-transform" />
-                <span>{t("Descargar Brochure Oficial", "Download Official Brochure")}</span>
+                <Download className="w-4 h-4 text-neutral-300 group-hover:text-white group-hover:translate-y-0.5 transition-transform shrink-0" />
+                <span>{t("Descargar Brochure", "Download Brochure")}</span>
               </a>
+            </div>
+
+            {/* Enlace elegante de exploración de modelos */}
+            <div className="flex items-center justify-center">
               <Link
                 href="/#modelos"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-neutral-300 hover:text-white transition-colors flex items-center justify-center gap-1"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-neutral-400 hover:text-white transition-colors group py-1"
               >
-                <span>{t("Explorar Modelos", "Explore Models")}</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>{t("Explorar Catálogo de Modelos", "Explore Model Catalog")}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-capelton-accent group-hover:translate-x-1 transition-transform shrink-0" />
               </Link>
             </div>
           </div>

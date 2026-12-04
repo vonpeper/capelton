@@ -10,6 +10,8 @@ import ProductCard from "@/components/ProductCard";
 import SciFiHeading from "@/components/SciFiHeading";
 import { useLanguage, Language } from "@/context/LanguageContext";
 import { trackWhatsAppClick } from "@/lib/analytics";
+import { CONTACT_INFO } from "@/lib/data";
+import { toThumbUrl } from "@/lib/image-utils";
 
 interface CategoryDetailContentProps {
   category: Category;
@@ -75,11 +77,11 @@ export default function CategoryDetailContent({
           {(category.image || category.corteImage) && (
             <div className="relative w-full lg:w-96 h-48 sm:h-64 lg:h-72 shrink-0 flex items-center justify-center">
               <Image
-                src={category.image || category.corteImage || ""}
+                src={toThumbUrl(category.image || category.corteImage || "")}
                 alt={categoryName}
                 fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 400px"
+                loading="lazy"
+                sizes="(max-width: 640px) 90vw, (max-width: 1024px) 450px, 300px"
                 className="object-contain filter drop-shadow-[0_16px_28px_rgba(0,0,0,0.08)]"
               />
             </div>
@@ -110,7 +112,7 @@ export default function CategoryDetailContent({
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <a
-                href={`https://wa.me/525529640104?text=${encodeURIComponent(
+                href={`${CONTACT_INFO.ventas.waLink}?text=${encodeURIComponent(
                   activeLang === "en"
                     ? `Hello, I am interested in quoting custom modules for ${categoryName}.`
                     : `Hola, me interesa cotizar módulos a la medida para ${categoryName}.`

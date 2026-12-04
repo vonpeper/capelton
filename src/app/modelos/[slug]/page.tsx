@@ -7,6 +7,7 @@ import {
   products,
 } from "@/lib/data";
 import ModelDetailContent from "@/components/ModelDetailContent";
+import GoogleTagMexico from "@/components/GoogleTagMexico";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -24,42 +25,53 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!product) {
     return {
-      title: "Modelo no encontrado | Capelton México",
+      title: {
+        absolute: "Modelo no encontrado | CAPELTON",
+      },
     };
   }
 
   const isReview = !product.technicalSheetUrl;
   const desc = isReview
     ? `${product.tagline} Especificaciones y ficha técnica en revisión con ingeniería.`
-    : `${product.tagline} Dimensiones: ${product.dimensions}. Capacidad: ${product.peopleCapacity}. Venta y renta inmediata en México.`;
+    : `${product.tagline} Dimensiones: ${product.dimensions}. Capacidad: ${product.peopleCapacity}. Venta y renta con envíos a todo México.`;
+
+  const descriptiveName = product.title.split("|")[0].trim();
+  const pageTitle = `${descriptiveName} | ${product.modelCode} | CAPELTON`;
+  const canonicalUrl = `https://capeltonmexico.com/modelos/${slug}`;
+  const imageUrl = product.images[0]?.startsWith("http")
+    ? product.images[0]
+    : `https://capeltonmexico.com${product.images[0] || "/images/logo-capelton.png"}`;
 
   return {
-    title: `${product.modelCode} | ${product.categoryName} Capelton`,
+    title: {
+      absolute: pageTitle,
+    },
     description: desc,
     alternates: {
-      canonical: `https://capeltonmexico.com/modelos/${slug}`,
+      canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${product.modelCode} - ${product.categoryName} | Capelton México`,
+      title: pageTitle,
       description: isReview ? `${product.tagline} Especificaciones en revisión con ingeniería.` : product.tagline,
-      url: `https://capeltonmexico.com/modelos/${slug}`,
+      url: canonicalUrl,
       siteName: "Capelton México",
       locale: "es_MX",
       type: "website",
       images: [
         {
-          url: product.images[0] || "https://capeltonmexico.com/images/logo-capelton.png",
+          url: imageUrl,
           width: 1200,
           height: 630,
-          alt: `${product.modelCode} - ${product.categoryName}`,
+          alt: `${pageTitle} - Capelton México`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${product.modelCode} | Capelton México`,
+      title: pageTitle,
       description: isReview ? `${product.tagline} Especificaciones en revisión con ingeniería.` : product.tagline,
-      images: [product.images[0] || "https://capeltonmexico.com/images/logo-capelton.png"],
+      images: [imageUrl],
     },
   };
 }
@@ -97,6 +109,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
   return (
     <>
+      <GoogleTagMexico />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}

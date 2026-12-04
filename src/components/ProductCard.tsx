@@ -21,11 +21,12 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { ProductModel } from "@/lib/types";
-import { getTechnicalSheetDetails } from "@/lib/data";
+import { getTechnicalSheetDetails, CONTACT_INFO } from "@/lib/data";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCMSContent } from "@/context/CMSContext";
 import { usePdfViewer } from "@/context/PdfViewerContext";
 import { trackWhatsAppClick } from "@/lib/analytics";
+import { toThumbUrl } from "@/lib/image-utils";
 
 interface ProductCardProps {
   product: ProductModel;
@@ -60,7 +61,8 @@ export default function ProductCard({ product, forcedLang }: ProductCardProps) {
   const { openPdfViewer } = usePdfViewer();
   const media = getModelMedia(product.slug);
   const images = media?.images && media.images.length > 0 ? media.images : product.images;
-  const mainImage = images && images.length > 0 ? images[0] : null;
+  const mainImageRaw = images && images.length > 0 ? images[0] : null;
+  const mainImage = mainImageRaw ? toThumbUrl(mainImageRaw) : null;
   const blueprintImage = media?.blueprintUrl !== undefined ? (media.blueprintUrl || null) : (product.blueprintUrl || null);
   const CatIcon = CATEGORY_ICONS[product.category] || Box;
 
@@ -89,7 +91,9 @@ export default function ProductCard({ product, forcedLang }: ProductCardProps) {
               src={mainImage}
               alt={product.title}
               fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              loading="lazy"
+              decoding="async"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 25vw, 200px"
               className="object-contain p-2 transform group-hover:scale-105 transition-transform duration-500 filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.06)]"
             />
           ) : blueprintImage ? (
@@ -98,7 +102,9 @@ export default function ProductCard({ product, forcedLang }: ProductCardProps) {
                 src={blueprintImage}
                 alt={`Plano ${product.title}`}
                 fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                loading="lazy"
+                decoding="async"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 25vw, 200px"
                 className="object-contain p-3 filter contrast-125 group-hover:scale-105 transition-transform duration-500"
               />
               <span className="absolute bottom-2 right-2 text-[9px] font-semibold text-[#515154] bg-white/95 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-black/8 shadow-2xs">
@@ -121,10 +127,12 @@ export default function ProductCard({ product, forcedLang }: ProductCardProps) {
 
         {/* Title and Tagline */}
         <div className="mb-4">
-          <Link href={`/modelos/${product.slug}`} className="transition-colors">
-            <h3 className="text-xl sm:text-2xl font-bold text-[#1d1d1f]">{product.modelCode}</h3>
+          <Link href={`/modelos/${product.slug}`} className="transition-colors group-hover:text-capelton-green">
+            <h3 className="text-base sm:text-lg font-bold text-[#1d1d1f] group-hover:text-capelton-green transition-colors leading-snug line-clamp-2">
+              {activeLang === "en" ? (product.titleEn || product.title) : product.title}
+            </h3>
           </Link>
-          <p className="text-xs text-[#6e6e73] line-clamp-2 mt-1">
+          <p className="text-xs text-[#6e6e73] line-clamp-2 mt-1.5">
             {activeLang === "en" ? (product.taglineEn || product.tagline) : product.tagline}
           </p>
         </div>
@@ -192,17 +200,18 @@ export default function ProductCard({ product, forcedLang }: ProductCardProps) {
               <a
                 href={
                   activeLang === "en"
-                    ? `https://wa.me/5215529640104?text=${encodeURIComponent(
+                    ? `${CONTACT_INFO.ventas.waLink}?text=${encodeURIComponent(
                         `Hello, I would like to request certified engineering specs for model ${product.modelCode}`
                       )}`
-                    : `https://wa.me/5215529640104?text=${encodeURIComponent(
-                        `Hola, deseo solicitar la ficha técnica certificada con Ingeniería para el modelo ${product.modelCode}`
+                    : `${CONTACT_INFO.ventas.waLink}?text=${encodeURIComponent(
+                        `Hola, deseo solicitar la ficha técnica validada con Ingeniería para el modelo ${product.modelCode}`
                       )}`
                 }
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("ventas", `product_card_pending_${product.modelCode}`)}
                 className="flex-1 py-2.5 px-3 rounded-full text-[11px] font-semibold text-center text-amber-800 bg-amber-50 hover:bg-amber-100 transition-all flex items-center justify-center gap-1.5 border border-amber-200"
-                title={activeLang === "en" ? (sheet.discrepancyNoteEn || "Contact engineering for certified specs") : "Solicitar ficha certificada con Ingeniería"}
+                title={activeLang === "en" ? (sheet.discrepancyNoteEn || "Contact engineering for validated specs") : "Solicitar ficha validada con Ingeniería"}
               >
                 <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
                 <span className="truncate">{activeLang === "en" ? "Specs in Review" : "Especificaciones en revisión"}</span>
@@ -212,22 +221,24 @@ export default function ProductCard({ product, forcedLang }: ProductCardProps) {
                 href={`/modelos/${product.slug}`}
                 className="flex-1 py-2.5 px-3 rounded-full text-xs font-semibold text-center text-black bg-black/[0.04] hover:bg-black/[0.08] transition-all flex items-center justify-center gap-1 border border-black/8"
               >
-                <span>{activeLang === "en" ? "View Specs" : t("Ver Detalles", "View Specs")}</span>
+                <span>{activeLang === "en" ? "View Model" : t("Ver modelo", "View Model")}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             )}
             <a
-              href={`https://wa.me/525529640104?text=${encodeURIComponent(
-                `${activeLang === "en" ? "Hello, I request a quote for model" : t("Hola, solicito cotización del modelo", "Hello, I request a quote for model")} ${product.modelCode}`
+              href={`${CONTACT_INFO.ventas.waLink}?text=${encodeURIComponent(
+                activeLang === "en"
+                  ? `Hello, I would like to request a quote for model ${product.titleEn || product.title} (Purchase / Rental options).`
+                  : `Hola, solicito cotización del modelo ${product.title} (Opciones de Compra / Renta).`
               )}`}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackWhatsAppClick("ventas", `product_card_${product.modelCode}`)}
               className="py-2.5 px-3 rounded-full text-xs font-bold text-white bg-capelton-green hover:bg-capelton-darkgreen transition-all flex items-center justify-center gap-1 shadow-[0_2px_10px_rgba(0,177,64,0.25)]"
-              title={activeLang === "en" ? "Quote via WhatsApp" : t("Cotizar por WhatsApp", "Quote via WhatsApp")}
+              title={activeLang === "en" ? "Quote This Model" : t("Cotizar este modelo", "Quote This Model")}
             >
               <MessageCircle className="w-3.5 h-3.5 fill-white" />
-              <span className="hidden sm:inline">{activeLang === "en" ? "Quote" : t("Cotizar", "Quote")}</span>
+              <span className="hidden sm:inline">{activeLang === "en" ? "Quote Model" : t("Cotizar este modelo", "Quote This Model")}</span>
             </a>
           </div>
         );

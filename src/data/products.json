@@ -2,7 +2,7 @@
   {
     "id": 1779,
     "slug": "cm3m",
-    "title": "Oficina Móvil CM-3M",
+    "title": "Oficina móvil de 3 metros | CM-3M",
     "modelCode": "CM-3M",
     "category": "oficinas",
     "categoryName": "Oficinas Móviles",
@@ -25,7 +25,7 @@
       "Piso laminado SPC (aleación mineral)"
     ],
     "images": [
-      "/images/models/cm3m.png?v=2027",
+      "/images/models/cm3m.webp?v=2027",
       "/images/models/cm3m/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cm3m/perspectiva_clima_2027.webp?v=2027",
       "/images/models/cm3m/planta_3d_operativa_2027.webp?v=2027",
@@ -35,12 +35,13 @@
     "tagline": "Oficina móvil compacta de 3m diseñada para supervisión técnica y control individual en sitios con espacio restringido. Equipada con aire acondicionado, aislamiento térmico y conexiones eléctricas integradas.",
     "isFlagship": false,
     "taglineEn": "Compact 3m mobile office designed for individual technical supervision in tight footprint sites. Equipped with air conditioning, thermal insulation, and integrated electrical hookups.",
-    "blueprintUrl": "/images/models/cm3m/planta_3d_operativa_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cm3m/planta_3d_operativa_2027.webp?v=2027",
+    "titleEn": "3-Meter Mobile Office | CM-3M"
   },
   {
     "id": 1590,
     "slug": "cm4m",
-    "title": "Oficina Móvil CM-4M",
+    "title": "Oficina móvil de 4 metros | CM-4M",
     "modelCode": "CM-4M",
     "category": "oficinas",
     "categoryName": "Oficinas Móviles",
@@ -63,7 +64,7 @@
       "Piso laminado SPC (aleación mineral)"
     ],
     "images": [
-      "/images/models/cm4m.png?v=2027",
+      "/images/models/cm4m.webp?v=2027",
       "/images/models/cm4m/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cm4m/perspectiva_clima_2027.webp?v=2027",
       "/images/models/cm4m/planta_3d_operativa_2027.webp?v=2027",
@@ -73,12 +74,13 @@
     "tagline": "Oficina móvil estándar de 4m diseñada para supervisión técnica de obra, contratistas y jefaturas de frente. Ofrece espacio para 2 a 4 ingenieros con aire acondicionado e iluminación LED eficiente.",
     "isFlagship": false,
     "taglineEn": "Standard 4m mobile office built for civil site supervision, contractors, and field managers. Accommodates 2 to 4 engineers with efficient climate control and LED lighting.",
-    "blueprintUrl": "/images/models/cm4m/planta_3d_operativa_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cm4m/planta_3d_operativa_2027.webp?v=2027",
+    "titleEn": "4-Meter Mobile Office | CM-4M"
   },
   {
     "id": 1700,
     "slug": "cm6m",
-    "title": "Oficina Móvil CM-6M",
+    "title": "Oficina móvil de 6 metros | CM-6M",
     "modelCode": "CM-6M",
     "category": "oficinas",
     "categoryName": "Oficinas Móviles",
@@ -101,7 +103,7 @@
       "Piso laminado SPC (aleación mineral)"
     ],
     "images": [
-      "/images/models/cm6m.png?v=2027",
+      "/images/models/cm6m.webp?v=2027",
       "/images/models/cm6m/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cm6m/perspectiva_clima_2027.webp?v=2027",
       "/images/models/cm6m/planta_3d_privado_bano_2027.webp?v=2027",
@@ -113,13 +115,14 @@
     "tagline": "Oficina móvil ejecutiva para supervisión en obra. Espacio climatizado y funcional diseñado para residencia de obra y coordinación técnica en frentes de trabajo.",
     "isFlagship": true,
     "taglineEn": "Executive mobile office for site supervision. Climate-controlled workspace engineered for field engineering, technical coordination, and jobsite administration.",
-    "blueprintUrl": "/images/models/cm6m/planta_3d_privado_bano_2027.webp?v=2027",
-    "technicalSheetUrlEn": "/fichas-tecnicas/CAP-US-Mobile-Office-8x20-Open.pdf"
+    "blueprintUrl": "/images/models/cm6m/planta_3d_operativa_2027.webp?v=2027",
+    "technicalSheetUrlEn": "/fichas-tecnicas/CAP-US-Mobile-Office-8x20-Open.pdf",
+    "titleEn": "6-Meter Mobile Office | CM-6M"
   },
   {
     "id": 1713,
     "slug": "cm8m",
-    "title": "Oficina Ejecutiva CM-8M",
+    "title": "Oficina móvil de 8 metros | CM-8M",
     "modelCode": "CM-8M",
     "category": "oficinas",
     "categoryName": "Oficinas Móviles",
@@ -127,7 +130,7 @@
     "dimensions": "8.00 × 2.50 × 3.42m",
     "weight": "1,800kg",
     "loadCapacity": "3,000kg",
-    "peopleCapacity": "1 a 7 Personas",
+    "peopleCapacity": "9 personas",
     "features": [
       "4 mesas de trabajo (melamina 15mm)",
       "Sistema de aire acondicionado Minisplit",
@@ -143,7 +146,7 @@
       "Piso laminado SPC (aleación mineral)"
     ],
     "images": [
-      "/images/models/cm8m.png?v=2027",
+      "/images/models/cm8m.webp?v=2027",
       "/images/models/cm8m/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cm8m/perspectiva_clima_2027.webp?v=2027",
       "/images/models/cm8m/planta_3d_privado_bano_2027.webp?v=2027",
@@ -155,21 +158,22 @@
     "tagline": "Oficina móvil técnica de alta capacidad para equipos multidisciplinarios. Centro de control de proyecto con estaciones compartidas de trabajo y dirección de obra.",
     "isFlagship": false,
     "taglineEn": "High-capacity multidisciplinary mobile office. Project control center with shared workstations engineered for engineering teams and site management.",
-    "blueprintUrl": "/images/models/cm8m/planta_3d_privado_bano_2027.webp?v=2027",
-    "technicalSheetUrlEn": "/fichas-tecnicas/CAP-US-Mobile-Office-8x28-Open.pdf"
+    "blueprintUrl": "/images/models/cm8m/planta_3d_operativa_2027.webp?v=2027",
+    "technicalSheetUrlEn": "/fichas-tecnicas/CAP-US-Mobile-Office-8x28-Open.pdf",
+    "titleEn": "8-Meter Mobile Office | CM-8M"
   },
   {
     "id": 1728,
     "slug": "cm10m",
-    "title": "Oficina Ejecutiva CM-10M",
+    "title": "Oficina móvil de 10 metros | CM-10M",
     "modelCode": "CM-10M",
     "category": "oficinas",
     "categoryName": "Oficinas Móviles",
     "originalUrl": "https://capeltonmexico.com/cm10m/",
-    "dimensions": "10.0 × 2.5 × 3.49m",
+    "dimensions": "10.00 × 2.40 × 3.52m",
     "weight": "2,000kg",
     "loadCapacity": "6,000kg",
-    "peopleCapacity": "7 a 10 Personas",
+    "peopleCapacity": "11 personas",
     "features": [
       "Mesas de trabajo (melamina 15mm)",
       "Sistema de aire acondicionado Minisplit",
@@ -185,7 +189,7 @@
       "Piso laminado SPC (aleación mineral)"
     ],
     "images": [
-      "/images/models/cm10m.png?v=2027",
+      "/images/models/cm10m.webp?v=2027",
       "/images/models/cm10m/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cm10m/perspectiva_clima_2027.webp?v=2027",
       "/images/models/cm10m/planta_3d_privado_bano_2027.webp?v=2027",
@@ -197,12 +201,13 @@
     "tagline": "Oficina móvil ejecutiva de 10 metros, diseñada para dirección de obra, consorcios de infraestructura y supervisión técnica en campo. Ofrece privado gerencial, 5 estaciones de trabajo integradas, minisplit, medio baño privado y chasis reforzado.",
     "isFlagship": true,
     "taglineEn": "10-meter executive mobile office designed for site directors, infrastructure consortia, and field engineering teams. Features a private management office, 5 built-in workstations, minisplit HVAC, private restroom, and heavy-duty chassis.",
-    "blueprintUrl": "/images/models/cm10m/planta_3d_privado_bano_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cm10m/planta_3d_operativa_2027.webp?v=2027",
+    "titleEn": "10-Meter Mobile Office | CM-10M"
   },
   {
     "id": 1740,
     "slug": "cm12m",
-    "title": "Oficina Macro CM-12M",
+    "title": "Oficina móvil de 12 metros | CM-12M",
     "modelCode": "CM-12M",
     "category": "oficinas",
     "categoryName": "Oficinas Móviles",
@@ -226,7 +231,7 @@
       "Piso laminado SPC (aleación mineral)"
     ],
     "images": [
-      "/images/models/cm12m.png?v=2027",
+      "/images/models/cm12m.webp?v=2027",
       "/images/models/cm12m/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cm12m/perspectiva_clima_2027.webp?v=2027",
       "/images/models/cm12m/planta_3d_privado_bano_2027.webp?v=2027",
@@ -239,12 +244,13 @@
     "tagline": "Macro-oficina móvil de 12m diseñada para consolidar múltiples departamentos técnicos en una sola unidad. Equipada con aire acondicionado de alta eficiencia, áreas divididas y acabados de alta resistencia.",
     "isFlagship": false,
     "taglineEn": "Heavy-duty 12m mobile office consolidating multiple engineering teams in one footprint. Equipped with high-efficiency HVAC, partitioned meeting zones, and rugged finishes.",
-    "blueprintUrl": "/images/models/cm12m/planta_3d_privado_bano_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cm12m/planta_3d_operativa_2027.webp?v=2027",
+    "titleEn": "12-Meter Mobile Office | CM-12M"
   },
   {
     "id": 1751,
     "slug": "cm14m",
-    "title": "Oficina Doble Privado CM-14M",
+    "title": "Oficina móvil doble privado de 14 metros | CM-14M",
     "modelCode": "CM-14M",
     "category": "oficinas",
     "categoryName": "Oficinas Móviles",
@@ -268,7 +274,7 @@
       "Piso laminado SPC (aleación mineral)"
     ],
     "images": [
-      "/images/models/cm14m.png?v=2027",
+      "/images/models/cm14m.webp?v=2027",
       "/images/models/cm14m/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cm14m/perspectiva_clima_2027.webp?v=2027",
       "/images/models/cm14m/planta_3d_privado_bano_2027.webp?v=2027",
@@ -281,12 +287,13 @@
     "tagline": "Oficina móvil corporativa de 14m para dirección general de megaproyectos y auditorías en sitio. Configurable con doble privado gerencial, sala de juntas y servicios sanitarios.",
     "isFlagship": false,
     "taglineEn": "Corporate 14m mobile office for megaproject directorates and on-site audit teams. Configurable with dual executive suites, conference room, and restroom facilities.",
-    "blueprintUrl": "/images/models/cm14m/planta_3d_doble_privado_bano_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cm14m/planta_3d_operativa_2027.webp?v=2027",
+    "titleEn": "14-Meter Dual-Private Mobile Office | CM-14M"
   },
   {
     "id": 1764,
     "slug": "cm17m",
-    "title": "Oficina Master CM-17M",
+    "title": "Oficina móvil master de 17 metros | CM-17M",
     "modelCode": "CM-17M",
     "category": "oficinas",
     "categoryName": "Oficinas Móviles",
@@ -310,7 +317,7 @@
       "Piso laminado SPC (aleación mineral)"
     ],
     "images": [
-      "/images/models/cm17m.png?v=2027",
+      "/images/models/cm17m.webp?v=2027",
       "/images/models/cm17m/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cm17m/perspectiva_clima_2027.webp?v=2027",
       "/images/models/cm17m/planta_3d_privado_bano_2027.webp?v=2027",
@@ -323,12 +330,13 @@
     "tagline": "Oficina móvil de máxima escala (17m) para centros de mando, consorcios multinacionales y terminales. Distribución versátil con salas de juntas, privados y servicios para operación continua.",
     "isFlagship": false,
     "taglineEn": "Maximum-scale 17m mobile workspace for strategic command centers and multinational operations. Versatile layout with boardrooms, private offices, and complete utilities.",
-    "blueprintUrl": "/images/models/cm17m/planta_3d_doble_privado_bano_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cm17m/planta_3d_operativa_2027.webp?v=2027",
+    "titleEn": "17-Meter Master Mobile Office | CM-17M"
   },
   {
     "id": 2068,
     "slug": "cmvc3m2",
-    "title": "Caseta de Vigilancia CMVC-3M2",
+    "title": "Caseta de vigilancia compacta | CMVC-3M2",
     "modelCode": "CMVC-3M2",
     "category": "casetas",
     "categoryName": "Casetas",
@@ -346,7 +354,7 @@
       "Lámparas LED"
     ],
     "images": [
-      "/images/models/cmvc3m2.png?v=2027",
+      "/images/models/cmvc3m2.webp?v=2027",
       "/images/models/cmvc3m2/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cmvc3m2/perspectiva_posterior_2027.webp?v=2027",
       "/images/models/cmvc3m2/planta_3d_distribucion_2027.webp?v=2027"
@@ -355,12 +363,13 @@
     "tagline": "Caseta móvil de vigilancia para control de accesos, registro y seguridad perimetral (2.4×1.2m). Fabricada para resistir intemperie continua y brindar visibilidad panorámica al operador.",
     "isFlagship": false,
     "taglineEn": "Compact guard booth (2.4×1.2m) for access control, visitor registration, and perimeter security. Built for continuous exterior exposure with panoramic visibility for one operator.",
-    "blueprintUrl": "/images/models/cmvc3m2/planta_3d_distribucion_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cmvc3m2/planta_3d_distribucion_2027.webp?v=2027",
+    "titleEn": "Compact Security Booth | CMVC-3M2"
   },
   {
     "id": 2045,
     "slug": "cmv6m2",
-    "title": "Caseta de Vigilancia CMCV-6M2",
+    "title": "Caseta de vigilancia panorámica | CMCV-6M2",
     "modelCode": "CMCV-6M2",
     "category": "casetas",
     "categoryName": "Casetas",
@@ -381,7 +390,7 @@
       "Piso laminado SPC (aleación mineral)"
     ],
     "images": [
-      "/images/models/cmv6m2.png?v=2027",
+      "/images/models/cmv6m2.webp?v=2027",
       "/images/models/cmv6m2/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cmv6m2/perspectiva_posterior_2027.webp?v=2027",
       "/images/models/cmv6m2/planta_3d_distribucion_2027.webp?v=2027"
@@ -391,12 +400,13 @@
     "isFlagship": true,
     "taglineEn": "Mobile security and access control booth. Secure, climate-controlled workspace for perimeter guards and gatekeeping at industrial plants, jobsites, and facilities.",
     "blueprintUrl": "/images/models/cmv6m2/planta_3d_distribucion_2027.webp?v=2027",
-    "technicalSheetUrlEn": "/fichas-tecnicas/CAP-US-Portable-Booth-8x8.pdf"
+    "technicalSheetUrlEn": "/fichas-tecnicas/CAP-US-Portable-Booth-8x8.pdf",
+    "titleEn": "Panoramic Security Booth | CMCV-6M2"
   },
   {
     "id": 1984,
     "slug": "cml6x16",
-    "title": "Remolque Sanitario CML-6X16",
+    "title": "Remolque sanitario doble cabina | CML-6X16",
     "modelCode": "CML-6X16",
     "category": "sanitarios",
     "categoryName": "Sanitarios Móviles",
@@ -418,7 +428,7 @@
       "Piso laminado SPC (aleación mineral)"
     ],
     "images": [
-      "/images/models/cml6x16.png?v=2027",
+      "/images/models/cml6x16.webp?v=2027",
       "/images/models/cml6x16/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cml6x16/perspectiva_posterior_2027.webp?v=2027",
       "/images/models/cml6x16/planta_3d_distribucion_2027.webp?v=2027"
@@ -427,12 +437,13 @@
     "tagline": "Remolque sanitario móvil de dos estaciones independientes. Servicios higiénicos autónomos para cuadrillas de obra, eventos industriales y proyectos móviles.",
     "isFlagship": false,
     "taglineEn": "Dual independent station mobile restroom trailer. Autonomous, hygienic sanitary facilities for field workforces, industrial jobsites, and mobile operations.",
-    "blueprintUrl": "/images/models/cml6x16/planta_3d_distribucion_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cml6x16/planta_3d_distribucion_2027.webp?v=2027",
+    "titleEn": "Dual-Cabin Restroom Trailer | CML-6X16"
   },
   {
     "id": 2085,
     "slug": "cmd4ib",
-    "title": "Dormitorio Móvil CMD-4IB",
+    "title": "Dormitorio móvil de 4 camas | CMD-4IB",
     "modelCode": "CMD-4IB",
     "category": "dormitorios",
     "categoryName": "Dormitorios Móviles",
@@ -450,7 +461,7 @@
       "Muros de panel sándwich de 3” (ignífugo y termoacústico)"
     ],
     "images": [
-      "/images/models/cmd4ib.png?v=2027",
+      "/images/models/cmd4ib.webp?v=2027",
       "/images/models/cmd4ib/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cmd4ib/perspectiva_clima_2027.webp?v=2027",
       "/images/models/cmd4ib/planta_3d_distribucion_2027.webp?v=2027"
@@ -459,12 +470,13 @@
     "tagline": "Módulo habitacional compacto de 4m para descanso de cuadrillas técnicas en sitio. Configurado con literas resistentes, aislamiento termoacústico y aire acondicionado para confort continuo.",
     "isFlagship": false,
     "taglineEn": "Compact 4m crew quarters for field technicians. Configured with heavy-duty bunks, thermoacoustic insulation, and air conditioning for continuous rest comfort.",
-    "blueprintUrl": "/images/models/cmd4ib/planta_3d_distribucion_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cmd4ib/planta_3d_distribucion_2027.webp?v=2027",
+    "titleEn": "4-Bed Mobile Sleeper | CMD-4IB"
   },
   {
     "id": 2166,
     "slug": "cmdbc6m",
-    "title": "Dormitorio con Baño CMDBC-6M",
+    "title": "Dormitorio móvil con baño | CMDBC-6M",
     "modelCode": "CMDBC-6M",
     "category": "dormitorios",
     "categoryName": "Dormitorios Móviles",
@@ -487,7 +499,7 @@
       "Piso laminado SPC (aleación mineral)"
     ],
     "images": [
-      "/images/models/cmdbc6m.png?v=2027",
+      "/images/models/cmdbc6m.webp?v=2027",
       "/images/models/cmdbc6m/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cmdbc6m/perspectiva_posterior_2027.webp?v=2027",
       "/images/models/cmdbc6m/planta_3d_distribucion_2027.webp?v=2027"
@@ -496,12 +508,13 @@
     "tagline": "Dormitorio móvil integral con regadera premium y cocineta. Alojamiento cómodo y autónomo para cuadrillas y especialistas en ubicaciones remotas y campamentos.",
     "isFlagship": false,
     "taglineEn": "Turnkey crew sleeper module with premium shower and kitchenette. Comfortable, self-contained living quarters for crews and specialists in remote camp sites.",
-    "blueprintUrl": "/images/models/cmdbc6m/planta_3d_distribucion_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cmdbc6m/planta_3d_distribucion_2027.webp?v=2027",
+    "titleEn": "Mobile Sleeper with Restroom | CMDBC-6M"
   },
   {
     "id": 2098,
     "slug": "cmd10br",
-    "title": "Dormitorio con Baño CMD-10BR",
+    "title": "Dormitorio móvil con baño privado | CMD-10BR",
     "modelCode": "CMD-10BR",
     "category": "dormitorios",
     "categoryName": "Dormitorios Móviles",
@@ -519,7 +532,7 @@
       "Muros de panel sándwich de 3” (ignífugo y termoacústico)"
     ],
     "images": [
-      "/images/models/cmd10br.png?v=2027",
+      "/images/models/cmd10br.webp?v=2027",
       "/images/models/cmd10br/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cmd10br/perspectiva_posterior_2027.webp?v=2027",
       "/images/models/cmd10br/planta_3d_distribucion_2027.webp?v=2027"
@@ -528,12 +541,13 @@
     "tagline": "Dormitorio móvil de 10 metros con baño completo integrado, diseñado para alojamiento de cuadrillas y personal en campamentos de obra civil, minería y sitios remotos. Ofrece literas para hasta 12 personas, regadera, sanitario, lavamanos y aire acondicionado tipo minisplit de uso continuo.",
     "isFlagship": true,
     "taglineEn": "10-meter mobile crew quarters with full en-suite bathroom, designed for workforce lodging in civil construction, mining base camps, and remote projects. Features bunk beds for up to 12 crew members, shower, toilet, sink, and continuous-duty minisplit HVAC.",
-    "blueprintUrl": "/images/models/cmd10br/planta_3d_distribucion_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cmd10br/planta_3d_distribucion_2027.webp?v=2027",
+    "titleEn": "Mobile Sleeper with Private Bath | CMD-10BR"
   },
   {
     "id": 2112,
     "slug": "cmdc10m",
-    "title": "Dormitorio Compartido CMDC-10M",
+    "title": "Dormitorio móvil compartido de 10 metros | CMDC-10M",
     "modelCode": "CMDC-10M",
     "category": "dormitorios",
     "categoryName": "Dormitorios Móviles",
@@ -551,7 +565,7 @@
       "Ventanas de aluminio con cristal de 6mm"
     ],
     "images": [
-      "/images/models/cmdc10m.png?v=2027",
+      "/images/models/cmdc10m.webp?v=2027",
       "/images/models/cmdc10m/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cmdc10m/perspectiva_posterior_2027.webp?v=2027",
       "/images/models/cmdc10m/planta_3d_distribucion_2027.webp?v=2027"
@@ -560,12 +574,13 @@
     "tagline": "Dormitorio compartido de 10m diseñado para optimizar el alojamiento de cuadrillas medianas. Incluye literas reforzadas, lockers individuales, iluminación LED y aire acondicionado.",
     "isFlagship": false,
     "taglineEn": "Shared 10m crew quarters designed to optimize mid-sized workforce housing. Features reinforced bunks, individual lockers, LED lighting, and climate control.",
-    "blueprintUrl": "/images/models/cmdc10m/planta_3d_distribucion_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cmdc10m/planta_3d_distribucion_2027.webp?v=2027",
+    "titleEn": "10-Meter Shared Mobile Sleeper | CMDC-10M"
   },
   {
     "id": 2127,
     "slug": "cmd12m",
-    "title": "Dormitorio Masivo CMD-12M",
+    "title": "Dormitorio móvil de alta capacidad de 12 metros | CMD-12M",
     "modelCode": "CMD-12M",
     "category": "dormitorios",
     "categoryName": "Dormitorios Móviles",
@@ -583,7 +598,7 @@
       "Lámparas LED"
     ],
     "images": [
-      "/images/models/cmd12m.png?v=2027",
+      "/images/models/cmd12m.webp?v=2027",
       "/images/models/cmd12m/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cmd12m/perspectiva_posterior_2027.webp?v=2027",
       "/images/models/cmd12m/planta_3d_distribucion_2027.webp?v=2027"
@@ -592,12 +607,13 @@
     "tagline": "Módulo habitacional de 12m para campamentos de obra civil e infraestructura de alta rotación. Gran capacidad de descanso con aislamiento acústico para turnos continuos.",
     "isFlagship": false,
     "taglineEn": "12m lodging module for civil works and infrastructure camps with rotating shifts. High sleeping capacity with acoustic insulation for day and night workers.",
-    "blueprintUrl": "/images/models/cmd12m/planta_3d_distribucion_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cmd12m/planta_3d_distribucion_2027.webp?v=2027",
+    "titleEn": "12-Meter High-Capacity Mobile Sleeper | CMD-12M"
   },
   {
     "id": 2140,
     "slug": "cmd12x60",
-    "title": "Campamento Modular CMD-12X60",
+    "title": "Campamento modular dormitorio | CMD-12X60",
     "modelCode": "CMD-12X60",
     "category": "dormitorios",
     "categoryName": "Dormitorios Móviles",
@@ -615,7 +631,7 @@
       "Muros de panel sándwich de 3” (ignífugo y termoacústico)"
     ],
     "images": [
-      "/images/models/cmd12x60.png?v=2027",
+      "/images/models/cmd12x60.webp?v=2027",
       "/images/models/cmd12x60/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cmd12x60/perspectiva_posterior_2027.webp?v=2027",
       "/images/models/cmd12x60/planta_3d_distribucion_2027.webp?v=2027"
@@ -624,12 +640,13 @@
     "tagline": "Campamento habitacional modular de 17m para proyectos energéticos y mineros de gran escala. Máxima habitabilidad con pasillo central, módulos de literas y sistemas de aire acondicionado.",
     "isFlagship": true,
     "taglineEn": "Modular 17m workforce camp unit for large-scale energy and mining projects. High livability with central corridor, bunk quarters, and multi-zone climate control.",
-    "blueprintUrl": "/images/models/cmd12x60/planta_3d_distribucion_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cmd12x60/planta_3d_distribucion_2027.webp?v=2027",
+    "titleEn": "Modular Sleeper Compound | CMD-12X60"
   },
   {
     "id": 2139,
     "slug": "hotel12x60",
-    "title": "Dormitorio Múltiple HOTEL-12X60",
+    "title": "Módulo habitacional múltiple | HOTEL-12X60",
     "modelCode": "HOTEL-12X60",
     "category": "dormitorios",
     "categoryName": "Dormitorios Móviles",
@@ -647,7 +664,7 @@
       "Muros de panel sándwich de 3” (ignífugo y termoacústico)"
     ],
     "images": [
-      "/images/models/hotel12x60.png?v=2027",
+      "/images/models/hotel12x60.webp?v=2027",
       "/images/models/hotel12x60/elevacion_lateral_2027.webp?v=2027",
       "/images/models/hotel12x60/perspectiva_posterior_2027.webp?v=2027",
       "/images/models/hotel12x60/planta_3d_distribucion_2027.webp?v=2027"
@@ -656,12 +673,13 @@
     "tagline": "Campamento habitacional tipo hotel de 17m con cuartos independientes y acabados de confort superior. Diseñado para estancias prolongadas de directores de proyecto y especialistas técnicos.",
     "isFlagship": true,
     "taglineEn": "17m hotel-style modular camp unit with private rooms and upgraded finishes. Tailored for extended stays of project executives and specialized engineers.",
-    "blueprintUrl": "/images/models/hotel12x60/planta_3d_distribucion_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/hotel12x60/planta_3d_distribucion_2027.webp?v=2027",
+    "titleEn": "Multi-Room Modular Housing | HOTEL-12X60"
   },
   {
     "id": 2027,
     "slug": "cms10m",
-    "title": "Módulo Sanitario CMS-10M",
+    "title": "Módulo sanitario móvil de 10 metros | CMS-10M",
     "modelCode": "CMS-10M",
     "category": "sanitarios",
     "categoryName": "Sanitarios Móviles",
@@ -679,7 +697,7 @@
       "Luces de navegación reglamentarias"
     ],
     "images": [
-      "/images/models/cms10m.png?v=2027",
+      "/images/models/cms10m.webp?v=2027",
       "/images/models/cms10m/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cms10m/perspectiva_posterior_2027.webp?v=2027",
       "/images/models/cms10m/planta_3d_distribucion_2027.webp?v=2027"
@@ -688,12 +706,13 @@
     "tagline": "Módulo sanitario móvil de alta capacidad de 10 metros, diseñado para frentes de obra intensivos, campamentos y eventos industriales de más de 30 personas. Ofrece 8 cabinas sanitarias independientes, 4 mingitorios, 2 lavamanos colectivos, piso higiénico lavable y ventilación forzada.",
     "isFlagship": true,
     "taglineEn": "High-capacity 10-meter mobile restroom module designed for intensive jobsite crews, workforce camps, and industrial operations with 30+ workers. Features 8 independent toilet stalls, 4 urinals, 2 group wash stations, washable hygienic flooring, and forced ventilation.",
-    "blueprintUrl": "/images/models/cms10m/planta_3d_distribucion_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cms10m/planta_3d_distribucion_2027.webp?v=2027",
+    "titleEn": "10-Meter Mobile Restroom Unit | CMS-10M"
   },
   {
     "id": 2013,
     "slug": "cmb10m",
-    "title": "Sanitario con Regaderas CMB-10M",
+    "title": "Módulo sanitario con regaderas de 10 metros | CMB-10M",
     "modelCode": "CMB-10M",
     "category": "sanitarios",
     "categoryName": "Sanitarios Móviles",
@@ -711,7 +730,7 @@
       "Extractor de aire"
     ],
     "images": [
-      "/images/models/cmb10m.png?v=2027",
+      "/images/models/cmb10m.webp?v=2027",
       "/images/models/cmb10m/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cmb10m/perspectiva_posterior_2027.webp?v=2027",
       "/images/models/cmb10m/planta_3d_distribucion_2027.webp?v=2027"
@@ -720,12 +739,13 @@
     "tagline": "Módulo combinado de sanitarios y regaderas industriales (10m) para personal en campamento continuo. Incluye cabinas de ducha, lavamanos colectivos y calentador de alta demanda.",
     "isFlagship": false,
     "taglineEn": "Combined 10m restroom and industrial shower module for continuous camp personnel. Includes private shower stalls, wash stations, and high-capacity water heating.",
-    "blueprintUrl": "/images/models/cmb10m/planta_3d_distribucion_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cmb10m/planta_3d_distribucion_2027.webp?v=2027",
+    "titleEn": "10-Meter Restroom & Shower Unit | CMB-10M"
   },
   {
     "id": 2221,
     "slug": "cmk6m",
-    "title": "Comedor Móvil CMK-6M",
+    "title": "Comedor móvil de 6 metros | CMK-6M",
     "modelCode": "CMK-6M",
     "category": "comedores",
     "categoryName": "Comedores Móviles",
@@ -743,7 +763,7 @@
       "Piso laminado SPC (aleación mineral)"
     ],
     "images": [
-      "/images/models/cmk6m.png?v=2027",
+      "/images/models/cmk6m.webp?v=2027",
       "/images/models/cmk6m/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cmk6m/perspectiva_posterior_2027.webp?v=2027",
       "/images/models/cmk6m/planta_3d_distribucion_2027.webp?v=2027"
@@ -752,12 +772,13 @@
     "tagline": "Comedor móvil de 6m para cuadrillas de obra de 7 a 8 personas simultáneas. Equipado con mesas y bancas integradas, barra con tarja, aire acondicionado y superficies lavables.",
     "isFlagship": false,
     "taglineEn": "6m mobile dining unit seating 7 to 8 crew members simultaneously. Equipped with integrated tables and benches, sink counter, AC, and easy-clean surfaces.",
-    "blueprintUrl": "/images/models/cmk6m/planta_3d_distribucion_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cmk6m/planta_3d_distribucion_2027.webp?v=2027",
+    "titleEn": "6-Meter Mobile Dining Unit | CMK-6M"
   },
   {
     "id": 2237,
     "slug": "cmk8m",
-    "title": "Comedor Móvil CMK-8M",
+    "title": "Comedor móvil de 8 metros | CMK-8M",
     "modelCode": "CMK-8M",
     "category": "comedores",
     "categoryName": "Comedores Móviles",
@@ -775,7 +796,7 @@
       "Piso laminado SPC (aleación mineral)"
     ],
     "images": [
-      "/images/models/cmk8m.png?v=2027",
+      "/images/models/cmk8m.webp?v=2027",
       "/images/models/cmk8m/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cmk8m/perspectiva_posterior_2027.webp?v=2027",
       "/images/models/cmk8m/planta_3d_distribucion_2027.webp?v=2027"
@@ -784,12 +805,13 @@
     "tagline": "Comedor móvil de 8m para servicio de 10 a 12 comensales en turnos de trabajo continuos. Cuenta con área de preparación básica, iluminación LED y piso SPC de alta durabilidad.",
     "isFlagship": false,
     "taglineEn": "8m mobile dining unit serving 10 to 12 diners per shift. Features prep counter with sink, LED lighting, and heavy-duty SPC flooring.",
-    "blueprintUrl": "/images/models/cmk8m/planta_3d_distribucion_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cmk8m/planta_3d_distribucion_2027.webp?v=2027",
+    "titleEn": "8-Meter Mobile Dining Unit | CMK-8M"
   },
   {
     "id": 2238,
     "slug": "cmm12co",
-    "title": "Comedor Masivo CMM-12CO",
+    "title": "Comedor móvil de alta capacidad de 12 metros | CMM-12CO",
     "modelCode": "CMM-12CO",
     "category": "comedores",
     "categoryName": "Comedores Móviles",
@@ -807,7 +829,7 @@
       "Piso laminado SPC (aleación mineral)"
     ],
     "images": [
-      "/images/models/cmm12co.png?v=2027",
+      "/images/models/cmm12co.webp?v=2027",
       "/images/models/cmm12co/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cmm12co/perspectiva_posterior_2027.webp?v=2027",
       "/images/models/cmm12co/planta_3d_distribucion_2027.webp?v=2027"
@@ -816,12 +838,13 @@
     "tagline": "Comedor masivo de 12m diseñado para campamentos de 35 a 37 personas por turno. Estructura higiénica, ventilación cruzada, aire acondicionado y facilidad de sanitización rápida.",
     "isFlagship": true,
     "taglineEn": "Massive 12m dining hall designed for workforce camps seating 35 to 37 per shift. Sanitary build, cross ventilation, air conditioning, and quick-clean finishes.",
-    "blueprintUrl": "/images/models/cmm12co/planta_3d_distribucion_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cmm12co/planta_3d_distribucion_2027.webp?v=2027",
+    "titleEn": "12-Meter High-Capacity Dining Unit | CMM-12CO"
   },
   {
     "id": 2788,
     "slug": "minibodega-casa-seca",
-    "title": "Minibodega Caja Seca MB-CS4Y6",
+    "title": "Minibodega de almacenamiento caja seca | MB-CS4Y6",
     "modelCode": "MB-CS4Y6",
     "category": "contenedores",
     "categoryName": "Minibodegas",
@@ -842,7 +865,7 @@
       "Lámparas LED y contactos 127V"
     ],
     "images": [
-      "/images/models/minibodega-casa-seca.png?v=2027",
+      "/images/models/minibodega-casa-seca.webp?v=2027",
       "/images/models/minibodega-casa-seca/caja_seca_4m_fija_2027.webp?v=2027",
       "/images/models/minibodega-casa-seca/caja_seca_4m_remolque_2027.webp?v=2027",
       "/images/models/minibodega-casa-seca/caja_seca_4m_lateral_2027.webp?v=2027",
@@ -856,12 +879,13 @@
     "tagline": "Minibodega de resguardo y resguardo seco para herramientas, planos y equipo delicado de obra. Estructura sellada contra polvo y humedad con cerradura de seguridad perimetral.",
     "isFlagship": false,
     "taglineEn": "Dry storage unit for jobsite tools, blueprints, and sensitive field equipment. Sealed against dust and moisture with high-security locking hardware.",
-    "blueprintUrl": "/images/models/minibodega-casa-seca/caja_seca_6m_fija_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/minibodega-casa-seca/caja_seca_6m_fija_2027.webp?v=2027",
+    "titleEn": "Dry Van Storage Unit | MB-CS4Y6"
   },
   {
     "id": 2790,
     "slug": "minibodega-contenedor",
-    "title": "Minibodega Contenedor MB-CON4Y6",
+    "title": "Minibodega de resguardo tipo contenedor | MB-CON4Y6",
     "modelCode": "MB-CON4Y6",
     "category": "contenedores",
     "categoryName": "Minibodegas",
@@ -882,7 +906,7 @@
       "Lámparas LED y contactos 127V"
     ],
     "images": [
-      "/images/models/minibodega-contenedor.png?v=2027",
+      "/images/models/minibodega-contenedor.webp?v=2027",
       "/images/models/minibodega-contenedor/bodega_contenedor_4m_fija_2027.webp?v=2027",
       "/images/models/minibodega-contenedor/bodega_contenedor_4m_remolque_2027.webp?v=2027",
       "/images/models/minibodega-contenedor/bodega_contenedor_6m_fija_2027.webp?v=2027",
@@ -894,12 +918,13 @@
     "tagline": "Minibodega de seguridad reforzada para resguardo de maquinaria menor, insumos y herramientas críticas. Máxima resistencia a impacto e intemperie con acceso amplio para carga.",
     "isFlagship": false,
     "taglineEn": "Reinforced security storage unit for small machinery, supplies, and high-value tools. Maximum weather and impact resistance with wide cargo door access.",
-    "blueprintUrl": "/images/models/minibodega-contenedor/bodega_contenedor_6m_fija_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/minibodega-contenedor/bodega_contenedor_6m_fija_2027.webp?v=2027",
+    "titleEn": "Container-Style Storage Unit | MB-CON4Y6"
   },
   {
     "id": 2180,
     "slug": "bodega8x32",
-    "title": "Minibodega 8X32-BODEGA",
+    "title": "Almacén móvil de inventarios | 8X32-BODEGA",
     "modelCode": "MINIBODEGA-8X32",
     "category": "contenedores",
     "categoryName": "Minibodegas",
@@ -917,21 +942,22 @@
       "Ventanas de aluminio con cristal de 6mm"
     ],
     "images": [
-      "/images/models/bodega8x32.png?v=20261014c",
-      "/images/models/bodega8x32/BODEGA_8X32_VISTA_01.png?v=20261014c",
-      "/images/models/bodega8x32/BODEGA_8X32_VISTA_02.png?v=20261014c",
-      "/images/models/bodega8x32/BODEGA_8X32_VISTA_03.png?v=20261014c"
+      "/images/models/bodega8x32.webp?v=2027",
+      "/images/models/bodega8x32/BODEGA_8X32_VISTA_01.webp?v=2027",
+      "/images/models/bodega8x32/BODEGA_8X32_VISTA_02.webp?v=2027",
+      "/images/models/bodega8x32/BODEGA_8X32_VISTA_03.webp?v=2027"
     ],
     "technicalSheetUrl": "/fichas-tecnicas/8X32-BODEGA.pdf",
     "tagline": "Almacén móvil de 8.5m para gestión y control de inventarios directos en frente de obra. Equipada con piso reforzado para estantería pesada e iluminación interior.",
     "isFlagship": true,
     "taglineEn": "8.5m mobile warehouse for on-site inventory management and material control. Built with reinforced flooring for heavy shelving and full interior lighting.",
-    "blueprintUrl": ""
+    "blueprintUrl": "",
+    "titleEn": "8×32 Mobile Inventory Storage | 8X32-BODEGA"
   },
   {
     "id": 2713,
     "slug": "cm4-mm",
-    "title": "Consultorio Médico CM-4MM",
+    "title": "Consultorio médico móvil de 4 metros | CM-4MM",
     "modelCode": "CM-4MM",
     "category": "consultorios",
     "categoryName": "Consultorios Móviles",
@@ -954,7 +980,7 @@
       "Piso laminado SPC (aleación mineral)"
     ],
     "images": [
-      "/images/models/cm4-mm.png?v=2027",
+      "/images/models/cm4-mm.webp?v=2027",
       "/images/models/cm4-mm/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cm4-mm/perspectiva_clima_2027.webp?v=2027",
       "/images/models/cm4-mm/planta_3d_distribucion_2027.webp?v=2027"
@@ -963,12 +989,13 @@
     "tagline": "Consultorio médico móvil básico de 4m para atención primaria, curaciones y toma de signos vitales en obra. Equipado con mesa de exploración, lavamanos y aire acondicionado.",
     "isFlagship": false,
     "taglineEn": "Basic 4m mobile medical clinic for on-site first aid, triage, and employee health checkups. Equipped with exam table, sink, and climate control.",
-    "blueprintUrl": "/images/models/cm4-mm/planta_3d_distribucion_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cm4-mm/planta_3d_distribucion_2027.webp?v=2027",
+    "titleEn": "4-Meter Mobile Medical Clinic | CM-4MM"
   },
   {
     "id": 2743,
     "slug": "cm6-mm",
-    "title": "Consultorio Médico CM-6MM",
+    "title": "Consultorio médico móvil de 6 metros | CM-6MM",
     "modelCode": "CM-6MM",
     "category": "consultorios",
     "categoryName": "Consultorios Móviles",
@@ -992,7 +1019,7 @@
       "Piso laminado SPC (aleación mineral)"
     ],
     "images": [
-      "/images/models/cm6-mm.png?v=2027",
+      "/images/models/cm6-mm.webp?v=2027",
       "/images/models/cm6-mm/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cm6-mm/perspectiva_clima_2027.webp?v=2027",
       "/images/models/cm6-mm/planta_3d_distribucion_2027.webp?v=2027"
@@ -1001,12 +1028,13 @@
     "tagline": "Consultorio clínico de 6m diseñado para brigadas de salud laboral y atención preventiva en plantas. Cuenta con área de auscultación, escritorio médico y acabados asépticos.",
     "isFlagship": false,
     "taglineEn": "6m occupational health clinic designed for preventive care and industrial checkups. Features examination zone, doctor workstation, and aseptic finishes.",
-    "blueprintUrl": "/images/models/cm6-mm/planta_3d_distribucion_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cm6-mm/planta_3d_distribucion_2027.webp?v=2027",
+    "titleEn": "6-Meter Mobile Medical Clinic | CM-6MM"
   },
   {
     "id": 2745,
     "slug": "cm8-mm",
-    "title": "Consultorio Médico CM-8MM",
+    "title": "Consultorio médico móvil de 8 metros | CM-8MM",
     "modelCode": "CM-8MM",
     "category": "consultorios",
     "categoryName": "Consultorios Móviles",
@@ -1030,7 +1058,7 @@
       "Piso laminado SPC (aleación mineral)"
     ],
     "images": [
-      "/images/models/cm8-mm.png?v=2027",
+      "/images/models/cm8-mm.webp?v=2027",
       "/images/models/cm8-mm/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cm8-mm/perspectiva_clima_2027.webp?v=2027",
       "/images/models/cm8-mm/planta_3d_distribucion_2027.webp?v=2027"
@@ -1039,12 +1067,13 @@
     "tagline": "Consultorio médico integral de 8m para chequeos periódicos de personal y primeros auxilios mayores. Incluye privado médico, área de curación y baño completo.",
     "isFlagship": false,
     "taglineEn": "Comprehensive 8m mobile medical unit for routine health screenings and advanced first aid. Includes consultation office, triage area, and private restroom.",
-    "blueprintUrl": "/images/models/cm8-mm/planta_3d_distribucion_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cm8-mm/planta_3d_distribucion_2027.webp?v=2027",
+    "titleEn": "8-Meter Mobile Medical Clinic | CM-8MM"
   },
   {
     "id": 2747,
     "slug": "cm10-mm",
-    "title": "Consultorio Médico CM-10MM",
+    "title": "Consultorio médico móvil de 10 metros | CM-10MM",
     "modelCode": "CM-10MM",
     "category": "consultorios",
     "categoryName": "Consultorios Móviles",
@@ -1068,7 +1097,7 @@
       "Piso laminado SPC (aleación mineral)"
     ],
     "images": [
-      "/images/models/cm10-mm.png?v=2027",
+      "/images/models/cm10-mm.webp?v=2027",
       "/images/models/cm10-mm/elevacion_lateral_2027.webp?v=2027",
       "/images/models/cm10-mm/perspectiva_clima_2027.webp?v=2027",
       "/images/models/cm10-mm/planta_3d_distribucion_2027.webp?v=2027"
@@ -1077,6 +1106,7 @@
     "tagline": "Clínica médica móvil de 10m para campamentos remotos y frentes de trabajo de alto riesgo. Configurada con sala de atención, camillas de estabilización y farmacia básica.",
     "isFlagship": false,
     "taglineEn": "Full 10m mobile medical clinic for remote work camps and high-risk projects. Configured with exam room, stabilization beds, and basic dispensary.",
-    "blueprintUrl": "/images/models/cm10-mm/planta_3d_distribucion_2027.webp?v=2027"
+    "blueprintUrl": "/images/models/cm10-mm/planta_3d_distribucion_2027.webp?v=2027",
+    "titleEn": "10-Meter Mobile Medical Clinic | CM-10MM"
   }
 ]

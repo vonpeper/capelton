@@ -15,7 +15,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { ProductModel } from "@/lib/types";
-import { products, getTechnicalSheetDetails } from "@/lib/data";
+import { products, getTechnicalSheetDetails, CONTACT_INFO } from "@/lib/data";
 import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
 import SciFiHeading from "@/components/SciFiHeading";
@@ -32,7 +32,7 @@ interface ModelDetailContentProps {
 const DEFAULT_FEATURES_ES = [
   "Estructura de acero con soldadura reforzada en chasis, bastidor y flecha.",
   "Muros de lámina pintro de 3” con panel aislado y acabado interior blanco brillante.",
-  "Instalación eléctrica certificada bajo Norma NOM con centro de carga y contactos 127 V.",
+  "Instalación eléctrica bajo especificación NOM con centro de carga y contactos 127 V.",
   "Lámparas LED empotradas de alta eficiencia lumínica.",
   "Ventanas de aluminio abatibles y puerta de acceso con cerradura de seguridad.",
   "Preparación e instalación integrada para sistema de aire acondicionado tipo Minisplit.",
@@ -96,7 +96,7 @@ const FEATURE_TRANSLATIONS: Record<string, string> = {
   "4 torres de nivelación": "4 Heavy-duty leveling jacks",
   "2 ejes": "Dual heavy-duty axles",
   "eje sencillo": "Single heavy-duty axle",
-  "luces de navegación": "DOT clearance and navigation lights",
+  "luces de navegación": "Highway clearance navigation lights",
   "extractor de aire": "Industrial air exhaust fan",
   "barra de servicio": "Stainless steel serving counter",
   "aire acondicionado": "HVAC mini-split air conditioning",
@@ -152,13 +152,16 @@ export default function ModelDetailContent({
   }, [product.features, language, t]);
 
   const formattedCapacity = useMemo(() => {
+    if (product.slug === "cm6m") {
+      return language === "en" ? "7 People" : "7 personas";
+    }
+    if (product.slug === "cm8m") {
+      return language === "en" ? "9 People" : "9 personas";
+    }
+    if (product.slug === "cm10m") {
+      return language === "en" ? "11 People" : "11 personas";
+    }
     if (language === "en") {
-      if (product.slug === "cm6m") {
-        return "4 Workstations (Open) · 2 (Private)";
-      }
-      if (product.slug === "cm8m") {
-        return "1 to 7 People (Executive)";
-      }
       if (product.slug === "cmv6m2") {
         return "1 to 2 People (Security)";
       }
@@ -185,14 +188,14 @@ export default function ModelDetailContent({
 
   const whatsappSaleMessage = encodeURIComponent(
     language === "en"
-      ? `Hello, I want to quote the PURCHASE of model ${product.modelCode}`
-      : `Hola, quiero cotizar la VENTA del modelo ${product.modelCode}`
+      ? `Hello, I want to quote the PURCHASE of model ${product.titleEn || product.title || product.modelCode}`
+      : `Hola, quiero cotizar la VENTA del modelo ${product.title || product.modelCode}`
   );
 
   const whatsappRentMessage = encodeURIComponent(
     language === "en"
-      ? `Hello, I want to quote the RENTAL of model ${product.modelCode}`
-      : `Hola, quiero cotizar la RENTA del modelo ${product.modelCode}`
+      ? `Hello, I want to quote the RENTAL of model ${product.titleEn || product.title || product.modelCode}`
+      : `Hola, quiero cotizar la RENTA del modelo ${product.title || product.modelCode}`
   );
 
   return (
@@ -207,6 +210,8 @@ export default function ModelDetailContent({
                 ? "20×8×11'-1\" ft (6.10×2.44×3.38m)"
                 : language === "en" && product.slug === "cm8m"
                 ? "28×8×11'-2\" ft (8.00×2.50×3.42m)"
+                : language === "en" && product.slug === "cm10m"
+                ? "33×8×11'-7\" ft (10.00×2.40×3.52m)"
                 : language === "en" && product.slug === "cmv6m2"
                 ? "8×8×8'-2\" ft (2.44×2.44×2.50m)"
                 : product.dimensions}
@@ -264,71 +269,81 @@ export default function ModelDetailContent({
             </div>
 
             {/* Metric Grid */}
-            <div className="grid grid-cols-2 gap-4 py-4 border-y border-black/8">
-              <div className="p-3.5 rounded-2xl bg-black/[0.02] border border-black/8">
-                <div className="flex items-center gap-2 text-[#6e6e73] text-xs mb-1">
-                  <Box className="w-3.5 h-3.5 text-capelton-green" />
-                  <span>{t("Dimensiones", "Dimensions")}</span>
+            <div>
+              <div className="grid grid-cols-2 gap-4 py-4 border-y border-black/8">
+                <div className="p-3.5 rounded-2xl bg-black/[0.02] border border-black/8">
+                  <div className="flex items-center gap-2 text-[#6e6e73] text-xs mb-1">
+                    <Box className="w-3.5 h-3.5 text-capelton-green" />
+                    <span>{t("Dimensiones", "Dimensions")}</span>
+                  </div>
+                  <span className="text-base font-bold text-black">
+                    {language === "en" && product.slug === "cm6m"
+                      ? "20'-0\" × 8'-0\" × 11'-1\" ft (6.10 × 2.44 × 3.38m)"
+                      : language === "en" && product.slug === "cm8m"
+                      ? "28'-0\" × 8'-0\" × 11'-2\" ft (8.00 × 2.50 × 3.42m)"
+                      : language === "en" && product.slug === "cm10m"
+                      ? "33'-0\" × 8'-0\" × 11'-7\" ft (10.00 × 2.40 × 3.52m)"
+                      : language === "en" && product.slug === "cmv6m2"
+                      ? "8'-0\" × 8'-0\" × 8'-2\" ft (2.44 × 2.44 × 2.50m)"
+                      : product.dimensions}
+                  </span>
                 </div>
-                <span className="text-base font-bold text-black">
-                  {language === "en" && product.slug === "cm6m"
-                    ? "20'-0\" × 8'-0\" × 11'-1\" ft (6.10 × 2.44 × 3.38m)"
-                    : language === "en" && product.slug === "cm8m"
-                    ? "28'-0\" × 8'-0\" × 11'-2\" ft (8.00 × 2.50 × 3.42m)"
-                    : language === "en" && product.slug === "cmv6m2"
-                    ? "8'-0\" × 8'-0\" × 8'-2\" ft (2.44 × 2.44 × 2.50m)"
-                    : product.dimensions}
-                </span>
-              </div>
 
-              <div className="p-3.5 rounded-2xl bg-black/[0.02] border border-black/8">
-                <div className="flex items-center gap-2 text-[#6e6e73] text-xs mb-1">
-                  <Scale className="w-3.5 h-3.5 text-capelton-green" />
-                  <span>{t("Peso Neto", "Net Weight")}</span>
+                <div className="p-3.5 rounded-2xl bg-black/[0.02] border border-black/8">
+                  <div className="flex items-center gap-2 text-[#6e6e73] text-xs mb-1">
+                    <Scale className="w-3.5 h-3.5 text-capelton-green" />
+                    <span>{t("Peso Neto", "Net Weight")}</span>
+                  </div>
+                  <span className="text-base font-bold text-black">
+                    {product.weight === "N/A"
+                      ? t("N/A (Según equipamiento)", "N/A (Per equipment)")
+                      : product.weight}
+                  </span>
                 </div>
-                <span className="text-base font-bold text-black">
-                  {product.weight === "N/A"
-                    ? t("N/A (Según equipamiento)", "N/A (Per equipment)")
-                    : product.weight}
-                </span>
-              </div>
 
-              <div className="p-3.5 rounded-2xl bg-black/[0.02] border border-black/8">
-                <div className="flex items-center gap-2 text-[#6e6e73] text-xs mb-1">
-                  <Weight className="w-3.5 h-3.5 text-capelton-green" />
-                  <span>{t("Carga Máxima", "Max Load Capacity")}</span>
+                <div className="p-3.5 rounded-2xl bg-black/[0.02] border border-black/8">
+                  <div className="flex items-center gap-2 text-[#6e6e73] text-xs mb-1">
+                    <Weight className="w-3.5 h-3.5 text-capelton-green" />
+                    <span>{t("Carga Máxima", "Max Load Capacity")}</span>
+                  </div>
+                  <span className="text-base font-bold text-black">
+                    {formattedLoad}
+                  </span>
                 </div>
-                <span className="text-base font-bold text-black">
-                  {formattedLoad}
-                </span>
-              </div>
 
-              <div className="p-3.5 rounded-2xl bg-black/[0.02] border border-black/8">
-                <div className="flex items-center gap-2 text-[#6e6e73] text-xs mb-1">
-                  <Users className="w-3.5 h-3.5 text-capelton-green" />
-                  <span>{t("Aforo", "Capacity")}</span>
+                <div className="p-3.5 rounded-2xl bg-black/[0.02] border border-black/8">
+                  <div className="flex items-center gap-2 text-[#6e6e73] text-xs mb-1">
+                    <Users className="w-3.5 h-3.5 text-capelton-green" />
+                    <span>{t("Aforo", "Capacity")}</span>
+                  </div>
+                  <span className="text-base font-bold text-capelton-green">
+                    {formattedCapacity}
+                  </span>
                 </div>
-                <span className="text-base font-bold text-capelton-green">
-                  {formattedCapacity}
-                </span>
               </div>
+              <p className="text-[11px] text-[#86868b] mt-2 italic">
+                {t(
+                  "Nota: La capacidad de usuarios y distribución puede variar según la configuración interior y mobiliario seleccionado.",
+                  "Note: User capacity and layout may vary depending on the chosen interior configuration and furnishings."
+                )}
+              </p>
             </div>
 
             {/* CTAs */}
             <div className="flex flex-col gap-3 pt-2">
               <a
-                href={`https://wa.me/5215529640104?text=${whatsappSaleMessage}`}
+                href={`${CONTACT_INFO.ventas.waLink}?text=${whatsappSaleMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackWhatsAppClick("ventas", `detail_main_${product.modelCode}`)}
                 className="w-full py-3.5 rounded-full text-xs font-bold text-white bg-capelton-green hover:bg-capelton-darkgreen transition-all flex items-center justify-center gap-2 shadow-[0_4px_15px_rgba(0,177,64,0.3)]"
               >
                 <MessageCircle className="w-4 h-4 fill-white" />
-                <span>{language === "en" ? "Quote for Immediate Sale" : "Cotizar Venta Inmediata"}</span>
+                <span>{language === "en" ? "Quote This Model" : "Cotizar este modelo"}</span>
               </a>
 
               <a
-                href={`https://wa.me/5215579483632?text=${whatsappRentMessage}`}
+                href={`${CONTACT_INFO.rentas.waLink}?text=${whatsappRentMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackWhatsAppClick("rentas", `detail_main_${product.modelCode}`)}
@@ -396,13 +411,13 @@ export default function ModelDetailContent({
                     <p className="text-[11px] text-amber-800 leading-relaxed mb-3">
                       {language === "en"
                         ? sheetDetails.discrepancyNoteEn
-                        : (sheetDetails.discrepancyNoteEs || "Las especificaciones y dimensiones de este modelo se encuentran en proceso de revisión y certificación oficial por el departamento de Ingeniería.")}
+                        : (sheetDetails.discrepancyNoteEs || "Las especificaciones y dimensiones de este modelo se encuentran en proceso de revisión y validación oficial por el departamento de Ingeniería.")}
                     </p>
                     <a
-                      href={`https://wa.me/5215529640104?text=${encodeURIComponent(
+                      href={`${CONTACT_INFO.ventas.waLink}?text=${encodeURIComponent(
                         language === "en"
-                          ? `Hello, I would like to request technical CAD submittals and certified specifications for model ${product.modelCode}`
-                          : `Hola, deseo solicitar la ficha técnica certificada con Ingeniería para el modelo ${product.modelCode}`
+                          ? `Hello, I would like to request technical CAD submittals and specifications for model ${product.modelCode}`
+                          : `Hola, deseo solicitar la ficha técnica validada con Ingeniería para el modelo ${product.modelCode}`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -420,8 +435,8 @@ export default function ModelDetailContent({
               {product.slug === "cm10m" && (
                 <div className="pt-3 border-t border-black/8 text-center text-xs font-medium text-[#86868b]">
                   {t(
-                    "Modelo CM-10M • Acero Calibre 14 • Despliegue en 24h",
-                    "Model CM-10M • 14-Gauge Steel • 24h Deployment"
+                    "Modelo CM-10M • Acero Calibre 14 • Despliegue ágil en sitio",
+                    "Model CM-10M • 14-Gauge Steel • Rapid Jobsite Deployment"
                   )}
                 </div>
               )}

@@ -44,6 +44,11 @@ export function CMSProvider({ children }: { children: React.ReactNode }) {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored) as Partial<CMSMasterData>;
+        if (!parsed || typeof parsed !== "object") {
+          setIsHydrated(true);
+          return;
+        }
+
         // Deep merge with defaults to avoid undefined fields
         setData((prev) => ({
           ...prev,
@@ -52,18 +57,18 @@ export function CMSProvider({ children }: { children: React.ReactNode }) {
           reelsSection: {
             ...prev.reelsSection,
             ...(parsed.reelsSection || {}),
-            reels: parsed.reelsSection?.reels || prev.reelsSection.reels,
+            reels: Array.isArray(parsed.reelsSection?.reels) ? parsed.reelsSection.reels : prev.reelsSection.reels,
           },
           scrollytelling: {
             ...prev.scrollytelling,
             ...(parsed.scrollytelling || {}),
-            stages: parsed.scrollytelling?.stages || prev.scrollytelling.stages,
-            hotspots: parsed.scrollytelling?.hotspots || prev.scrollytelling.hotspots,
+            stages: Array.isArray(parsed.scrollytelling?.stages) ? parsed.scrollytelling.stages : prev.scrollytelling.stages,
+            hotspots: Array.isArray(parsed.scrollytelling?.hotspots) ? parsed.scrollytelling.hotspots : prev.scrollytelling.hotspots,
           },
           whyCapelton: {
             ...prev.whyCapelton,
             ...(parsed.whyCapelton || {}),
-            pillars: parsed.whyCapelton?.pillars || prev.whyCapelton.pillars,
+            pillars: Array.isArray(parsed.whyCapelton?.pillars) ? parsed.whyCapelton.pillars : prev.whyCapelton.pillars,
           },
           ventaRenta: {
             ...prev.ventaRenta,
@@ -74,17 +79,17 @@ export function CMSProvider({ children }: { children: React.ReactNode }) {
           categoryGrid: {
             ...prev.categoryGrid,
             ...(parsed.categoryGrid || {}),
-            categories: parsed.categoryGrid?.categories || prev.categoryGrid.categories,
+            categories: Array.isArray(parsed.categoryGrid?.categories) ? parsed.categoryGrid.categories : prev.categoryGrid.categories,
           },
           projectsSection: {
             ...prev.projectsSection,
             ...(parsed.projectsSection || {}),
-            projects: parsed.projectsSection?.projects || prev.projectsSection.projects,
+            projects: Array.isArray(parsed.projectsSection?.projects) ? parsed.projectsSection.projects : prev.projectsSection.projects,
           },
           aboutSection: {
             ...prev.aboutSection,
             ...(parsed.aboutSection || {}),
-            stats: parsed.aboutSection?.stats || prev.aboutSection.stats,
+            stats: Array.isArray(parsed.aboutSection?.stats) ? parsed.aboutSection.stats : prev.aboutSection.stats,
           },
           contactSettings: {
             ...prev.contactSettings,
@@ -98,7 +103,10 @@ export function CMSProvider({ children }: { children: React.ReactNode }) {
         setHasDraftChanges(true);
       }
     } catch (err) {
-      console.warn("Failed to load CMS draft from localStorage:", err);
+      console.warn("Failed to load CMS draft from localStorage, resetting key:", err);
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {}
     } finally {
       setIsHydrated(true);
     }
@@ -186,9 +194,16 @@ export function CMSProvider({ children }: { children: React.ReactNode }) {
   const saveToServer = useCallback(async () => {
     setIsSaving(true);
     try {
+      const token = typeof window !== "undefined" ? sessionStorage.getItem("capelton_cms_token") || "" : "";
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (token) {
+        headers["Authorization"] = `Bearer ${token}`;
+        headers["x-cms-secret"] = token;
+      }
+
       const response = await fetch("/api/cms/content", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify(data),
       });
 
@@ -201,12 +216,11 @@ export function CMSProvider({ children }: { children: React.ReactNode }) {
           message: resJson.message || "Cambios guardados en el servidor exitosamente.",
         };
       } else {
-        // Fallback info if API is not available (e.g., static export environment)
+        const errJson = await response.json().catch(() => null);
         setIsSaving(false);
         return {
           success: false,
-          message:
-            "El servidor estático no admite guardado directo por API. Los cambios están guardados en tu navegador (LocalStorage). Usa 'Descargar JSON' para respaldar.",
+          message: errJson?.error || "El servidor no autorizó la operación o no admite guardado directo.",
         };
       }
     } catch (err) {

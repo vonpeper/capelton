@@ -1,0 +1,62 @@
+export const SITE_US_CONFIG = {
+  name: "Capelton US",
+  legalName: "CAPELTON LLC",
+  tagline: "Mobile Offices & Modular Spaces Built for Your Operation",
+  domain: "capelton.us",
+  url: "https://capelton.us",
+  email: "sales@capelton.us",
+  coverage: "Initial Commercial Focus: Texas · Direct Factory Coordination",
+  warranty: "Direct Manufacturer Structural & Installation Warranty",
+
+  contact: {
+    email: "sales@capelton.us",
+    label: "Texas Operations Desk",
+    location: "Dallas, TX",
+    timeZone: "America/Chicago",
+    timeZoneLabel: "Central Time (CT)",
+  },
+
+  businessHours: "Monday – Friday: 8:00 AM – 5:00 PM Central Time (CT)",
+  quoteTurnaround: "Official Project Quotes & Delivery Coordination",
+
+  authorizedModels: [
+    {
+      slug: "8x20-mobile-office",
+      usName: "8×20 ft Mobile Office",
+      category: "Mobile Offices",
+      dimensions: "20'-0\" L × 8'-0\" W × 11'-1\" H",
+      usableAreaSqFt: 146,
+      exteriorFootprintSqFt: 160,
+      weightLbs: 2200,
+      payloadLbs: 3500,
+      capacity: "4 to 6 People · 4 Workstations",
+    },
+    {
+      slug: "8x28-mobile-office",
+      usName: "8×28 ft Mobile Office",
+      category: "Mobile Offices",
+      dimensions: "28'-0\" L × 8'-0\" W × 11'-3\" H",
+      usableAreaSqFt: 206,
+      exteriorFootprintSqFt: 224,
+      weightLbs: 4000,
+      payloadLbs: 6000,
+      capacity: "6 to 8 People · 4 Workstations",
+    },
+    {
+      slug: "8x8-portable-booth",
+      usName: "8×8 ft Portable Booth",
+      category: "Portable Booths",
+      dimensions: "8'-0\" L × 8'-0\" W × 8'-6\" H",
+      usableAreaSqFt: 56,
+      exteriorFootprintSqFt: 64,
+      capacity: "Up to 2 People · 1 Workstation",
+    },
+    {
+      slug: "restroom-unit",
+      usName: "Modular Restroom Unit",
+      category: "Restroom Units",
+      status: "Currently in Development - Inquire About Availability",
+      isDevelopment: true,
+    },
+  ],
+};

@@ -18,6 +18,7 @@ import {
   Box,
   Warehouse,
   HeartPulse,
+  Phone,
 } from "lucide-react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useLanguage } from "@/context/LanguageContext";
@@ -152,19 +153,56 @@ export default function Navbar() {
   const pathname = usePathname();
   const activeCategoriesList = categoriesList;
 
-  if (pathname?.startsWith("/cms") || pathname?.startsWith("/admin")) {
-    return null;
-  }
+  const isExcluded = Boolean(
+    pathname?.startsWith("/cms") ||
+    pathname?.startsWith("/admin") ||
+    pathname?.startsWith("/us") ||
+    pathname?.startsWith("/models") ||
+    (typeof window !== "undefined" &&
+      (window.location.hostname.includes("capelton.us") ||
+        window.location.hostname.startsWith("us.")))
+  );
 
   useEffect(() => {
+    if (isExcluded) return;
+    let ticking = false;
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setScrolled(window.scrollY > 20);
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+
+    let cleanup = () => {};
+
+    const registerScroll = () => {
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      cleanup = () => window.removeEventListener("scroll", handleScroll);
+    };
+
+    if (typeof window !== "undefined") {
+      if (document.readyState === "complete") {
+        if ("requestIdleCallback" in window) {
+          (window as any).requestIdleCallback(registerScroll, { timeout: 1500 });
+        } else {
+          setTimeout(registerScroll, 100);
+        }
+      } else {
+        window.addEventListener("load", registerScroll, { once: true });
+      }
+    }
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      cleanup();
+    };
+  }, [isExcluded]);
 
   useEffect(() => {
+    if (isExcluded || !categoriesDropdownOpen) return;
     function handleClickOutside(event: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setCategoriesDropdownOpen(false);
@@ -172,7 +210,11 @@ export default function Navbar() {
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  }, [isExcluded, categoriesDropdownOpen]);
+
+  if (isExcluded) {
+    return null;
+  }
 
   return (
     <header
@@ -186,10 +228,10 @@ export default function Navbar() {
         <div className="flex items-center justify-between gap-3 lg:gap-6">
           <Link href="/" className="flex items-center group shrink-0 mr-2 xl:mr-6" aria-label="Capelton México">
             <Image
-              src="/images/logo-capelton.webp"
+              src="/images/logo-capelton-nav.webp"
               alt="Capelton México"
-              width={260}
-              height={42}
+              width={160}
+              height={26}
               priority
               className="h-[22px] sm:h-7 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
             />
@@ -248,7 +290,7 @@ export default function Navbar() {
                           {t("Líneas de Espacios Modulares", "Modular Spaces Lines")}
                         </span>
                         <span className="text-[10px] text-[#86868b] font-normal normal-case">
-                          {t("(8 líneas especializadas)", "(8 specialized lines)")}
+                          {t("(Soluciones para cada operación)", "(Solutions for every operation)")}
                         </span>
                       </div>
                       <Link
@@ -351,6 +393,16 @@ export default function Navbar() {
 
           {/* CTA Buttons & Language Switcher (Ventas & Rentas) */}
           <div className="hidden sm:flex items-center gap-2 shrink-0">
+            <a
+              href="tel:+525529640104"
+              title={language === "en" ? "Call Sales: +52 55 2964 0104" : "Llamar directo: 55 2964 0104"}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-[#1d1d1f] bg-black/[0.04] hover:bg-black/[0.08] border border-black/8 transition-all whitespace-nowrap"
+            >
+              <Phone className="w-3.5 h-3.5 text-capelton-green" />
+              <span className="hidden xl:inline">55 2964 0104</span>
+              <span className="xl:hidden">{t("Llamar", "Call")}</span>
+            </a>
+
             <a
               href={CONTACT_INFO.ventas.waLink}
               target="_blank"
@@ -541,6 +593,13 @@ export default function Navbar() {
                     <span>{t("Rentas", "Rentals")}</span>
                   </a>
                 </div>
+                <a
+                  href="tel:+525529640104"
+                  className="w-full text-center py-2.5 rounded-full text-xs font-bold text-black bg-black/[0.04] hover:bg-black/[0.08] border border-black/10 transition-colors flex items-center justify-center gap-1.5 mt-2"
+                >
+                  <Phone className="w-3.5 h-3.5 text-capelton-green" />
+                  <span>{t("Llamar al 55 2964 0104", "Call +52 55 2964 0104")}</span>
+                </a>
             </div>
           </div>
         )}

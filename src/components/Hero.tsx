@@ -37,27 +37,46 @@ export default function Hero() {
       : ["Oficinas móviles", "y espacios modulares a la medida."];
   }, [hero.headline, hero.headlineEn, language]);
 
+  // Defer heavy background SVG map until client idle to keep initial DOM lean (<600 nodes)
+  const [showLogisticsMap, setShowLogisticsMap] = React.useState(false);
+  React.useEffect(() => {
+    if (typeof window !== "undefined") {
+      const handle =
+        typeof requestIdleCallback === "function"
+          ? requestIdleCallback(() => setShowLogisticsMap(true), { timeout: 3500 })
+          : setTimeout(() => setShowLogisticsMap(true), 3500);
+      return () => {
+        if (typeof cancelIdleCallback === "function" && typeof handle === "number") {
+          cancelIdleCallback(handle);
+        } else {
+          clearTimeout(handle as any);
+        }
+      };
+    }
+  }, []);
+
   return (
     <section className="relative flex flex-col items-center justify-start text-center px-3 sm:px-6 lg:px-8 pt-24 sm:pt-28 md:pt-32 lg:pt-36 pb-3 sm:pb-6 bg-white overflow-hidden w-full max-w-full">
       {/* Full-width Ambient Breathing Atmosphere in Capelton Green */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden select-none w-full max-w-full">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden select-none w-full max-w-full [contain:paint_layout]">
         {/* Panoramic horizon ambient glow in Capelton Green */}
-        <div className="absolute -top-[15%] left-1/2 -translate-x-1/2 w-[140vw] max-w-[2400px] h-[820px] bg-[radial-gradient(ellipse_75%_55%_at_50%_35%,rgba(0,177,64,0.13),rgba(0,177,64,0.03)_65%,transparent_100%)] blur-[130px] animate-pulse duration-[8000ms]" />
+        <div className="absolute top-0 inset-x-0 w-full h-[600px] sm:h-[820px] bg-[radial-gradient(ellipse_80%_60%_at_50%_30%,rgba(0,177,64,0.13),rgba(0,177,64,0.03)_65%,transparent_100%)] blur-[100px] sm:blur-[130px] opacity-80" />
         {/* West lateral accent glow (Noroeste & Pacífico) */}
-        <div className="absolute top-1/4 -left-28 w-[550px] h-[550px] bg-gradient-to-br from-capelton-green/10 via-capelton-green/3 to-transparent rounded-full blur-[140px]" />
+        <div className="absolute top-1/4 -left-28 w-[350px] sm:w-[550px] h-[350px] sm:h-[550px] bg-gradient-to-br from-capelton-green/10 via-capelton-green/3 to-transparent rounded-full blur-[100px] sm:blur-[140px]" />
         {/* East lateral accent glow (Sureste & Golfo) */}
-        <div className="absolute top-1/3 -right-28 w-[600px] h-[600px] bg-gradient-to-bl from-capelton-green/10 via-capelton-green/3 to-transparent rounded-full blur-[150px]" />
+        <div className="absolute top-1/3 -right-28 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-gradient-to-bl from-capelton-green/10 via-capelton-green/3 to-transparent rounded-full blur-[100px] sm:blur-[150px]" />
       </div>
 
       {/* Full-Width Subtle Transparent Delivery Routes & Mexico Logistics Map Overlay */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-35 sm:opacity-45 select-none transition-opacity duration-700 w-full max-w-full">
-        <svg
-          viewBox="0 0 1600 800"
-          preserveAspectRatio="xMidYMid slice"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-full"
-        >
+      {showLogisticsMap && (
+        <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-35 sm:opacity-45 select-none transition-opacity duration-700 w-full max-w-full">
+          <svg
+            viewBox="0 0 1600 800"
+            preserveAspectRatio="xMidYMid slice"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-full h-full"
+          >
           <defs>
             <linearGradient id="fullRouteGradient" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#00b140" stopOpacity="0.85" />
@@ -328,6 +347,7 @@ export default function Hero() {
 
         </svg>
       </div>
+      )}
 
       {/* Top Header Group */}
       <div className="relative z-10 max-w-6xl mx-auto w-full flex flex-col items-center">
@@ -362,30 +382,25 @@ export default function Hero() {
 
       {/* Action buttons: Compact, side-by-side on all viewports, right below the render */}
       <div className="relative z-10 flex flex-row items-center justify-center gap-2.5 sm:gap-4 mt-1 sm:mt-2 mb-2 sm:mb-4 px-4 select-none">
-        {/* CTA 1: Cotizar Venta */}
+        {/* CTA 1: Solicitar cotización */}
         <a
           href={hero.ctaPrimaryLink || CONTACT_INFO.ventas.waLink}
           target={(hero.ctaPrimaryLink || CONTACT_INFO.ventas.waLink).startsWith("http") ? "_blank" : undefined}
           rel={(hero.ctaPrimaryLink || CONTACT_INFO.ventas.waLink).startsWith("http") ? "noopener noreferrer" : undefined}
-          onClick={() => trackWhatsAppClick("ventas", "hero_cta_venta")}
-          title={t("WhatsApp Ventas Directas: 55 2964 0104", "WhatsApp Sales: +52 55 2964 0104")}
-          className="h-[38px] sm:h-[42px] md:h-11 px-4 sm:px-5 md:px-6 rounded-full text-xs sm:text-sm font-semibold text-white bg-black hover:bg-[#27272a] transition-all duration-300 shadow-[0_3px_12px_rgba(0,0,0,0.15)] hover:shadow-[0_5px_18px_rgba(0,0,0,0.22)] flex items-center justify-center gap-1.5 sm:gap-2 group cursor-pointer shrink-0"
-        >
-          <MessageCircle className="w-3.5 h-3.5 fill-white shrink-0" />
-          <span>{(language === "en" ? hero.ctaPrimaryTextEn : hero.ctaPrimaryText) || (language === "en" ? "Quote for Sale" : "Cotizar Venta")}</span>
-        </a>
-
-        {/* CTA 2: Cotizar Renta */}
-        <a
-          href={hero.ctaSecondaryLink || CONTACT_INFO.rentas.waLink}
-          target={(hero.ctaSecondaryLink || CONTACT_INFO.rentas.waLink).startsWith("http") ? "_blank" : undefined}
-          rel={(hero.ctaSecondaryLink || CONTACT_INFO.rentas.waLink).startsWith("http") ? "noopener noreferrer" : undefined}
-          onClick={() => trackWhatsAppClick("rentas", "hero_cta_renta")}
-          title={t("WhatsApp Rentas: 55 7948 3632", "WhatsApp Rentals: +52 55 7948 3632")}
+          onClick={() => trackWhatsAppClick("ventas", "hero_cta_cotizacion")}
+          title={t("WhatsApp Ventas: 55 2964 0104", "WhatsApp Sales: +52 55 2964 0104")}
           className="h-[38px] sm:h-[42px] md:h-11 px-4 sm:px-5 md:px-6 rounded-full text-xs sm:text-sm font-semibold text-white bg-capelton-green hover:bg-capelton-darkgreen transition-all duration-300 shadow-[0_3px_14px_rgba(0,177,64,0.3)] hover:shadow-[0_5px_20px_rgba(0,177,64,0.45)] flex items-center justify-center gap-1.5 sm:gap-2 group cursor-pointer shrink-0"
         >
           <MessageCircle className="w-3.5 h-3.5 fill-white shrink-0" />
-          <span>{(language === "en" ? hero.ctaSecondaryTextEn : hero.ctaSecondaryText) || (language === "en" ? "Quote for Rental" : "Cotizar Renta")}</span>
+          <span>{(language === "en" ? hero.ctaPrimaryTextEn : hero.ctaPrimaryText) || (language === "en" ? "Request a Quote" : "Solicitar cotización")}</span>
+        </a>
+
+        {/* CTA 2: Explorar productos */}
+        <a
+          href={hero.ctaSecondaryLink || "#catalogo"}
+          className="h-[38px] sm:h-[42px] md:h-11 px-4 sm:px-5 md:px-6 rounded-full text-xs sm:text-sm font-semibold text-black bg-white hover:bg-black hover:text-white border border-black/15 transition-all duration-300 shadow-2xs hover:shadow flex items-center justify-center gap-1.5 sm:gap-2 group cursor-pointer shrink-0"
+        >
+          <span>{(language === "en" ? hero.ctaSecondaryTextEn : hero.ctaSecondaryText) || (language === "en" ? "Explore Products" : "Explorar productos")}</span>
         </a>
       </div>
     </section>

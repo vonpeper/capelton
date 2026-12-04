@@ -2,6 +2,7 @@ export interface ProductModel {
   id: number;
   slug: string;
   title: string;
+  titleEn?: string;
   modelCode: string;
   category: string;
   categoryName: string;

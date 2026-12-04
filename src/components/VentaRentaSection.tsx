@@ -81,8 +81,8 @@ export default function VentaRentaSection() {
                     <CheckCircle2 className="w-4 h-4 text-capelton-green shrink-0 mt-0.5" />
                     <span className="text-xs sm:text-sm text-[#1d1d1f]">
                       {t(
-                        "Unidades nuevas listas para entrega inmediata y envíos a todo México.",
-                        "Brand-new units ready for immediate delivery and nationwide shipping across Mexico."
+                        "Unidades nuevas con disponibilidad sujeta a confirmación según modelo y envíos a todo México.",
+                        "Brand-new units with availability subject to confirmation per model and nationwide shipping across Mexico."
                       )}
                     </span>
                   </div>
@@ -91,7 +91,7 @@ export default function VentaRentaSection() {
                     <span className="text-xs sm:text-sm text-[#1d1d1f]">
                       {t(
                         "Muros de panel sándwich de 3” (ignífugo y termoacústico) y pisos SPC.",
-                        "3\" sandwich panel walls (fire-rated and thermo-acoustic) with durable SPC flooring."
+                        "3\" sandwich panel walls (flame-retardant and thermo-acoustic) with durable SPC flooring."
                       )}
                     </span>
                   </div>
@@ -117,13 +117,19 @@ export default function VentaRentaSection() {
                   className="w-full py-4 sm:py-5 px-8 rounded-full text-base font-bold text-white bg-black hover:bg-capelton-green transition-all duration-300 shadow-md hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2.5 group"
                 >
                   <MessageCircle className="w-5 h-5 fill-white" />
-                  <span>{t("Cotizar en Venta", "Quote for Sale")}</span>
+                  <span>{t("Cotizar compra", "Quote for Purchase")}</span>
                   <ArrowRight className="w-5 h-5 transform group-hover:translate-x-1.5 transition-transform" />
                 </a>
                 <div className="flex items-center justify-center gap-2 mt-3 text-[11px] text-[#86868b]">
                   <span className="w-1.5 h-1.5 rounded-full bg-capelton-green animate-pulse" />
                   <span>
-                    {t("WhatsApp Ventas Directas:", "Direct Sales WhatsApp:")} <strong className="text-black font-semibold">{CONTACT_INFO.ventas.phone}</strong>
+                    {t("Llamada directa:", "Direct call:")}{" "}
+                    <a
+                      href={CONTACT_INFO.ventas.telHref}
+                      className="text-black hover:text-capelton-green font-semibold transition-colors"
+                    >
+                      {CONTACT_INFO.ventas.phone}
+                    </a>
                   </span>
                 </div>
               </div>
@@ -189,13 +195,19 @@ export default function VentaRentaSection() {
                   className="w-full py-4 sm:py-5 px-8 rounded-full text-base font-bold text-white bg-capelton-green hover:bg-capelton-darkgreen transition-all duration-300 shadow-[0_10px_30px_rgba(0,177,64,0.35)] hover:shadow-[0_14px_40px_rgba(0,177,64,0.5)] hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2.5 group"
                 >
                   <MessageCircle className="w-5 h-5 fill-white" />
-                  <span>{t("Cotizar en Renta", "Quote for Rental")}</span>
+                  <span>{t("Consultar disponibilidad", "Check Availability")}</span>
                   <ArrowRight className="w-5 h-5 transform group-hover:translate-x-1.5 transition-transform" />
                 </a>
                 <div className="flex items-center justify-center gap-2 mt-3 text-[11px] text-[#86868b]">
                   <span className="w-1.5 h-1.5 rounded-full bg-capelton-green animate-pulse" />
                   <span>
-                    {t("WhatsApp Rentas:", "Rentals WhatsApp:")} <strong className="text-black font-semibold">{CONTACT_INFO.rentas.phone}</strong>
+                    {t("Llamada directa:", "Direct call:")}{" "}
+                    <a
+                      href={CONTACT_INFO.rentas.telHref}
+                      className="text-black hover:text-capelton-green font-semibold transition-colors"
+                    >
+                      {CONTACT_INFO.rentas.phone}
+                    </a>
                   </span>
                 </div>
               </div>

@@ -36,7 +36,7 @@ export const CONTACT_INFO = {
     phone: "55 2964 0104",
     phoneFormatted: "+52 55 2964 0104",
     phoneRaw: "5529640104",
-    telHref: "tel:5529640104",
+    telHref: "tel:+525529640104",
     waLink: "https://wa.link/n81wvt",
     waNumber: "5215529640104",
     description: "Venta y fabricación de oficinas móviles, casetas y espacios modulares",
@@ -47,7 +47,7 @@ export const CONTACT_INFO = {
     phone: "55 7948 3632",
     phoneFormatted: "+52 55 7948 3632",
     phoneRaw: "5579483632",
-    telHref: "tel:5579483632",
+    telHref: "tel:+525579483632",
     waLink: "https://wa.link/x5qgqf",
     waNumber: "5215579483632",
     description: "Renta mensual de casetas y oficinas con entrega inmediata",
@@ -56,13 +56,13 @@ export const CONTACT_INFO = {
 
 export const SOCIAL_LINKS = {
   facebook: "https://www.facebook.com/capeltonmexico/",
-  instagram: "https://www.instagram.com/capeltonmexico",
+  instagram: "https://www.instagram.com/capelton_co/",
 } as const;
 
 export function getWhatsAppUrl(type: "ventas" | "rentas", customMessage?: string): string {
   const info = CONTACT_INFO[type];
   if (customMessage) {
-    return `https://wa.me/${info.waNumber}?text=${encodeURIComponent(customMessage)}`;
+    return `${info.waLink}?text=${encodeURIComponent(customMessage)}`;
   }
   return info.waLink;
 }
@@ -177,8 +177,8 @@ export function getTechnicalSheetDetails(
     buttonTextEn: effectiveSheetUrl ? "Consult Official Spec Sheet" : "Specs Under Engineering Review",
     badgeEs: effectiveSheetUrl ? "Ficha Técnica Oficial" : "Especificaciones en revisión",
     badgeEn: effectiveSheetUrl ? "Official Spec Sheet" : "Specs in Review",
-    discrepancyNoteEs: effectiveSheetUrl ? undefined : "Las dimensiones, peso y aforo de esta unidad se encuentran en proceso de validación técnica y certificación por el departamento de ingeniería.",
-    discrepancyNoteEn: effectiveSheetUrl ? undefined : "Dimensions, weight, and capacity specifications for this unit are currently undergoing technical validation and certification by engineering.",
+    discrepancyNoteEs: effectiveSheetUrl ? undefined : "Las dimensiones, peso y aforo de esta unidad se encuentran en proceso de validación técnica por el departamento de ingeniería.",
+    discrepancyNoteEn: effectiveSheetUrl ? undefined : "Dimensions, weight, and capacity specifications for this unit are currently undergoing technical validation by engineering.",
   };
 }
 

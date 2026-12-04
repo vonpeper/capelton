@@ -6,6 +6,7 @@ import { ChevronRight, ShieldCheck, Mail, Phone, MapPin, FileText } from "lucide
 import FadeIn from "@/components/FadeIn";
 import { useLanguage } from "@/context/LanguageContext";
 import { CONTACT_INFO } from "@/lib/data";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 export default function AvisoPrivacidadContent() {
   const { t, language } = useLanguage();
@@ -162,6 +163,7 @@ export default function AvisoPrivacidadContent() {
                   href={CONTACT_INFO.ventas.waLink}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick("ventas", "aviso_privacidad")}
                   className="px-4 py-2 rounded-full text-xs font-semibold text-white bg-black hover:bg-capelton-green transition-all shrink-0"
                 >
                   {t("Contactar Asesor Legal", "Contact Advisor")}

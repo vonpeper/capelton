@@ -1,0 +1,62 @@
+name: Monthly Security & Dependency Audit
+
+on:
+  schedule:
+    # Se ejecuta el día 1 de cada mes a las 06:00 UTC (00:00 CDMX)
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+jobs:
+  audit-and-verify:
+    name: Security Audit & Multi-Site Build Verification (ES & EN)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run NPM Security Audit
+        run: |
+          echo "### 🔒 Auditoría de Seguridad (npm audit)" >> $GITHUB_STEP_SUMMARY
+          if npm audit --audit-level=high; then
+            echo "✅ 0 vulnerabilidades de severidad alta o crítica encontradas." >> $GITHUB_STEP_SUMMARY
+          else
+            echo "⚠️ Se detectaron advertencias de seguridad en las dependencias." >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Check Outdated Packages
+        run: |
+          echo "### 📦 Estado de Actualizaciones Disponibles (npm outdated)" >> $GITHUB_STEP_SUMMARY
+          echo '```text' >> $GITHUB_STEP_SUMMARY
+          npm outdated || true >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+
+      - name: Verify TypeScript
+        run: npx tsc --noEmit
+
+      - name: Verify Build - Sitio en Español (capeltonmexico.com)
+        run: |
+          NEXT_PUBLIC_PRELAUNCH_MODE=false \
+          NEXT_PUBLIC_NO_INDEX=false \
+          NEXT_PUBLIC_SITE_DOMAIN=capeltonmexico.com \
+          STATIC_EXPORT=true \
+          npm run build
+          echo "✅ Compilación estática del sitio en Español (MX) completada con éxito." >> $GITHUB_STEP_SUMMARY
+
+      - name: Verify Build - Sitio en Inglés (capelton.us)
+        run: |
+          NEXT_PUBLIC_PRELAUNCH_MODE=false \
+          NEXT_PUBLIC_NO_INDEX=false \
+          NEXT_PUBLIC_SITE_DOMAIN=capelton.us \
+          STATIC_EXPORT=true \
+          npm run build
+          test -f out/us.html && test -f out/us/index.html
+          echo "✅ Compilación estática del sitio en Inglés (US) completada con éxito." >> $GITHUB_STEP_SUMMARY

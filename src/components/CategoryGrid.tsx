@@ -34,6 +34,14 @@ interface BentoCategory {
   icon: React.ReactNode;
 }
 
+function toThumbUrl(url: string): string {
+  if (!url) return url;
+  if (url.includes("-thumb.") || url.includes("-mobile.") || url.includes("-720w.")) {
+    return url;
+  }
+  return url.replace(/(\.webp)(\?.*)?$/, "-thumb$1$2");
+}
+
 const bentoCategories: BentoCategory[] = [
   {
     id: "oficinas",
@@ -47,7 +55,7 @@ const bentoCategories: BentoCategory[] = [
       "Mobile offices engineered to adapt to your project and environment, combining comfort, functionality, and executive finishes.",
     modelsLabel: "8 modelos",
     modelsLabelEn: "CM-6M & CM-8M",
-    image: "/images/models/cm10m.png?v=20261014c",
+    image: "/images/models/cm10m-thumb.webp?v=2027",
     gridSpan: "col-span-1 sm:col-span-2 lg:col-span-2",
     icon: <Building2 className="w-5 h-5 text-capelton-green" />,
   },
@@ -63,7 +71,7 @@ const bentoCategories: BentoCategory[] = [
       "Portable security and perimeter control booths equipped with panoramic visibility, climate control, and efficient lighting.",
     modelsLabel: "2 modelos",
     modelsLabelEn: "CMVC-6M2",
-    image: "/images/models/cmvc3m2.png?v=20261014c",
+    image: "/images/models/cmv6m2-thumb.webp?v=2027",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <Shield className="w-5 h-5 text-capelton-green" />,
   },
@@ -79,7 +87,7 @@ const bentoCategories: BentoCategory[] = [
       "Comfort and functionality in one space: engineered for crew rest, recovery, and optimal jobsite living.",
     modelsLabel: "7 modelos",
     modelsLabelEn: "Custom Engineered",
-    image: "/images/models/cmd10br.png?v=20261014c",
+    image: "/images/models/cmd12m-thumb.webp?v=2027",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <Bed className="w-5 h-5 text-capelton-green" />,
   },
@@ -95,7 +103,7 @@ const bentoCategories: BentoCategory[] = [
       "Hygiene facilities ready for transport, installation, and immediate operation across any active project.",
     modelsLabel: "3 modelos",
     modelsLabelEn: "Custom Engineered",
-    image: "/images/models/cms10m.png?v=20261014c",
+    image: "/images/models/cms10m-thumb.webp?v=2027",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <Bath className="w-5 h-5 text-capelton-green" />,
   },
@@ -111,7 +119,7 @@ const bentoCategories: BentoCategory[] = [
       "Where work moves, dining follows: hygienic, comfortable spaces built for durable long-term performance.",
     modelsLabel: "3 modelos",
     modelsLabelEn: "Custom Engineered",
-    image: "/images/models/cmk8m.png?v=20261014c",
+    image: "/images/models/cmk8m-thumb.webp?v=2027",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <Utensils className="w-5 h-5 text-capelton-green" />,
   },
@@ -127,7 +135,7 @@ const bentoCategories: BentoCategory[] = [
       "Heavy-duty secure modules combining versatility, strength, and protection for jobsite equipment and materials.",
     modelsLabel: "3 modelos",
     modelsLabelEn: "Custom Engineered",
-    image: "/images/categoria-almacenes.png?v=20261014c",
+    image: "/images/categoria-almacenes-thumb.webp?v=2027",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <Box className="w-5 h-5 text-capelton-green" />,
   },
@@ -143,7 +151,7 @@ const bentoCategories: BentoCategory[] = [
       "On-site occupational healthcare units featuring certified medical finishes, technology, and field agility.",
     modelsLabel: "4 modelos",
     modelsLabelEn: "Custom Engineered",
-    image: "/images/models/cm4m.png?v=20261014c",
+    image: "/images/models/cm4m-thumb.webp?v=2027",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <HeartPulse className="w-5 h-5 text-capelton-green" />,
   },
@@ -159,7 +167,7 @@ const bentoCategories: BentoCategory[] = [
       "Multi-unit modular assemblies engineered to create expansive, functional complexes tailored to your project.",
     modelsLabel: "A la medida",
     modelsLabelEn: "Engineered to Order",
-    image: "/images/models/hotel12x60.png",
+    image: "/images/models/hotel12x60-thumb.webp?v=2027",
     gridSpan: "col-span-1 sm:col-span-2 lg:col-span-2 lg:col-start-2",
     icon: <Warehouse className="w-5 h-5 text-capelton-green" />,
   },
@@ -195,12 +203,12 @@ export default function CategoryGrid() {
         <FadeIn direction="up">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-xs sm:text-sm font-semibold text-capelton-green uppercase tracking-wider block mb-2">
-              {language === "en" ? cmsGrid?.eyebrowEn || "WORKSPACES BY APPLICATION" : cmsGrid?.eyebrow || "SOLUCIONES POR OPERACIÓN"}
+              {language === "en" ? cmsGrid?.eyebrowEn || "MOBILE SOLUTIONS" : cmsGrid?.eyebrow || "SOLUCIONES MÓVILES"}
             </span>
             <SciFiHeading
               text={language === "en"
-                ? cmsGrid?.headingEn || "Mobile Workspaces Designed for Every Need."
-                : cmsGrid?.heading || "Espacios móviles diseñados para cada necesidad."}
+                ? cmsGrid?.headingEn || "Mobile solutions for every operation."
+                : cmsGrid?.heading || "Soluciones móviles para cada operación."}
               as="h2"
               className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1d1d1f] leading-[1.1] mb-3"
               showLaser={false}
@@ -240,10 +248,12 @@ export default function CategoryGrid() {
                   <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-[28px] sm:rounded-[32px]">
                     <div className="absolute -right-4 sm:right-0 -bottom-4 sm:bottom-0 w-[68%] sm:w-[62%] h-[74%] sm:h-[68%]">
                       <Image
-                        src={cat.image}
+                        src={toThumbUrl(cat.image)}
                         alt={displayName}
                         fill
-                        sizes="(max-width: 768px) 100vw, 550px"
+                        loading="lazy"
+                        decoding="async"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 25vw, 200px"
                         className="object-contain object-bottom-right opacity-20 group-hover:opacity-35 group-hover:scale-105 transition-all duration-700 ease-out filter contrast-110 drop-shadow-[0_12px_24px_rgba(0,0,0,0.06)]"
                       />
                     </div>

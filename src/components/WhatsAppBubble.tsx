@@ -13,7 +13,15 @@ export default function WhatsAppBubble() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
-  if (pathname?.startsWith("/cms") || pathname?.startsWith("/admin")) {
+  if (
+    pathname?.startsWith("/cms") ||
+    pathname?.startsWith("/admin") ||
+    pathname?.startsWith("/us") ||
+    pathname?.startsWith("/models") ||
+    (typeof window !== "undefined" &&
+      (window.location.hostname.includes("capelton.us") ||
+        window.location.hostname.startsWith("us.")))
+  ) {
     return null;
   }
 
@@ -122,7 +130,7 @@ export default function WhatsAppBubble() {
 
           <div className="mt-2.5 pt-2 border-t border-black/6 flex items-center justify-between text-[10px] text-[#86868b]">
             <span>{t("Horario: L-V 8:00 a 19:00", "Hours: Mon-Fri 8am-7pm")}</span>
-            <span className="text-capelton-green font-semibold">{t("Respuesta en minutos", "Fast reply")}</span>
+            <span className="text-capelton-green font-semibold">{t("Hablemos de lo que necesita tu proyecto", "Let's discuss your project needs")}</span>
           </div>
         </div>
       )}

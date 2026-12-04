@@ -58,8 +58,8 @@ export default function PhoneChatSimulator() {
               </h2>
               <p className="text-base text-[#6e6e73] font-normal leading-relaxed mb-8">
                 {t(
-                  "Escríbenos directamente por WhatsApp. Un asesor de ventas te atenderá de inmediato para conocer tu proyecto, orientarte sobre las opciones disponibles y preparar tu cotización.",
-                  "Message us directly on WhatsApp. A sales advisor will assist you right away to understand your project, guide you through available options, and prepare your quote."
+                  "Escríbenos directamente por WhatsApp. Un asesor te atenderá para conocer los requerimientos de tu proyecto, evaluar el sitio de instalación y orientarte con una propuesta a tu medida.",
+                  "Message us directly on WhatsApp. An advisor will assist you to understand your project requirements, evaluate the installation site, and guide you with a tailored proposal."
                 )}
               </p>
 
@@ -151,7 +151,7 @@ export default function PhoneChatSimulator() {
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-capelton-green" />
-                  {t("Atención inmediata de planta", "Direct manufacturer support")}
+                  {t("Atención directa de fábrica", "Direct factory support")}
                 </span>
               </div>
             </FadeIn>
@@ -221,8 +221,8 @@ export default function PhoneChatSimulator() {
                     <div className="flex flex-col items-start">
                       <div className="bg-white text-neutral-900 p-3 rounded-2xl rounded-tl-xs max-w-[94%] shadow-2xs border border-black/5 leading-relaxed">
                         {t(
-                          "¡Hola! Con gusto te atendemos. Platícanos, ¿qué tipo de espacio estás buscando y en qué ciudad se ubica tu proyecto? Un asesor de ventas te orientará de inmediato.",
-                          "Hello! We would be glad to help. Tell us, what type of workspace are you looking for and where is your project located? A sales advisor will assist you right away."
+                          "¡Hola! Con gusto te atendemos. Platícanos, ¿qué tipo de espacio requiere tu proyecto y en qué ubicación se instalará? Analizamos los requerimientos de tu obra para orientarte con la mejor opción.",
+                          "Hello! We would be glad to help. Tell us, what type of workspace does your project require and where will it be installed? We analyze your site requirements to guide you toward the best option."
                         )}
                       </div>
                       <span className="text-[9px] text-[#86868b] mt-0.5">
@@ -238,7 +238,7 @@ export default function PhoneChatSimulator() {
                       {quickReplies.map((reply) => (
                         <a
                           key={reply.id}
-                          href={`https://wa.me/${CONTACT_INFO.ventas.waNumber}?text=${encodeURIComponent(reply.msg)}`}
+                          href={`${CONTACT_INFO.ventas.waLink}?text=${encodeURIComponent(reply.msg)}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => trackWhatsAppClick("ventas", "simulator_quick_reply")}

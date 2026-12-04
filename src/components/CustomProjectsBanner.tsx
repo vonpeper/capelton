@@ -15,7 +15,7 @@ export default function CustomProjectsBanner() {
       ? "Hello, I would like to quote a custom mobile workspace project tailored to our requirements."
       : "Hola, me interesa cotizar un proyecto móvil personalizado a la medida de mis requerimientos.";
 
-  const whatsappUrl = `https://wa.me/525529640104?text=${encodeURIComponent(whatsappMessage)}`;
+  const whatsappUrl = `${CONTACT_INFO.ventas.waLink}?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <section

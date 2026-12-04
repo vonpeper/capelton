@@ -9,13 +9,15 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const msg = error?.message || "";
+  const isChunkError =
+    msg.includes("Loading chunk") ||
+    msg.includes("Unexpected token") ||
+    msg.includes("Failed to fetch");
+
   useEffect(() => {
-    const msg = error?.message || "";
-    if (
-      msg.includes("Loading chunk") ||
-      msg.includes("Unexpected token") ||
-      msg.includes("Failed to fetch")
-    ) {
+    console.error("Capelton GlobalError capturó una excepción:", error);
+    if (isChunkError) {
       const reloaded = typeof sessionStorage !== "undefined" ? sessionStorage.getItem("capelton_global_reload") : null;
       if (!reloaded) {
         if (typeof sessionStorage !== "undefined") {
@@ -24,7 +26,22 @@ export default function GlobalError({
         window.location.reload();
       }
     }
-  }, [error]);
+  }, [error, isChunkError]);
+
+  const handleAction = () => {
+    if (typeof sessionStorage !== "undefined") {
+      sessionStorage.removeItem("capelton_global_reload");
+    }
+    if (isChunkError) {
+      window.location.reload();
+    } else {
+      try {
+        reset();
+      } catch {
+        window.location.reload();
+      }
+    }
+  };
 
   return (
     <html lang="es">
@@ -34,23 +51,28 @@ export default function GlobalError({
             ⬡
           </div>
           <h2 style={{ fontSize: "20px", fontWeight: "bold", marginBottom: "8px" }}>
-            Actualización del sistema
+            {isChunkError ? "Actualización del sistema" : "Interrupción temporal"}
           </h2>
           <p style={{ fontSize: "14px", color: "#666", marginBottom: "24px", lineHeight: "1.5" }}>
-            Se ha desplegado una nueva versión de la plataforma. Haz clic abajo para sincronizar los cambios de inmediato.
+            {isChunkError
+              ? "Se ha desplegado una nueva versión de la plataforma. Haz clic abajo para sincronizar los cambios de inmediato."
+              : "La aplicación detectó una pequeña interrupción. Haz clic en reintentar para restablecer la vista."}
           </p>
-          <button
-            type="button"
-            onClick={() => {
-              if (typeof sessionStorage !== "undefined") {
-                sessionStorage.removeItem("capelton_global_reload");
-              }
-              window.location.reload();
-            }}
-            style={{ padding: "10px 24px", borderRadius: "9999px", fontSize: "12px", fontWeight: "bold", color: "#fff", backgroundColor: "#00b140", border: "none", cursor: "pointer" }}
-          >
-            Actualizar plataforma
-          </button>
+          <div style={{ display: "flex", gap: "12px", justifyContent: "center" }}>
+            <button
+              type="button"
+              onClick={handleAction}
+              style={{ padding: "10px 24px", borderRadius: "9999px", fontSize: "12px", fontWeight: "bold", color: "#fff", backgroundColor: "#00b140", border: "none", cursor: "pointer" }}
+            >
+              {isChunkError ? "Actualizar plataforma" : "Reintentar"}
+            </button>
+            <a
+              href="/"
+              style={{ padding: "10px 24px", borderRadius: "9999px", fontSize: "12px", fontWeight: "bold", color: "#1d1d1f", backgroundColor: "#f5f5f7", textDecoration: "none", display: "inline-flex", alignItems: "center" }}
+            >
+              Ir a Inicio
+            </a>
+          </div>
         </div>
       </body>
     </html>

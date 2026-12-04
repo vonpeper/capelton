@@ -14,6 +14,8 @@ import FadeIn from "@/components/FadeIn";
 import SciFiHeading from "@/components/SciFiHeading";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCMSContent } from "@/context/CMSContext";
+import { CONTACT_INFO } from "@/lib/data";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 interface Pillar {
   id: string;
@@ -79,7 +81,7 @@ const threePillars: Pillar[] = [
       "Estructura de acero de alta resistencia y muros de panel sándwich de 3” en lámina pintro con pintura al horno. Aislamiento termoacústico, propiedades ignífugas y resistencia al agua en intemperie severa.",
     descriptionEn:
       "High-strength steel framing and 3-inch insulated sandwich panels with baked-on enamel finish. Superior thermal, acoustic, fire-retardant, and water-resistant performance.",
-    image: "/images/models/cm10m.png?v=2027",
+    image: "/images/models/cm10m-thumb.webp?v=2027",
     modalTitle: "Fabricamos con Propósito",
     modalTitleEn: "Build with Purpose",
     modalSubtitle: "Materiales certificados y ensamblaje industrial para resistir intemperie y traslado continuo.",
@@ -108,23 +110,23 @@ const threePillars: Pillar[] = [
     title: "Acompañamos cada entrega",
     titleEn: "Deliver with Care",
     description:
-      "Más de una década resolviendo lo crítico para más de 300 clientes al año. Coordinación logística integral, entrega directa de planta a toda la República y garantía táctica del 100% en condiciones reales.",
+      "Más de una década resolviendo lo crítico para más de 300 clientes al año. Coordinación logística integral, entrega directa de planta a toda la República y garantía directa de fábrica en condiciones reales.",
     descriptionEn:
-      "Over a decade resolving critical infrastructure for 300+ clients annually. Direct factory delivery nationwide and 100% comprehensive warranty under real operating conditions.",
+      "Over a decade resolving critical infrastructure for 300+ clients annually. Direct factory delivery nationwide and comprehensive factory warranty under real operating conditions.",
     image: "/images/proyectos/CFE.webp",
     modalTitle: "Acompañamos Cada Entrega",
     modalTitleEn: "Deliver with Care",
-    modalSubtitle: "Compromiso táctico y atención directa de fábrica antes, durante y después del montaje.",
+    modalSubtitle: "Compromiso técnico y atención directa de fábrica antes, durante y después del montaje.",
     modalSubtitleEn: "Direct factory support before, during, and after deployment on site.",
     points: [
       "Asesoría técnica directa de fábrica para dimensionar el espacio según equipo y normatividad.",
-      "Garantía del 100% en defectos de estructura, materiales y acabados bajo operación real.",
+      "Garantía directa de fábrica en estructura, materiales y ensambles bajo operación real.",
       "Mantenimiento proactivo con protocolos de inspección industrial para máxima vida útil.",
       "Logística nacional y entrega directa en obra con soporte en nivelación y maniobra.",
     ],
     pointsEn: [
       "Direct technical engineering guidance to size your workspace by team headcount and site needs.",
-      "100% warranty covering structure, materials, and finishes under real jobsite operating conditions.",
+      "Direct factory warranty covering structure, materials, and assemblies under real jobsite operating conditions.",
       "Proactive maintenance services with industrial inspection protocols to maximize lifespan.",
       "Nationwide logistics and direct jobsite delivery with leveling and rigging support.",
     ],
@@ -188,10 +190,14 @@ export default function WhyCapelton() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div>
               <span className="text-xs sm:text-sm font-semibold text-capelton-green uppercase tracking-wider block mb-2">
-                {language === "en" ? (cmsWhy?.eyebrowEn || "WHY CAPELTON") : (cmsWhy?.eyebrow || "POR QUÉ CAPELTON")}
+                {language === "en" ? (cmsWhy?.eyebrowEn || "WHAT SETS US APART") : (cmsWhy?.eyebrow || "LO QUE NOS DISTINGUE")}
               </span>
               <SciFiHeading
-                text={t("Por qué Capelton es la mejor opción.", "Why Capelton is the best choice.")}
+                text={
+                  cmsWhy?.heading
+                    ? (language === "en" ? (cmsWhy.headingEn || cmsWhy.heading) : cmsWhy.heading)
+                    : t("Lo que nos distingue está en cómo trabajamos.", "What sets us apart is how we work.")
+                }
                 as="h2"
                 align="left"
                 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#1d1d1f] leading-[1.1]"
@@ -251,6 +257,8 @@ export default function WhyCapelton() {
                       src={item.image}
                       alt={currentTitle}
                       fill
+                      loading="lazy"
+                      decoding="async"
                       sizes="(max-width: 768px) 100vw, 380px"
                       className="object-contain p-2 filter drop-shadow-[0_10px_20px_rgba(0,0,0,0.06)] transform group-hover:scale-105 transition-transform duration-500"
                     />
@@ -284,11 +292,14 @@ export default function WhyCapelton() {
       {selectedCard && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in duration-200"
-          onClick={() => setSelectedCard(null)}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setSelectedCard(null);
+            }
+          }}
         >
           <div
             className="bg-white rounded-[28px] max-w-lg w-full p-7 sm:p-9 shadow-2xl relative animate-in zoom-in-95 duration-200 border border-black/5"
-            onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
             <button
@@ -328,11 +339,12 @@ export default function WhyCapelton() {
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-3">
               <a
-                href={`https://wa.me/525529640104?text=${encodeURIComponent(
+                href={`${CONTACT_INFO.ventas.waLink}?text=${encodeURIComponent(
                   language === "en" ? selectedCard.whatsappMessageEn : selectedCard.whatsappMessage
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("ventas", `why_pillar_${selectedCard.id}`)}
                 className="w-full py-3.5 px-6 rounded-full text-xs font-semibold text-white bg-black hover:bg-capelton-green transition-all shadow-md flex items-center justify-center gap-2 group"
               >
                 <MessageCircle className="w-4 h-4 fill-white" />

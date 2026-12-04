@@ -101,7 +101,7 @@ const DICTIONARY: Record<string, string> = {
   "Unidad de referencia CM-10M. Las configuraciones y especificaciones varían por modelo.":
     "Reference unit CM-10M. Configurations and specifications vary by model.",
   "PLANTA MATRIZ • DESPLIEGUE NACIONAL": "MAIN PLANT • NATIONWIDE DEPLOYMENT",
-  "Flota Propia Grúa Hiab • 24-48h": "Own Hiab Crane Fleet • 24-48h",
+  "Flota Propia y Grúa Hiab • Envíos Nacionales": "Own Fleet & Hiab Crane • Nationwide Shipping",
   "Polo Industrial": "Industrial Hub",
 
   // Cómo construimos nuestros espacios móviles (Ficha técnica & Anatomía)

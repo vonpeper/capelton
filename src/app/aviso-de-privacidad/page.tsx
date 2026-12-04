@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import AvisoPrivacidadContent from "@/components/AvisoPrivacidadContent";
+import GoogleTagMexico from "@/components/GoogleTagMexico";
 
 export const metadata: Metadata = {
   title: "Aviso de Privacidad | Capelton de México",
@@ -21,5 +22,11 @@ export const metadata: Metadata = {
 };
 
 export default function AvisoPrivacidadPage() {
-  return <AvisoPrivacidadContent />;
+  return (
+    <>
+      <GoogleTagMexico />
+      <AvisoPrivacidadContent />
+    </>
+  );
 }
+

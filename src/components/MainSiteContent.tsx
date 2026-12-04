@@ -1,14 +1,25 @@
+"use client";
+
 import React from "react";
+import dynamic from "next/dynamic";
 import Hero from "@/components/Hero";
 import AppleScrollytelling from "@/components/AppleScrollytelling";
-import DuoSwitcher from "@/components/DuoSwitcher";
 import CategoryGrid from "@/components/CategoryGrid";
 import ModelsCatalog from "@/components/ModelsCatalog";
 import CustomProjectsBanner from "@/components/CustomProjectsBanner";
 import ClientsAndDistributors from "@/components/ClientsAndDistributors";
 import VentaRentaSection from "@/components/VentaRentaSection";
-import InstagramCommsConsole from "@/components/InstagramCommsConsole";
 import { products, categories } from "@/lib/data";
+
+const DuoSwitcher = dynamic(() => import("@/components/DuoSwitcher"), {
+  ssr: false,
+  loading: () => <div className="py-16 min-h-[480px] w-full" />,
+});
+
+const InstagramCommsConsole = dynamic(() => import("@/components/InstagramCommsConsole"), {
+  ssr: false,
+  loading: () => <div className="py-16 min-h-[420px] w-full" />,
+});
 
 export default function MainSiteContent() {
   return (

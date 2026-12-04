@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import TerminosContent from "@/components/TerminosContent";
+import GoogleTagMexico from "@/components/GoogleTagMexico";
 
 export const metadata: Metadata = {
   title: "Términos del Servicio | Capelton de México",
@@ -21,5 +22,11 @@ export const metadata: Metadata = {
 };
 
 export default function TerminosPage() {
-  return <TerminosContent />;
+  return (
+    <>
+      <GoogleTagMexico />
+      <TerminosContent />
+    </>
+  );
 }
+

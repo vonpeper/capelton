@@ -123,8 +123,8 @@ const hotspots: Hotspot[] = [
     nameEn: "Steel Frame",
     title: "Estructura de Acero",
     titleEn: "Steel Framing",
-    badge: "Soldadura Certificada",
-    badgeEn: "Certified Welds",
+    badge: "Soldadura Reforzada",
+    badgeEn: "Reinforced Welds",
     description:
       "Estructura de acero con soldadura reforzada en chasis y bastidor, diseñada para maniobras de izaje y traslados continuos en sitio sin deformarse.",
     descriptionEn:
@@ -140,8 +140,8 @@ const hotspots: Hotspot[] = [
     nameEn: "Air Conditioning",
     title: "Aire Acondicionado Integrado",
     titleEn: "Integrated Inverter AC",
-    badge: "Ahorro Energético",
-    badgeEn: "Energy Saving",
+    badge: "Eficiencia Térmica",
+    badgeEn: "Thermal Efficiency",
     description:
       "Unidad exterior de aire acondicionado minisplit de alta eficiencia con ductería protegida y sellado perimetral contra humedad.",
     descriptionEn:
@@ -235,15 +235,15 @@ export default function AppleScrollytelling() {
   const stages = [
     {
       id: 0,
-      src: "/images/models/cm10m.png?v=2027",
+      src: "/images/models/cm10m-720w.webp",
       label: "Perspectiva Exterior",
       labelEn: "Exterior Perspective",
       step: "01 / Chasis Estructural",
       stepEn: "01 / Structural Chassis",
       title: "Estructura de Acero de Alta Resistencia",
       titleEn: "High-Strength Steel Frame",
-      highlight: "Garantía táctica del 100%",
-      highlightEn: "100% Tactical Warranty",
+      highlight: "Garantía directa de fábrica",
+      highlightEn: "Direct Factory Warranty",
       metric: "Acero y Pintro",
       metricEn: "Steel & Pintro",
       metricSub: "Chasis y pintura automotriz",
@@ -256,7 +256,7 @@ export default function AppleScrollytelling() {
     },
     {
       id: 1,
-      src: "/images/models/cm10m/perspectiva_clima_2027.webp?v=2027",
+      src: "/images/models/cm10m/perspectiva_clima_2027-720w.webp?v=2027",
       label: "Muros Aislados",
       labelEn: "Insulated Walls",
       step: "02 / Muros y Aislamiento",
@@ -277,7 +277,7 @@ export default function AppleScrollytelling() {
     },
     {
       id: 2,
-      src: "/images/models/cm6m/CM-6-BP-ret.jpg",
+      src: "/images/models/cm6m/CM-6-BP-ret-720w.webp",
       label: "Interiores",
       labelEn: "Interiors",
       step: "03 / Habitabilidad",
@@ -288,8 +288,8 @@ export default function AppleScrollytelling() {
       highlightEn: "Fully operational upon hookup",
       metric: "Plug & Play",
       metricEn: "Plug & Play",
-      metricSub: "Entrega inmediata",
-      metricSubEn: "Immediate delivery",
+      metricSub: "Disponibilidad y tiempos según destino",
+      metricSubEn: "Availability and lead times per destination",
       icon: <Zap className="w-4 h-4 text-capelton-green" />,
       description:
         "Instalaciones eléctricas industriales bajo norma NOM, piso SPC de alto tránsito, iluminación LED empotrada y acabados ejecutivos listos para trabajar.",
@@ -304,22 +304,28 @@ export default function AppleScrollytelling() {
   return (
     <section
       id="como-construimos"
-      className="relative w-full py-14 sm:py-20 bg-white text-[#1d1d1f]"
+      className="relative w-full py-14 sm:py-20 bg-white text-[#1d1d1f] overflow-hidden"
       onClick={() => setActiveHotspot(null)}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center relative">
         {/* Apple Pearl Ambient Stage Lighting */}
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-b from-capelton-green/10 via-capelton-green/3 to-transparent rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[700px] h-[350px] bg-gradient-to-b from-capelton-green/10 via-capelton-green/3 to-transparent rounded-full blur-[140px] pointer-events-none [contain:paint_layout]" />
 
         {/* 1. Header & Stage Switcher (Clean, no duplicate green title) */}
         <FadeIn direction="up">
           <div className="relative z-10 text-center max-w-3xl shrink-0">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#1d1d1f] leading-tight">
               {t(
-                "Diseñado para durar. Construido para el trabajo rudo.",
-                "Engineered to endure. Built for heavy-duty work."
+                "Fabricamos para las exigencias del trabajo diario.",
+                "Built for the demands of daily work."
               )}
             </h2>
+            <p className="text-xs sm:text-sm text-[#86868b] mt-2 font-normal">
+              {t(
+                "Unidad de referencia CM-10M. Las configuraciones y especificaciones varían por modelo.",
+                "Reference unit: CM-10M. Configurations and specifications vary by model."
+              )}
+            </p>
 
             {/* View Switcher Pills */}
             <div className="inline-flex items-center gap-1.5 p-1 bg-black/[0.04] backdrop-blur-md rounded-full border border-black/8 shadow-2xs select-none mt-4">
@@ -367,8 +373,9 @@ export default function AppleScrollytelling() {
                     src={stage.src}
                     alt={language === "en" ? stage.titleEn : stage.title}
                     fill
-                    priority={idx === 0}
-                    sizes="(max-width: 1024px) 100vw, 896px"
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 90vw, 896px"
                     className="object-cover"
                   />
                 </div>
@@ -598,7 +605,7 @@ export default function AppleScrollytelling() {
                   {t("Dimensiones", "Dimensions")}
                 </span>
                 <span className="text-xs sm:text-sm font-bold text-black">
-                  10.0 × 2.5 × 3.49m
+                  10.00 × 2.40 × 3.52m
                 </span>
               </div>
               <div>
@@ -614,7 +621,7 @@ export default function AppleScrollytelling() {
                   {t("Capacidad sugerida", "Suggested capacity")}
                 </span>
                 <span className="text-xs sm:text-sm font-bold text-capelton-green">
-                  {t("7 a 10 personas", "7 to 10 people")}
+                  {t("11 personas", "11 people")}
                 </span>
               </div>
             </div>

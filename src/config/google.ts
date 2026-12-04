@@ -2,8 +2,9 @@
  * Configuración centralizada de integraciones de Google para Capelton México:
  * - Google Search Console (verificación de propiedad)
  * - Google Tag Manager (GTM)
- * - Google Ads (identificador y etiquetas de conversión)
- * - Google Analytics 4 (GA4)
+ * 
+ * NOTA: Google Analytics 4 y Google Ads están configurados y gestionados
+ * directamente dentro del contenedor de GTM (GTM-PLPC86J).
  */
 
 export const GOOGLE_CONFIG = {
@@ -11,18 +12,9 @@ export const GOOGLE_CONFIG = {
   searchConsoleVerification:
     process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
 
-  // Google Tag Manager: Contenedor principal
+  // Google Tag Manager: Contenedor principal México
   gtmId: process.env.NEXT_PUBLIC_GTM_ID || "GTM-PLPC86J",
 
-  // Google Ads: ID de cuenta / conversión
-  googleAdsId: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-5928991403",
-
-  // Google Analytics 4: ID de medición (G-XXXXXXXXXX)
-  gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "",
-
-  // Google Ads Conversion Labels (opcionales si se envían directamente)
-  conversionLabels: {
-    ventas: process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_VENTAS || "",
-    rentas: process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_RENTAS || "",
-  },
+  // Google Tag Manager: Contenedor exclusivo Capelton US
+  gtmIdUS: process.env.NEXT_PUBLIC_GTM_ID_US || "GTM-P8F3V27B",
 } as const;

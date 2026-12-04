@@ -16,6 +16,7 @@ import {
   Sliders,
 } from "lucide-react";
 import { ProductModel, Category } from "@/lib/types";
+import { CONTACT_INFO } from "@/lib/data";
 import FadeIn from "@/components/FadeIn";
 import SciFiHeading from "@/components/SciFiHeading";
 import { useLanguage } from "@/context/LanguageContext";
@@ -86,15 +87,15 @@ const OFFICIAL_CATALOG_MODELS: OfficialModelData[] = [
     loadEs: "1,200 kg",
     loadEn: "1,200 kg",
     pdfUrl: "/fichas-tecnicas/CMCV-6M2.pdf",
-    image: "/images/models/cmv6m2.png?v=20261014c"
+    image: "/images/models/cmv6m2-thumb.webp?v=2027"
   },
   {
     slug: "cm6m",
     modelCode: "CM-6M",
     badgeEs: "OFICINA",
     badgeEn: "MOBILE OFFICE",
-    titleEs: "Oficina Móvil CM-6M",
-    titleEn: "CM-6M Mobile Office",
+    titleEs: "Oficina móvil de 6 metros | CM-6M",
+    titleEn: "6-Meter Mobile Office | CM-6M",
     queEsEs: "Oficina móvil operativa para supervisión técnica, contratistas y residencia de obra.",
     queEsEn: "Operational mobile office engineered for technical supervision and site management.",
     operacionEs: "Supervisión de obra en sitio, coordinación de contratistas, juntas técnicas y jefatura de frente.",
@@ -121,15 +122,15 @@ const OFFICIAL_CATALOG_MODELS: OfficialModelData[] = [
     loadEs: "1,500 kg",
     loadEn: "1,500 kg",
     pdfUrl: "/fichas-tecnicas/CM-6M.pdf",
-    image: "/images/models/cm6m.png?v=2027"
+    image: "/images/models/cm6m-thumb.webp?v=2027"
   },
   {
     slug: "cm8m",
     modelCode: "CM-8M",
     badgeEs: "OFICINA",
     badgeEn: "EXECUTIVE OFFICE",
-    titleEs: "Oficina Ejecutiva CM-8M",
-    titleEn: "CM-8M Executive Office",
+    titleEs: "Oficina móvil de 8 metros | CM-8M",
+    titleEn: "8-Meter Mobile Office | CM-8M",
     queEsEs: "Oficina ejecutiva móvil con medio baño privado integrado para dirección de proyecto.",
     queEsEn: "Executive mobile office with integrated private half-bathroom for project direction.",
     operacionEs: "Gerencia de proyecto, supervisión ejecutiva en sitio, atención a clientes y sala de juntas.",
@@ -149,14 +150,14 @@ const OFFICIAL_CATALOG_MODELS: OfficialModelData[] = [
       "Dual-axle steel chassis, 4 leveling jacks, and 6 awning windows"
     ],
     dimensions: "8.00 × 2.50 × 3.42m",
-    capacityEs: "1 a 7 personas",
-    capacityEn: "1 to 7 people",
+    capacityEs: "9 personas",
+    capacityEn: "9 people",
     weightEs: "1,800 kg",
     weightEn: "1,800 kg",
     loadEs: "3,000 kg",
     loadEn: "3,000 kg",
     pdfUrl: "/fichas-tecnicas/CM-8M.pdf",
-    image: "/images/models/cm8m.png?v=2027"
+    image: "/images/models/cm8m-thumb.webp?v=2027"
   },
   {
     slug: "cmdbc6m",
@@ -191,12 +192,12 @@ const OFFICIAL_CATALOG_MODELS: OfficialModelData[] = [
     loadEs: "1,500 kg",
     loadEn: "1,500 kg",
     pdfUrl: "/fichas-tecnicas/CMDBC-6M.pdf",
-    image: "/images/models/cmdbc6m.png?v=20261014c"
+    image: "/images/models/cmdbc6m.webp?v=20261014c"
   },
   {
     slug: "cml6x16",
     modelCode: "CML-6X16",
-    badgeEs: "LETRINA",
+    badgeEs: "SANITARIO",
     badgeEn: "RESTROOM TRAILER",
     titleEs: "Remolque Sanitario CML-6X16",
     titleEn: "CML-6X16 Restroom Trailer",
@@ -226,15 +227,15 @@ const OFFICIAL_CATALOG_MODELS: OfficialModelData[] = [
     loadEs: "N/A",
     loadEn: "N/A",
     pdfUrl: "/fichas-tecnicas/CML-6X16.pdf",
-    image: "/images/models/cml6x16.png?v=20261014c"
+    image: "/images/models/cml6x16.webp?v=20261014c"
   },
   {
     slug: "cm10m",
     modelCode: "CM-10M",
     badgeEs: "OFICINA",
     badgeEn: "COMMAND OFFICE",
-    titleEs: "Oficina Móvil Ejecutiva CM-10M",
-    titleEn: "CM-10M Executive Office",
+    titleEs: "Oficina móvil de 10 metros | CM-10M",
+    titleEn: "10-Meter Mobile Office | CM-10M",
     queEsEs: "Macro-oficina móvil de 10 metros para dirección de obra, coordinación técnica y sala de juntas.",
     queEsEn: "10-meter executive mobile office engineered for project direction, engineering meetings, and conference room.",
     operacionEs: "Dirección de obra, juntas técnicas multidisciplinarias, gerencia de proyecto y atención a clientes corporativos.",
@@ -253,17 +254,25 @@ const OFFICIAL_CATALOG_MODELS: OfficialModelData[] = [
       "Factory-installed minisplit air conditioning system",
       "Dual-axle heavy-duty steel chassis with 4 leveling jacks"
     ],
-    dimensions: "10.00 × 2.50 × 3.42m",
-    capacityEs: "10 personas",
-    capacityEn: "10 people",
+    dimensions: "10.00 × 2.40 × 3.52m",
+    capacityEs: "11 personas",
+    capacityEn: "11 people",
     weightEs: "2,200 kg",
     weightEn: "2,200 kg",
     loadEs: "3,500 kg",
     loadEn: "3,500 kg",
     pdfUrl: "/fichas-tecnicas/CM-10M.pdf",
-    image: "/images/models/cm10m.png?v=2027"
+    image: "/images/models/cm10m-thumb.webp?v=2027"
   }
 ];
+
+function toThumbUrl(url: string): string {
+  if (!url) return url;
+  if (url.includes("-thumb.") || url.includes("-mobile.") || url.includes("-720w.")) {
+    return url;
+  }
+  return url.replace(/(\.webp)(\?.*)?$/, "-thumb$1$2");
+}
 
 export default function ModelsCatalog({ products, categories }: ModelsCatalogProps) {
   const { t, language } = useLanguage();
@@ -293,7 +302,8 @@ export default function ModelsCatalog({ products, categories }: ModelsCatalogPro
   });
 
   return (
-    <section id="modelos" className="py-24 sm:py-32 bg-white text-[#1d1d1f] scroll-mt-24">
+    <section id="modelos" className="relative py-24 sm:py-32 bg-white text-[#1d1d1f] scroll-mt-24">
+      <span id="catalogo" className="absolute -top-24 pointer-events-none" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Curated Section Header: Top 6 Modelos Más Vendidos */}
         <FadeIn direction="up">
@@ -321,7 +331,9 @@ export default function ModelsCatalog({ products, categories }: ModelsCatalogPro
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
           {OFFICIAL_CATALOG_MODELS.map((model, idx) => {
             const media = getModelMedia(model.slug);
-            const imgSrc = (media?.images && media.images.length > 0 ? media.images[0] : model.image);
+            const rawImg = (media?.images && media.images.length > 0 ? media.images[0] : model.image);
+            const imgSrc = rawImg.replace(/\.png(\?.*)?$/, ".webp$1");
+            const thumbSrc = toThumbUrl(imgSrc);
             const badge = language === "en" ? model.badgeEn : model.badgeEs;
             const operacion = language === "en" ? model.operacionEn : model.operacionEs;
             const configuracion = language === "en" ? model.configuracionEn : model.configuracionEs;
@@ -366,10 +378,12 @@ export default function ModelsCatalog({ products, categories }: ModelsCatalogPro
                       className="block relative w-full h-44 sm:h-48 mb-4 overflow-hidden rounded-2xl bg-white/80 border border-black/[0.04] p-2 group/img"
                     >
                       <Image
-                        src={imgSrc}
+                        src={thumbSrc}
                         alt={model.modelCode}
                         fill
-                        sizes="(max-width: 1024px) 100vw, 400px"
+                        loading="lazy"
+                        decoding="async"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 25vw, 200px"
                         className="object-contain p-2 transform group-hover/img:scale-105 transition-transform duration-500 filter drop-shadow-[0_12px_20px_rgba(0,0,0,0.08)]"
                       />
                     </Link>
@@ -468,14 +482,14 @@ export default function ModelsCatalog({ products, categories }: ModelsCatalogPro
                     <Link
                       href={`/modelos/${model.slug}`}
                       className="w-full py-2.5 px-4 rounded-full text-xs font-semibold text-black bg-white hover:bg-black hover:text-white transition-all shadow-xs border border-black/10 flex items-center justify-center gap-1.5 group/details cursor-pointer"
-                      title={t("Ver ficha detallada", "View full model details")}
+                      title={t("Ver modelo", "View Model")}
                     >
-                      <span>{t("Ver Detalles", "View Details")}</span>
+                      <span>{t("Ver modelo", "View Model")}</span>
                       <ChevronRight className="w-3.5 h-3.5 text-[#86868b] group-hover/details:text-white transition-colors" />
                     </Link>
 
                     <a
-                      href={`https://wa.me/525529640104?text=${encodeURIComponent(
+                      href={`${CONTACT_INFO.ventas.waLink}?text=${encodeURIComponent(
                         language === "en"
                           ? `Hello, I would like to request a formal quote for model ${model.modelCode}`
                           : `Hola, deseo solicitar una cotización formal para el modelo ${model.modelCode}`
@@ -486,7 +500,7 @@ export default function ModelsCatalog({ products, categories }: ModelsCatalogPro
                       className="w-full py-2.5 px-4 rounded-full bg-capelton-green hover:bg-capelton-darkgreen text-white text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-2"
                     >
                       <MessageCircle className="w-4 h-4 fill-white" />
-                      <span>{t("Cotizar por WhatsApp", "Quote via WhatsApp")}</span>
+                      <span>{t("Cotizar este modelo", "Quote This Model")}</span>
                     </a>
                   </div>
                 </div>
@@ -507,8 +521,8 @@ export default function ModelsCatalog({ products, categories }: ModelsCatalogPro
                   <SlidersHorizontal className="w-3.5 h-3.5" />
                   <span>
                     {t(
-                      `Explorar el catálogo completo (${products.length} modelos)`,
-                      `Explore full catalog (${products.length} models)`
+                      `Explorar el catálogo completo (${products.length} configuraciones)`,
+                      `Explore full catalog (${products.length} configurations)`
                     )}
                   </span>
                   <ChevronRight className="w-3.5 h-3.5" />

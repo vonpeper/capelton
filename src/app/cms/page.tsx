@@ -37,6 +37,7 @@ import {
   ArrowUp,
   ArrowDown,
   Activity,
+  TrendingUp,
 } from "lucide-react";
 import productsData from "@/data/products.json";
 import initialCmsData from "@/data/cms-content.json";
@@ -50,6 +51,7 @@ import {
 import AdminLogin from "@/components/AdminLogin";
 import PasswordChangeModal from "@/components/PasswordChangeModal";
 import GoogleIntegrationSection from "@/components/GoogleIntegrationSection";
+import GoogleAdsKpiSection from "@/components/cms/google-ads/GoogleAdsKpiSection";
 import {
   CMSMasterData,
   HeroContent,
@@ -199,6 +201,7 @@ export default function CMSDashboardPage() {
     | "about"
     | "contact"
     | "google"
+    | "gads"
   >("hero");
 
   // Notifications
@@ -227,6 +230,7 @@ export default function CMSDashboardPage() {
           "about",
           "contact",
           "google",
+          "gads",
         ].includes(requestedTab)
       ) {
         setActiveTab(requestedTab as any);
@@ -496,6 +500,7 @@ export default function CMSDashboardPage() {
           {[
             { id: "hero", label: "Hero Principal", icon: <Sparkles className="w-4 h-4 text-capelton-green" /> },
             { id: "google", label: "Google Suite & GTM", badge: "Live", icon: <Activity className="w-4 h-4 text-emerald-400" /> },
+            { id: "gads", label: "Google Ads KPIs", icon: <TrendingUp className="w-4 h-4 text-purple-400" /> },
             { id: "models", label: "Modelos y Renders 3D", badge: "30", icon: <Box className="w-4 h-4 text-cyan-400" /> },
             { id: "fichas", label: "Fichas Técnicas (ES / EN)", badge: "Matriz", icon: <FileText className="w-4 h-4 text-rose-400" /> },
             { id: "reels", label: "Videos / Reels Instagram", icon: <Video className="w-4 h-4 text-pink-400" /> },
@@ -638,6 +643,9 @@ export default function CMSDashboardPage() {
 
           {/* TAB 10: GOOGLE SUITE & GTM */}
           {activeTab === "google" && <GoogleIntegrationSection />}
+
+          {/* TAB 11: GOOGLE ADS KPIs (solo lectura) */}
+          {activeTab === "gads" && <GoogleAdsKpiSection showToast={showToast} />}
         </main>
       </div>
 

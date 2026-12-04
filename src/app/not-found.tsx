@@ -83,7 +83,7 @@ export default function NotFound() {
             <span>Ir a la página principal</span>
           </Link>
           <a
-            href="tel:5529640104"
+            href="tel:+525529640104"
             className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-white border border-neutral-200 text-neutral-700 hover:text-black hover:border-neutral-400 transition-colors inline-flex items-center gap-2"
           >
             <Phone className="w-4 h-4 text-capelton-green" />

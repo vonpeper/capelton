@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import NosotrosContent from "@/components/NosotrosContent";
+import GoogleTagMexico from "@/components/GoogleTagMexico";
 
 export const metadata: Metadata = {
   title: "Nosotros | Capelton México - Ingeniería y Manufactura en Espacios Móviles",
@@ -55,6 +56,7 @@ export default function NosotrosPage() {
 
   return (
     <>
+      <GoogleTagMexico />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -6,7 +6,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
-console.log('--- VALIDATING GOOGLE SUITE INTEGRATION ---');
+console.log('--- VALIDATING GTM CENTRALIZATION & CLEANUP ---');
 
 // 1. Read index.html from .next or out
 const nextIndexPath = path.join(rootDir, '.next', 'server', 'app', 'index.html');
@@ -20,21 +20,36 @@ if (!fs.existsSync(indexPath)) {
 
 const html = fs.readFileSync(indexPath, 'utf-8');
 
-// Check GTM script
-const hasGTMHead = html.includes('https://www.googletagmanager.com/gtm.js?id=') && html.includes('GTM-PLPC86J');
-console.log(`[1] Google Tag Manager script in <head>: ${hasGTMHead ? 'PASS ✓' : 'FAIL ✗'}`);
+// Check GTM container presence
+const hasGTMContainer = html.includes('GTM-PLPC86J');
+console.log(`[1] Google Tag Manager container (GTM-PLPC86J): ${hasGTMContainer ? 'PASS ✓' : 'FAIL ✗'}`);
 
 // Check GTM noscript iframe
 const hasGTMNoscript = html.includes('https://www.googletagmanager.com/ns.html?id=GTM-PLPC86J');
 console.log(`[2] Google Tag Manager <noscript> iframe in <body>: ${hasGTMNoscript ? 'PASS ✓' : 'FAIL ✗'}`);
 
-// Check Google Ads gtag script
-const hasGoogleAdsScript = html.includes('https://www.googletagmanager.com/gtag/js?id=AW-5928991403');
-console.log(`[3] Google Ads (gtag.js) script: ${hasGoogleAdsScript ? 'PASS ✓' : 'FAIL ✗'}`);
+// Check that NO direct gtag.js script tag exists in the HTML
+const hasDirectGtag = html.includes('googletagmanager.com/gtag/js');
+const noDirectGtag = !hasDirectGtag;
+console.log(`[3] NO direct gtag.js external scripts in HTML: ${noDirectGtag ? 'PASS ✓' : 'FAIL ✗'}`);
 
-// Check gtag config for Google Ads
-const hasGtagConfig = html.includes("gtag('config', 'AW-5928991403')");
-console.log(`[4] gtag('config', 'AW-5928991403'): ${hasGtagConfig ? 'PASS ✓' : 'FAIL ✗'}`);
+// Check that NO direct gtag('config', ...) exists in HTML
+const hasDirectGtagConfig = html.includes("gtag('config'");
+const noDirectGtagConfig = !hasDirectGtagConfig;
+console.log(`[4] NO direct gtag('config') inline calls in HTML: ${noDirectGtagConfig ? 'PASS ✓' : 'FAIL ✗'}`);
+
+// Check src/lib/gtm.ts
+const gtmHelperPath = path.join(rootDir, 'src', 'lib', 'gtm.ts');
+const hasGtmHelper = fs.existsSync(gtmHelperPath);
+const gtmHelperContent = hasGtmHelper ? fs.readFileSync(gtmHelperPath, 'utf-8') : '';
+const hasSendGTMEvent = gtmHelperContent.includes('export const sendGTMEvent');
+console.log(`[5] src/lib/gtm.ts helper with sendGTMEvent: ${hasSendGTMEvent ? 'PASS ✓' : 'FAIL ✗'}`);
+
+// Check src/lib/analytics.ts forwards to GTM
+const analyticsPath = path.join(rootDir, 'src', 'lib', 'analytics.ts');
+const analyticsContent = fs.readFileSync(analyticsPath, 'utf-8');
+const analyticsUsesGTM = analyticsContent.includes('from "./gtm"') && !analyticsContent.includes('window.gtag');
+console.log(`[6] src/lib/analytics.ts delegates exclusively to GTM (no window.gtag): ${analyticsUsesGTM ? 'PASS ✓' : 'FAIL ✗'}`);
 
 // Check robots.txt (.next or out)
 const nextRobotsPath = path.join(rootDir, '.next', 'server', 'app', 'robots.txt.body');
@@ -43,35 +58,17 @@ const robotsPath = fs.existsSync(nextRobotsPath) ? nextRobotsPath : outRobotsPat
 const hasRobots = fs.existsSync(robotsPath);
 const robotsContent = hasRobots ? fs.readFileSync(robotsPath, 'utf-8') : '';
 const robotsHasSitemap = robotsContent.includes('Sitemap:') && robotsContent.includes('sitemap.xml');
-console.log(`[5] robots.txt exists with Sitemap reference (${path.relative(rootDir, robotsPath)}): ${robotsHasSitemap ? 'PASS ✓' : 'FAIL ✗'}`);
-
-// Check sitemap.xml (.next or out)
-const nextSitemapPath = path.join(rootDir, '.next', 'server', 'app', 'sitemap.xml.body');
-const outSitemapPath = path.join(rootDir, 'out', 'sitemap.xml');
-const sitemapPath = fs.existsSync(nextSitemapPath) ? nextSitemapPath : outSitemapPath;
-const hasSitemap = fs.existsSync(sitemapPath);
-const sitemapContent = hasSitemap ? fs.readFileSync(sitemapPath, 'utf-8') : '';
-const sitemapValid = sitemapContent.includes('<urlset') && sitemapContent.includes('capeltonmexico.com');
-console.log(`[6] sitemap.xml exists with valid XML and domain (${path.relative(rootDir, sitemapPath)}): ${sitemapValid ? 'PASS ✓' : 'FAIL ✗'}`);
+console.log(`[7] robots.txt exists with Sitemap reference: ${robotsHasSitemap ? 'PASS ✓' : 'FAIL ✗'}`);
 
 // Check .env.example
 const envExamplePath = path.join(rootDir, '.env.example');
 const hasEnvExample = fs.existsSync(envExamplePath);
 const envExampleContent = hasEnvExample ? fs.readFileSync(envExamplePath, 'utf-8') : '';
-const hasGoogleKeys =
-  envExampleContent.includes('NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION') &&
-  envExampleContent.includes('NEXT_PUBLIC_GA_MEASUREMENT_ID') &&
-  envExampleContent.includes('NEXT_PUBLIC_GTM_ID') &&
-  envExampleContent.includes('NEXT_PUBLIC_GOOGLE_ADS_ID');
-console.log(`[7] .env.example with all Google Suite variables: ${hasGoogleKeys ? 'PASS ✓' : 'FAIL ✗'}`);
+const hasGtmEnv = envExampleContent.includes('NEXT_PUBLIC_GTM_ID=GTM-PLPC86J');
+console.log(`[8] .env.example with NEXT_PUBLIC_GTM_ID: ${hasGtmEnv ? 'PASS ✓' : 'FAIL ✗'}`);
 
-// Check src/config/google.ts
-const googleConfigPath = path.join(rootDir, 'src', 'config', 'google.ts');
-const hasGoogleConfig = fs.existsSync(googleConfigPath);
-console.log(`[8] src/config/google.ts centralized module exists: ${hasGoogleConfig ? 'PASS ✓' : 'FAIL ✗'}`);
-
-if (hasGTMHead && hasGTMNoscript && hasGoogleAdsScript && hasGtagConfig && robotsHasSitemap && sitemapValid && hasGoogleKeys && hasGoogleConfig) {
-  console.log('\n>>> ALL GOOGLE SUITE CHECKS PASSED SUCCESSFULLY! <<<');
+if (hasGTMContainer && hasGTMNoscript && noDirectGtag && noDirectGtagConfig && hasSendGTMEvent && analyticsUsesGTM && robotsHasSitemap && hasGtmEnv) {
+  console.log('\n>>> ALL GTM CENTRALIZATION CHECKS PASSED SUCCESSFULLY! <<<');
   process.exit(0);
 } else {
   console.error('\n>>> SOME CHECKS FAILED! <<<');

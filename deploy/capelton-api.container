@@ -1,0 +1,39 @@
+[Unit]
+Description=capelton-api — Next.js standalone para /api/rfq, /api/meetings, /api/google-ads/* y /api/cms/auth/login (detrás del Nginx `capelton`)
+After=network-online.target
+Wants=network-online.target
+
+# Instalación (root): copiar a /etc/containers/systemd/capelton-api.container,
+# crear /opt/stacks/capelton/api.env (ver deploy/capelton-api.env.example),
+# crear /opt/stacks/capelton/data (chown 1001:1001) y:
+#   systemctl daemon-reload && systemctl enable --now capelton-api
+# Guía completa: docs/google-ads-setup.md › "Despliegue en producción (opción B)".
+
+[Container]
+ContainerName=capelton-api
+Image=ghcr.io/vonpeper/capelton:latest
+Pull=newer
+AutoUpdate=registry
+# Misma red que el Nginx `capelton`: lo alcanza como http://capelton-api:3000
+Network=prosuite.network
+EnvironmentFile=/opt/stacks/capelton/api.env
+Volume=/opt/stacks/capelton/data:/opt/stacks/capelton/data:Z
+
+HealthCmd=node -e "require('http').get('http://127.0.0.1:3000/', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)}).on('error', () => process.exit(1))"
+HealthInterval=30s
+HealthTimeout=5s
+HealthStartPeriod=30s
+HealthRetries=3
+
+PodmanArgs=--memory=512m --memory-swap=512m --cpus=0.5
+
+# NO se publica en Traefik: solo Nginx le habla por la red interna.
+Label=traefik.enable=false
+Label=org.prosuite.stack=capelton
+
+[Service]
+Restart=always
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target default.target

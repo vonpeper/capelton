@@ -30,7 +30,7 @@ const ANATOMY_FEATURES: AnatomyDetail[] = [
   {
     id: "doors",
     title: "Aluminum Entry Door & Commercial Windows",
-    tag: "Certified Spec Sheet Fenestration",
+    tag: "Published Spec Sheet Fenestration",
     description: "1 aluminum entry door across all standard units, paired with 2 aluminum awning windows on mobile offices and 3 aluminum sliding windows on the 8×8 ft booth.",
     spec: "Aluminum entry door + awning / sliding windows",
   },

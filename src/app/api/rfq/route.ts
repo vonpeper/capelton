@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { sendUsEmail, getUsSmtpConfig } from "@/lib/us-mailer";
+import { generateProjectReferenceId } from "@/lib/us-meetings-store";
 
 export interface RFQPayload {
   companyName: string;
@@ -60,9 +61,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const dateStr = new Date().toISOString().slice(0, 7).replace("-", "");
-    const randomHex = Math.floor(1000 + Math.random() * 9000);
-    const quoteId = `CAP-US-${dateStr}-${randomHex}`;
+    const referenceId = generateProjectReferenceId();
     const notesText = (body.notes || body.projectScope || "").trim();
     const smtp = getUsSmtpConfig();
 
@@ -76,16 +75,17 @@ export async function POST(request: Request) {
       attr.gclid ? `GCLID: ${attr.gclid}` : "",
     ].filter(Boolean);
 
-    // 1. Send lead notification to sales@capelton.us
+    // 1. Send lead notification to Paulina (PAULINA_EMAIL) with backup copy to sales@capelton.us (SALES_EMAIL)
     const internalText = [
-      `New Capelton US Email RFQ (${quoteId})`,
+      `New Capelton US Email RFQ (${referenceId})`,
       "======================================",
+      `Project Reference Number: ${referenceId}`,
       `Preferred Follow-Up: Email`,
       `Contact Name: ${body.contactName}`,
       `Company: ${body.companyName}`,
       `Email: ${body.businessEmail}`,
       body.phone ? `Client Phone (optional): ${body.phone}` : "",
-      `Delivery ZIP / City: ${body.jobSiteZip}`,
+      `Delivery Location: ${body.jobSiteZip}`,
       `Solution of Interest: ${body.selectedModel}`,
       `Notes: ${notesText || "N/A"}`,
       ...(attributionLines.length ? ["", "Campaign Attribution:", ...attributionLines] : []),
@@ -96,7 +96,7 @@ export async function POST(request: Request) {
     const internalHtml = `
       <div style="font-family:Arial,sans-serif;max-width:600px;color:#1d1d1f;">
         <h2 style="color:#00b140;margin-bottom:4px;">New Capelton US Quote Request</h2>
-        <p style="margin-top:0;color:#6e6e73;font-size:13px;">Reference ID: <strong>${escapeHtml(quoteId)}</strong> · Channel: <strong>Email</strong></p>
+        <p style="margin-top:0;color:#6e6e73;font-size:13px;">Project Reference Number: <strong>${escapeHtml(referenceId)}</strong> · Channel: <strong>Email</strong></p>
         <table style="width:100%;border-collapse:collapse;font-size:14px;margin:16px 0;">
           <tr><td style="padding:8px;border-bottom:1px solid #eee;color:#6e6e73;">Contact Name</td><td style="padding:8px;border-bottom:1px solid #eee;"><strong>${escapeHtml(body.contactName)}</strong></td></tr>
           <tr><td style="padding:8px;border-bottom:1px solid #eee;color:#6e6e73;">Company</td><td style="padding:8px;border-bottom:1px solid #eee;"><strong>${escapeHtml(body.companyName)}</strong></td></tr>
@@ -110,23 +110,31 @@ export async function POST(request: Request) {
       </div>
     `;
 
+    const ccBackup =
+      smtp.salesEmail.toLowerCase() !== smtp.paulinaEmail.toLowerCase()
+        ? [smtp.salesEmail]
+        : undefined;
+
     const internalMail = await sendUsEmail({
-      to: smtp.user,
+      to: smtp.paulinaEmail,
+      cc: ccBackup,
       replyTo: body.businessEmail.trim(),
-      subject: `[Capelton US RFQ] ${body.selectedModel} — ${body.companyName} (${quoteId})`,
+      subject: `[Capelton US RFQ · ${referenceId}] ${body.selectedModel} — ${body.companyName}`,
       text: internalText,
       html: internalHtml,
     });
 
-    // 2. Send auto-confirmation to client from sales@capelton.us
+    // 2. Send auto-confirmation to prospect from sales@capelton.us
     const clientText = [
       `Hello ${body.contactName},`,
       "",
       EXACT_CONFIRMATION_MESSAGE,
       "",
-      `Reference ID: ${quoteId}`,
+      `Project Reference Number: ${referenceId}`,
       `Solution of Interest: ${body.selectedModel}`,
       `Delivery Location: ${body.jobSiteZip}`,
+      "",
+      "Please reference this number in any follow-up email with our team.",
       "",
       "Best regards,",
       "CAPELTON LLC",
@@ -139,7 +147,7 @@ export async function POST(request: Request) {
         <p>Hello ${escapeHtml(body.contactName)},</p>
         <p>${EXACT_CONFIRMATION_MESSAGE}</p>
         <div style="background:#f5f5f7;padding:16px;border-radius:12px;font-size:14px;margin:20px 0;">
-          <p style="margin:4px 0;"><strong>Reference ID:</strong> ${escapeHtml(quoteId)}</p>
+          <p style="margin:4px 0;"><strong>Project Reference Number:</strong> ${escapeHtml(referenceId)}</p>
           <p style="margin:4px 0;"><strong>Solution of Interest:</strong> ${escapeHtml(body.selectedModel)}</p>
           <p style="margin:4px 0;"><strong>Delivery Location:</strong> ${escapeHtml(body.jobSiteZip)}</p>
         </div>
@@ -149,8 +157,8 @@ export async function POST(request: Request) {
 
     await sendUsEmail({
       to: body.businessEmail.trim(),
-      replyTo: smtp.user,
-      subject: `Capelton US — Quote Request Confirmation (${quoteId})`,
+      replyTo: smtp.salesEmail,
+      subject: `Capelton US — Quote Request Confirmation (${referenceId})`,
       text: clientText,
       html: clientHtml,
     });
@@ -158,7 +166,8 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         success: true,
-        quoteId,
+        referenceId,
+        quoteId: referenceId,
         deliveryMode: internalMail.mode,
         message: EXACT_CONFIRMATION_MESSAGE,
       },

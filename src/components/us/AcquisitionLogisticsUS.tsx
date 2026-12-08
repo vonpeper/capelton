@@ -129,7 +129,7 @@ export default function AcquisitionLogisticsUS({ onSelectOptionForQuote }: Acqui
               <button
                 type="button"
                 onClick={() => {
-                  onSelectOptionForQuote("Custom Project / Other");
+                  onSelectOptionForQuote("Custom Builds / Custom Design");
                   const el = document.getElementById("rfq");
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }}

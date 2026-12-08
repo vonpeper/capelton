@@ -4,9 +4,9 @@ import HowWeBuildUS from "@/components/us/HowWeBuildUS";
 import GoogleTagUS from "@/components/us/GoogleTagUS";
 
 export const metadata: Metadata = {
-  title: "How We Build | Capelton US - Technical Architecture & Certified Specs",
+  title: "How We Build | Capelton US - Technical Architecture & Specifications",
   description:
-    "Review the published engineering architecture of Capelton mobile offices and portable booths: reinforced steel chassis, 3\" insulated steel panels, SPC flooring, and certified US spec sheets.",
+    "Review the published build architecture of Capelton mobile offices and portable booths: steel structural framing, 3\" pre-painted steel wall panels, SPC flooring, and US product specification sheets.",
   alternates: {
     canonical: "https://capelton.us/how-we-build",
   },

@@ -297,31 +297,35 @@ export function getUsAttributionParams(): UsAttributionParams {
 export interface UsEmailRfqConversionPayload {
   model_selected: string;
   delivery_region: string;
+  reference_id?: string;
   quote_id?: string;
 }
 
 export interface UsVideoMeetingConversionPayload {
   model_selected: string;
   delivery_region: string;
+  reference_id?: string;
   booking_id?: string;
   meeting_date_ct?: string;
 }
 
 /**
- * Fires strictly PII-free conversion event when a US RFQ is submitted via Email.
+ * Fires strictly PII-free conversion event when a US RFQ is confirmed via Email.
  */
 export function trackUsRfqEmailSubmitted(payload: UsEmailRfqConversionPayload) {
   if (typeof window === "undefined") return;
 
   const dataLayer = ((window as any).dataLayer = (window as any).dataLayer || []);
   const attribution = getUsAttributionParams();
+  const refId = payload.reference_id || payload.quote_id || "";
 
   const safePayload = {
     market: "US",
     channel: "email",
     model_selected: payload.model_selected,
     delivery_region: payload.delivery_region,
-    quote_id: payload.quote_id || "",
+    reference_id: refId,
+    quote_id: refId,
     ...attribution,
   };
 
@@ -346,20 +350,22 @@ export function trackUsRfqEmailSubmitted(payload: UsEmailRfqConversionPayload) {
 }
 
 /**
- * Fires strictly PII-free conversion event when a US Video Meeting is booked.
+ * Fires strictly PII-free conversion event ONLY when a US Video Meeting reservation is confirmed.
  */
 export function trackUsVideoMeetingBooked(payload: UsVideoMeetingConversionPayload) {
   if (typeof window === "undefined") return;
 
   const dataLayer = ((window as any).dataLayer = (window as any).dataLayer || []);
   const attribution = getUsAttributionParams();
+  const refId = payload.reference_id || payload.booking_id || "";
 
   const safePayload = {
     market: "US",
     channel: "video_meeting",
     model_selected: payload.model_selected,
     delivery_region: payload.delivery_region,
-    booking_id: payload.booking_id || "",
+    reference_id: refId,
+    booking_id: refId,
     meeting_date_ct: payload.meeting_date_ct || "",
     ...attribution,
   };

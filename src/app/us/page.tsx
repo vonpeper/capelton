@@ -6,6 +6,7 @@ import { ArrowRight, Building2 } from "lucide-react";
 import NavbarUS from "@/components/us/NavbarUS";
 import HeroUS from "@/components/us/HeroUS";
 import ModelsCatalogUS from "@/components/us/ModelsCatalogUS";
+import CustomBuildsHomeSectionUS from "@/components/us/CustomBuildsHomeSectionUS";
 import ClientsUS from "@/components/us/ClientsUS";
 import ModelComparatorUS from "@/components/us/ModelComparatorUS";
 import AcquisitionLogisticsUS from "@/components/us/AcquisitionLogisticsUS";
@@ -35,19 +36,22 @@ export default function USLandingPage() {
       {/* 2. Hero Section */}
       <HeroUS />
 
-      {/* 3. Product Catalog & Custom Builds */}
+      {/* 3. Product Catalog (Standardized Solutions) */}
       <ModelsCatalogUS onSelectModelForQuote={handleSelectModel} />
 
-      {/* 4. Manufacturing Track Record (Mexico Portfolio) */}
+      {/* 4. Prominent Custom Builds / Custom Design Showcase */}
+      <CustomBuildsHomeSectionUS onSelectCustomProject={handleSelectModel} />
+
+      {/* 5. Manufacturing Track Record (Mexico Portfolio) */}
       <ClientsUS />
 
-      {/* 5. Technical Model Comparator Side-by-Side (Certified PDF Specs) */}
+      {/* 6. Technical Model Comparator Side-by-Side (Published PDF Specs) */}
       <ModelComparatorUS onSelectModelForQuote={handleSelectModel} />
 
-      {/* 6. Direct Purchase, Custom Builds & Texas Logistics */}
+      {/* 7. Direct Purchase, Custom Builds & Texas Logistics */}
       <AcquisitionLogisticsUS onSelectOptionForQuote={handleSelectModel} />
 
-      {/* 7. Brief About Intro linking to /about */}
+      {/* 8. Brief About Intro linking to /about */}
       <section className="py-14 sm:py-20 bg-[#fafafa] text-[#1d1d1f] border-t border-black/[0.05]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up">
@@ -76,10 +80,10 @@ export default function USLandingPage() {
         </div>
       </section>
 
-      {/* 8. Dual-Channel Interactive RFQ Form (Email or Video Meeting) */}
+      {/* 9. Dual-Channel Interactive RFQ Form (Email or Video Meeting) */}
       <RFQForm selectedModelCode={selectedModelForQuote} onModelChange={setSelectedModelForQuote} />
 
-      {/* 9. Dedicated US Corporate Footer */}
+      {/* 10. Dedicated US Corporate Footer */}
       <FooterUS />
     </div>
   );

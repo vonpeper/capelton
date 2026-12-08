@@ -475,142 +475,171 @@ export default function ModelDetailUS({ model, relatedModels }: ModelDetailUSPro
           </p>
         </div>
 
-        {/* Standard Equipment vs. Optional Equipment */}
-        <div className="mb-16 sm:mb-20">
-          <div className="mb-8">
-            <span className="text-xs uppercase font-bold tracking-widest text-capelton-green block mb-1">
-              EQUIPMENT &amp; SPECIFICATIONS
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#1d1d1f] tracking-tight">
-              Standard Equipment &amp; Additional Options
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div className="bg-[#fafafa] rounded-3xl p-6 sm:p-8 border border-black/[0.08] shadow-xs">
-              <div className="flex items-center justify-between mb-4 pb-3 border-b border-black/[0.06]">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-capelton-green/10 flex items-center justify-center text-capelton-green">
-                    <ShieldCheck className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-lg font-bold text-neutral-900">
-                    Standard Equipment
-                  </h3>
-                </div>
-                <span className="text-[10px] uppercase font-bold tracking-wider text-capelton-green bg-capelton-green/10 px-2.5 py-0.5 rounded-full">
-                  Included
+        {/* Standard Equipment vs. Optional Equipment OR In-Development Notice */}
+        {model.isDevelopment ? (
+          <div className="mb-16 sm:mb-20 rounded-3xl p-6 sm:p-10 bg-amber-50/70 border border-amber-200/80">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="space-y-2 max-w-2xl">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300/60">
+                  <Clock className="w-3.5 h-3.5 text-amber-700" />
+                  <span>Currently in Development - Inquire About Availability</span>
                 </span>
-              </div>
-              <p className="text-xs text-neutral-500 mb-5 leading-relaxed">
-                Standard factory components specified in our official US product sheets:
-              </p>
-
-              <div className="space-y-3">
-                {model.standardEquipment.map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-2.5 text-xs text-neutral-800">
-                    <CheckCircle2 className="w-4 h-4 text-capelton-green shrink-0 mt-0.5" />
-                    <span className="leading-snug">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="bg-[#fafafa] rounded-3xl p-6 sm:p-8 border border-black/[0.08] shadow-xs">
-              <div className="flex items-center justify-between mb-4 pb-3 border-b border-black/[0.06]">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-black/5 flex items-center justify-center text-neutral-700">
-                    <PlusCircle className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-lg font-bold text-neutral-900">
-                    Optional Equipment
-                  </h3>
-                </div>
-                <span className="text-[10px] uppercase font-bold tracking-wider text-neutral-600 bg-black/5 px-2.5 py-0.5 rounded-full">
-                  Upon Request
-                </span>
-              </div>
-              <p className="text-xs text-neutral-500 mb-5 leading-relaxed">
-                Additional equipment options available to tailor the unit to your operation:
-              </p>
-
-              <div className="space-y-3">
-                {model.optionalEquipment.map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-2.5 text-xs text-neutral-800">
-                    <PlusCircle className="w-4 h-4 text-neutral-500 shrink-0 mt-0.5" />
-                    <span className="leading-snug">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Technical Specifications Accordion Table */}
-        <div className="mb-16 sm:mb-20">
-          <div className="bg-[#fafafa] border border-black/[0.06] rounded-2xl sm:rounded-3xl overflow-hidden transition-all duration-200">
-            <button
-              type="button"
-              onClick={() => setTechSpecsOpen((prev) => !prev)}
-              className="w-full p-6 sm:p-8 flex items-center justify-between text-left hover:bg-black/[0.015] transition-colors cursor-pointer select-none group"
-              aria-expanded={techSpecsOpen}
-            >
-              <div className="pr-4">
-                <span className="text-xs uppercase font-bold tracking-widest text-capelton-green block mb-1">
-                  TECHNICAL DATA SHEET
-                </span>
-                <h2 className="text-xl sm:text-2xl font-bold text-[#1d1d1f] tracking-tight">
-                  Technical Specifications
+                <h2 className="text-xl sm:text-2xl font-bold text-[#1d1d1f]">
+                  Preliminary Concept — Final US Specifications Pending Release
                 </h2>
-                <p className="text-xs sm:text-sm text-neutral-500 mt-1">
-                  Verified directly against official Capelton US specification PDFs.
+                <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                  Final dimensions, interior plumbing/electrical layouts, equipment counts, and warranty documentation for the {model.title} are currently being finalized for the Texas and US market. No final specification sheet is published yet.
                 </p>
               </div>
-              <div className="w-10 h-10 rounded-full bg-black/5 group-hover:bg-black/10 flex items-center justify-center text-neutral-700 transition-colors shrink-0">
-                <ChevronDown
-                  className={`w-5 h-5 transition-transform duration-300 ${
-                    techSpecsOpen ? "rotate-180" : ""
-                  }`}
-                />
+              <button
+                type="button"
+                onClick={() => handleSelectModel(model.title)}
+                className="py-3 px-6 rounded-full text-xs font-bold text-white bg-black hover:bg-capelton-green transition-colors inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+              >
+                <span>Inquire About Availability</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            <div className="mb-16 sm:mb-20">
+              <div className="mb-8">
+                <span className="text-xs uppercase font-bold tracking-widest text-capelton-green block mb-1">
+                  EQUIPMENT &amp; SPECIFICATIONS
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#1d1d1f] tracking-tight">
+                  Standard Equipment &amp; Additional Options
+                </h2>
               </div>
-            </button>
 
-            <div
-              className={`grid transition-all duration-300 ease-in-out ${
-                techSpecsOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-              }`}
-            >
-              <div className="overflow-hidden">
-                <div className="p-6 sm:p-8 pt-2 sm:pt-2 border-t border-black/[0.06]">
-                  <div className="overflow-hidden rounded-2xl border border-black/[0.08] shadow-2xs">
-                    <table className="w-full text-left text-xs sm:text-sm">
-                      <thead className="bg-neutral-100/70 border-b border-black/[0.08] text-neutral-600 font-bold uppercase tracking-wider text-[11px]">
-                        <tr>
-                          <th scope="col" className="py-3 px-4 sm:px-6 w-1/3">Parameter</th>
-                          <th scope="col" className="py-3 px-4 sm:px-6 w-2/3">Specification</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-black/[0.05]">
-                        {model.techSpecs.map((spec, tIdx) => (
-                          <tr key={tIdx} className={tIdx % 2 === 0 ? "bg-white" : "bg-neutral-50/50"}>
-                            <td className="py-3 px-4 sm:px-6 font-semibold text-neutral-800">{spec.label}</td>
-                            <td className="py-3 px-4 sm:px-6 text-neutral-600 font-mono text-xs sm:text-sm">{spec.value}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div className="bg-[#fafafa] rounded-3xl p-6 sm:p-8 border border-black/[0.08] shadow-xs">
+                  <div className="flex items-center justify-between mb-4 pb-3 border-b border-black/[0.06]">
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 rounded-full bg-capelton-green/10 flex items-center justify-center text-capelton-green">
+                        <ShieldCheck className="w-4 h-4" />
+                      </div>
+                      <h3 className="text-lg font-bold text-neutral-900">
+                        Standard Equipment
+                      </h3>
+                    </div>
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-capelton-green bg-capelton-green/10 px-2.5 py-0.5 rounded-full">
+                      Included
+                    </span>
                   </div>
-
-                  <p className="text-[11px] text-neutral-500 italic mt-3">
-                    * {model.occupancyNote}
+                  <p className="text-xs text-neutral-500 mb-5 leading-relaxed">
+                    Standard factory components specified in our published US product sheets:
                   </p>
+
+                  <div className="space-y-3">
+                    {model.standardEquipment.map((item, idx) => (
+                      <div key={idx} className="flex items-start gap-2.5 text-xs text-neutral-800">
+                        <CheckCircle2 className="w-4 h-4 text-capelton-green shrink-0 mt-0.5" />
+                        <span className="leading-snug">{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="bg-[#fafafa] rounded-3xl p-6 sm:p-8 border border-black/[0.08] shadow-xs">
+                  <div className="flex items-center justify-between mb-4 pb-3 border-b border-black/[0.06]">
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 rounded-full bg-black/5 flex items-center justify-center text-neutral-700">
+                        <PlusCircle className="w-4 h-4" />
+                      </div>
+                      <h3 className="text-lg font-bold text-neutral-900">
+                        Optional Equipment
+                      </h3>
+                    </div>
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-neutral-600 bg-black/5 px-2.5 py-0.5 rounded-full">
+                      Upon Request
+                    </span>
+                  </div>
+                  <p className="text-xs text-neutral-500 mb-5 leading-relaxed">
+                    Additional equipment options available to tailor the unit to your operation:
+                  </p>
+
+                  <div className="space-y-3">
+                    {model.optionalEquipment.map((item, idx) => (
+                      <div key={idx} className="flex items-start gap-2.5 text-xs text-neutral-800">
+                        <PlusCircle className="w-4 h-4 text-neutral-500 shrink-0 mt-0.5" />
+                        <span className="leading-snug">{item}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
+
+            {/* Technical Specifications Accordion Table */}
+            <div className="mb-16 sm:mb-20">
+              <div className="bg-[#fafafa] border border-black/[0.06] rounded-2xl sm:rounded-3xl overflow-hidden transition-all duration-200">
+                <button
+                  type="button"
+                  onClick={() => setTechSpecsOpen((prev) => !prev)}
+                  className="w-full p-6 sm:p-8 flex items-center justify-between text-left hover:bg-black/[0.015] transition-colors cursor-pointer select-none group"
+                  aria-expanded={techSpecsOpen}
+                >
+                  <div className="pr-4">
+                    <span className="text-xs uppercase font-bold tracking-widest text-capelton-green block mb-1">
+                      TECHNICAL DATA SHEET
+                    </span>
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#1d1d1f] tracking-tight">
+                      Technical Specifications
+                    </h2>
+                    <p className="text-xs sm:text-sm text-neutral-500 mt-1">
+                      Matched directly to published Capelton US product specification PDFs.
+                    </p>
+                  </div>
+                  <div className="w-10 h-10 rounded-full bg-black/5 group-hover:bg-black/10 flex items-center justify-center text-neutral-700 transition-colors shrink-0">
+                    <ChevronDown
+                      className={`w-5 h-5 transition-transform duration-300 ${
+                        techSpecsOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </div>
+                </button>
+
+                <div
+                  className={`grid transition-all duration-300 ease-in-out ${
+                    techSpecsOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="p-6 sm:p-8 pt-2 sm:pt-2 border-t border-black/[0.06]">
+                      <div className="overflow-hidden rounded-2xl border border-black/[0.08] shadow-2xs">
+                        <table className="w-full text-left text-xs sm:text-sm">
+                          <thead className="bg-neutral-100/70 border-b border-black/[0.08] text-neutral-600 font-bold uppercase tracking-wider text-[11px]">
+                            <tr>
+                              <th scope="col" className="py-3 px-4 sm:px-6 w-1/3">Parameter</th>
+                              <th scope="col" className="py-3 px-4 sm:px-6 w-2/3">Specification</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-black/[0.05]">
+                            {model.techSpecs.map((spec, tIdx) => (
+                              <tr key={tIdx} className={tIdx % 2 === 0 ? "bg-white" : "bg-neutral-50/50"}>
+                                <td className="py-3 px-4 sm:px-6 font-semibold text-neutral-800">{spec.label}</td>
+                                <td className="py-3 px-4 sm:px-6 text-neutral-600 font-mono text-xs sm:text-sm">{spec.value}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <p className="text-[11px] text-neutral-500 italic mt-3">
+                        * {model.occupancyNote}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </>
+        )}
 
         {/* Full-Width Architectural Floor Plan Section */}
-        {selectedLayout && (
+        {selectedLayout && !model.isDevelopment && (
           <div className="mb-16 sm:mb-20 bg-[#0f141c] text-white rounded-3xl p-6 sm:p-10 relative overflow-hidden border border-white/10 shadow-xl">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 relative z-10">
               <div className="max-w-2xl">

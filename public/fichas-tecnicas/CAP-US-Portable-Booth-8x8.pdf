@@ -17,7 +17,7 @@ endobj
 <<
 /ArtBox [ 28.6554 28.3465 581.411 765.354 ]
 /BleedBox [ 0.0 0.0 609.449 793.701 ]
-/Contents 86 0 R
+/Contents 94 0 R
 /CropBox [ 0.0 0.0 609.449 793.701 ]
 /Group 7 0 R
 /LastModified (D\07220261006130952\05506\04700\047)
@@ -32,25 +32,33 @@ endobj
 >>
 /Font <<
 /F1 14 0 R
-/F1-0 82 0 R
-/F2 15 0 R
-/F2-0 83 0 R
-/TT0 16 0 R
-/TT1 19 0 R
-/TT2 22 0 R
-/TT3 25 0 R
-/TT4 28 0 R
-/TT5 31 0 R
+/F1-0 15 0 R
+/F1-1 16 0 R
+/F1-2 17 0 R
+/F1-3 18 0 R
+/F1-4 90 0 R
+/F2 19 0 R
+/F2-0 20 0 R
+/F2-1 21 0 R
+/F2-2 22 0 R
+/F2-3 23 0 R
+/F2-4 91 0 R
+/TT0 24 0 R
+/TT1 27 0 R
+/TT2 30 0 R
+/TT3 33 0 R
+/TT4 36 0 R
+/TT5 39 0 R
 >>
 /ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
 /XObject <<
-/Fm0 34 0 R
-/Fm1 49 0 R
-/Fm2 61 0 R
-/Im0 73 0 R
-/Im1 75 0 R
-/Im2 77 0 R
-/Im3 79 0 R
+/Fm0 42 0 R
+/Fm1 57 0 R
+/Fm2 69 0 R
+/Im0 81 0 R
+/Im1 83 0 R
+/Im2 85 0 R
+/Im3 87 0 R
 >>
 >>
 /Rotate 0
@@ -64,9 +72,13 @@ endobj
 endobj
 5 0 obj
 <<
-/Length 48972
+/Length 56508
 >>
 stream
+q
+q
+q
+q
 q
 /CS0 cs 0.964 0.964 0.964  scn
 /GS0 gs
@@ -2673,14 +2685,6 @@ BT
 ET
 
 Q
-
-endstream
-endobj
-6 0 obj
-<<
-/Length 2234
->>
-stream
 q
 0.0 0.0 609.449 793.701 re
 W
@@ -2845,6 +2849,524 @@ T*
 ET
 Q
 
+Q
+q
+0.0 0.0 609.449 793.701 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+1 1 1 rg
+n
+396 0 213.449 225 re
+f*
+1 1 1 rg
+n
+42 656 250 16 re
+f*
+0.117647 0.160784 0.231373 rg
+BT
+/F2-0 9.5 Tf
+11.4 TL
+ET
+BT
+1 0 0 1 43.18 660.1 Tm
+(8\047 L \327 8\047 W \327 8\047\0556\042 H \05064 sq\056 ft\056\051) Tj
+T*
+ET
+1 1 1 rg
+0.796078 0.835294 0.882353 RG
+1 w
+n
+403 35 m
+569 35 l
+571.764 35 574 37.236 574 40 c
+574 215 l
+574 217.764 571.764 220 569 220 c
+403 220 l
+400.236 220 398 217.764 398 215 c
+398 40 l
+398 37.236 400.236 35 403 35 c
+h
+B*
+0 0.694118 0.25098 rg
+n
+399.5 216.5 m
+572.5 216.5 l
+573.3292 216.5 574 217.1708 574 218 c
+574 218.5 l
+574 219.3292 573.3292 220 572.5 220 c
+399.5 220 l
+398.6708 220 398 219.3292 398 218.5 c
+398 218 l
+398 217.1708 398.6708 216.5 399.5 216.5 c
+h
+f*
+0.058824 0.090196 0.164706 rg
+BT
+/F2-0 9.5 Tf
+11.4 TL
+ET
+BT
+1 0 0 1 408 202 Tm
+(CAPELTON US OPERATIONS) Tj
+T*
+ET
+0.392157 0.454902 0.545098 rg
+BT
+/F1-0 7.2 Tf
+8.64 TL
+ET
+BT
+1 0 0 1 408 191 Tm
+(Dallas Operations Hub \267 Dallas\054 TX) Tj
+T*
+ET
+0.886275 0.909804 0.941176 RG
+0.7 w
+n
+408 185 m
+564 185 l
+S
+0.058824 0.090196 0.164706 rg
+BT
+/F2-0 9.5 Tf
+11.4 TL
+ET
+BT
+1 0 0 1 408 171 Tm
+(\050469\051 515\0556875) Tj
+T*
+ET
+0.2 0.254902 0.333333 rg
+BT
+/F1-0 7.5 Tf
+9 TL
+ET
+BT
+1 0 0 1 408 159 Tm
+(sales\100capelton\056us) Tj
+T*
+ET
+0 0.694118 0.25098 rg
+BT
+/F2-0 7.8 Tf
+9.36 TL
+ET
+BT
+1 0 0 1 488 159 Tm
+(capelton\056us) Tj
+T*
+ET
+0.886275 0.909804 0.941176 RG
+0.7 w
+n
+408 152 m
+564 152 l
+S
+0.058824 0.090196 0.164706 rg
+BT
+/F2-0 7.2 Tf
+8.64 TL
+ET
+BT
+1 0 0 1 408 140 Tm
+(OPERATIONAL APPLICATIONS) Tj
+T*
+ET
+0.2 0.254902 0.333333 rg
+BT
+/F1-0 6.4 Tf
+7.68 TL
+ET
+BT
+1 0 0 1 408 128 Tm
+<7f205365637572697479202f207375727665696c6c616e636520262061636365737320636f6e74726f6c> Tj
+T*
+ET
+BT
+1 0 0 1 408 116.5 Tm
+<7f2056697369746f7220726563657074696f6e2026207469636b6574696e6720636f756e746572> Tj
+T*
+ET
+BT
+1 0 0 1 408 105 Tm
+<7f204f7065726174696f6e616c206a6f6273697465207375706572766973696f6e> Tj
+T*
+ET
+BT
+1 0 0 1 408 93.5 Tm
+<7f2041697220436f6e646974696f6e696e672053797374656d202848656174696e672075706f6e207265712e29> Tj
+T*
+ET
+0.392157 0.454902 0.545098 rg
+BT
+/F2-0 6.2 Tf
+7.44 TL
+ET
+BT
+1 0 0 1 408 47 Tm
+(8\047 L \327 8\047 W \327 8\047\0556\042 H \05064 sq\056 ft\056\051 \267 Warranty) Tj
+T*
+ET
+Q
+
+Q
+q
+0.0 0.0 609.449 793.701 re
+W
+n
+q
+1 1 1 rg
+394 0 216 230 re
+f
+Q
+q
+1 1 1 rg
+40 654 275 18 re
+f
+Q
+BT
+/F2-1 8.2 Tf
+0.118 0.161 0.231 rg
+43.18 660.1 Td
+(8\047\0550\042 L x 8\047\0550\042 W x 8\047\0556\042 H \05064 sq\056 ft\056 ext\056 \057 56 sq\056 ft\056 usable\051) Tj
+ET
+q
+1 1 1 rg
+0.796 0.835 0.882 RG
+1 w
+398 35 178 185 re
+B
+Q
+q
+0 0.694 0.251 rg
+398 216 178 4 re
+f
+Q
+BT
+/F2-1 9.5 Tf
+0.059 0.09 0.165 rg
+408 201 Td
+(CAPELTON LLC) Tj
+ET
+BT
+/F1-1 7.2 Tf
+0.392 0.455 0.545 rg
+408 190 Td
+(Texas Commercial Desk \055 Dallas\054 TX) Tj
+ET
+q
+0.886 0.91 0.941 RG
+0.7 w
+408 184 m
+566 184 l
+S
+Q
+BT
+/F2-1 8.8 Tf
+0.059 0.09 0.165 rg
+408 170 Td
+(sales\100capelton\056us) Tj
+ET
+BT
+/F2-1 7.6 Tf
+0 0.694 0.251 rg
+408 159 Td
+(https\072\057\057capelton\056us) Tj
+ET
+BT
+/F1-1 6.4 Tf
+0.392 0.455 0.545 rg
+408 149 Td
+(Email RFQs \046 Central Time Video Meetings) Tj
+ET
+q
+0.886 0.91 0.941 RG
+0.7 w
+408 143 m
+566 143 l
+S
+Q
+BT
+/F2-1 7.2 Tf
+0.059 0.09 0.165 rg
+408 131 Td
+(OPERATIONAL APPLICATIONS) Tj
+ET
+BT
+/F1-1 6.4 Tf
+0.2 0.255 0.333 rg
+408 118 Td
+(\055 Security \057 surveillance \046 access control) Tj
+ET
+BT
+/F1-1 6.4 Tf
+0.2 0.255 0.333 rg
+408 106.5 Td
+(\055 Visitor reception \046 ticketing counter) Tj
+ET
+BT
+/F1-1 6.4 Tf
+0.2 0.255 0.333 rg
+408 95 Td
+(\055 Operational jobsite supervision) Tj
+ET
+BT
+/F1-1 6.4 Tf
+0.2 0.255 0.333 rg
+408 83.5 Td
+(\055 A\057C System \050Heating upon request\051) Tj
+ET
+BT
+/F2-1 6 Tf
+0.392 0.455 0.545 rg
+408 47 Td
+(8\047\0550\042x8\047\0550\042x8\047\0556\042 \055 56 sq\056 ft\056 usable) Tj
+ET
+Q
+
+Q
+q
+0.0 0.0 609.449 793.701 re
+W
+n
+q
+1 1 1 rg
+394 0 216 230 re
+f
+Q
+q
+1 1 1 rg
+40 654 275 18 re
+f
+Q
+BT
+/F2-2 8.2 Tf
+0.118 0.161 0.231 rg
+43.18 660.1 Td
+(8\047\0550\042 L x 8\047\0550\042 W x 8\047\0556\042 H \05064 sq\056 ft\056 ext\056 \057 56 sq\056 ft\056 usable\051) Tj
+ET
+q
+1 1 1 rg
+0.796 0.835 0.882 RG
+1 w
+398 35 178 185 re
+B
+Q
+q
+0 0.694 0.251 rg
+398 216 178 4 re
+f
+Q
+BT
+/F2-2 9.5 Tf
+0.059 0.09 0.165 rg
+408 201 Td
+(CAPELTON LLC) Tj
+ET
+BT
+/F1-2 7.2 Tf
+0.392 0.455 0.545 rg
+408 190 Td
+(Texas Commercial Desk \055 Dallas\054 TX) Tj
+ET
+q
+0.886 0.91 0.941 RG
+0.7 w
+408 184 m
+566 184 l
+S
+Q
+BT
+/F2-2 8.8 Tf
+0.059 0.09 0.165 rg
+408 170 Td
+(sales\100capelton\056us) Tj
+ET
+BT
+/F2-2 7.6 Tf
+0 0.694 0.251 rg
+408 159 Td
+(https\072\057\057capelton\056us) Tj
+ET
+BT
+/F1-2 6.4 Tf
+0.392 0.455 0.545 rg
+408 149 Td
+(Email RFQs \046 Central Time Video Meetings) Tj
+ET
+q
+0.886 0.91 0.941 RG
+0.7 w
+408 143 m
+566 143 l
+S
+Q
+BT
+/F2-2 7.2 Tf
+0.059 0.09 0.165 rg
+408 131 Td
+(OPERATIONAL APPLICATIONS) Tj
+ET
+BT
+/F1-2 6.4 Tf
+0.2 0.255 0.333 rg
+408 118 Td
+(\055 Security \057 surveillance \046 access control) Tj
+ET
+BT
+/F1-2 6.4 Tf
+0.2 0.255 0.333 rg
+408 106.5 Td
+(\055 Visitor reception \046 ticketing counter) Tj
+ET
+BT
+/F1-2 6.4 Tf
+0.2 0.255 0.333 rg
+408 95 Td
+(\055 Operational jobsite supervision) Tj
+ET
+BT
+/F1-2 6.4 Tf
+0.2 0.255 0.333 rg
+408 83.5 Td
+(\055 A\057C System \050Heating upon request\051) Tj
+ET
+BT
+/F2-2 6 Tf
+0.392 0.455 0.545 rg
+408 47 Td
+(8\047\0550\042x8\047\0550\042x8\047\0556\042 \055 56 sq\056 ft\056 usable) Tj
+ET
+Q
+
+Q
+
+endstream
+endobj
+6 0 obj
+<<
+/Length 1514
+>>
+stream
+q
+0.0 0.0 609.449 793.701 re
+W
+n
+q
+1 1 1 rg
+394 0 216 230 re
+f
+Q
+q
+1 1 1 rg
+40 654 275 18 re
+f
+Q
+BT
+/F2-3 8.2 Tf
+0.118 0.161 0.231 rg
+43.18 660.1 Td
+(8\047\0550\042 L x 8\047\0550\042 W x 8\047\0556\042 H \05064 sq\056 ft\056 ext\056 \057 56 sq\056 ft\056 usable\051) Tj
+ET
+q
+1 1 1 rg
+0.796 0.835 0.882 RG
+1 w
+398 35 178 185 re
+B
+Q
+q
+0 0.694 0.251 rg
+398 216 178 4 re
+f
+Q
+BT
+/F2-3 9.5 Tf
+0.059 0.09 0.165 rg
+408 201 Td
+(CAPELTON LLC) Tj
+ET
+BT
+/F1-3 7.2 Tf
+0.392 0.455 0.545 rg
+408 190 Td
+(Texas Commercial Desk \055 Dallas\054 TX) Tj
+ET
+q
+0.886 0.91 0.941 RG
+0.7 w
+408 184 m
+566 184 l
+S
+Q
+BT
+/F2-3 8.8 Tf
+0.059 0.09 0.165 rg
+408 170 Td
+(sales\100capelton\056us) Tj
+ET
+BT
+/F2-3 7.6 Tf
+0 0.694 0.251 rg
+408 159 Td
+(https\072\057\057capelton\056us) Tj
+ET
+BT
+/F1-3 6.4 Tf
+0.392 0.455 0.545 rg
+408 149 Td
+(Email RFQs \046 Central Time Video Meetings) Tj
+ET
+q
+0.886 0.91 0.941 RG
+0.7 w
+408 143 m
+566 143 l
+S
+Q
+BT
+/F2-3 7.2 Tf
+0.059 0.09 0.165 rg
+408 131 Td
+(OPERATIONAL APPLICATIONS) Tj
+ET
+BT
+/F1-3 6.4 Tf
+0.2 0.255 0.333 rg
+408 118 Td
+(\055 Security \057 surveillance \046 access control) Tj
+ET
+BT
+/F1-3 6.4 Tf
+0.2 0.255 0.333 rg
+408 106.5 Td
+(\055 Visitor reception \046 ticketing counter) Tj
+ET
+BT
+/F1-3 6.4 Tf
+0.2 0.255 0.333 rg
+408 95 Td
+(\055 Operational jobsite supervision) Tj
+ET
+BT
+/F1-3 6.4 Tf
+0.2 0.255 0.333 rg
+408 83.5 Td
+(\055 A\057C System \050Heating upon request\051) Tj
+ET
+BT
+/F2-3 6 Tf
+0.392 0.455 0.545 rg
+408 47 Td
+(8\047\0550\042x8\047\0550\042x8\047\0556\042 \055 56 sq\056 ft\056 usable) Tj
+ET
+Q
+
 endstream
 endobj
 7 0 obj
@@ -2936,6 +3458,36 @@ endobj
 endobj
 15 0 obj
 <<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+endobj
+19 0 obj
+<<
 /BaseFont /Helvetica-Bold
 /Encoding /WinAnsiEncoding
 /Name /F2
@@ -2943,19 +3495,49 @@ endobj
 /Type /Font
 >>
 endobj
-16 0 obj
+20 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+21 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+>>
+endobj
+22 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+>>
+endobj
+23 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+>>
+endobj
+24 0 obj
 <<
 /BaseFont /QHCFRM+Kanit-Light
 /Encoding /WinAnsiEncoding
 /FirstChar 34
-/FontDescriptor 17 0 R
+/FontDescriptor 25 0 R
 /LastChar 86
 /Subtype /TrueType
 /Type /Font
 /Widths [ 321 0 0 0 0 174 0 0 0 0 0 477 0 0 647 0 506 514 541 512 0 0 584 0 0 0 0 0 0 0 0 685 0 0 0 555 0 0 0 222 0 0 0 752 0 694 582 0 602 556 570 0 685 ]
 >>
 endobj
-17 0 obj
+25 0 obj
 <<
 /Ascent 1036
 /CapHeight 644
@@ -2963,7 +3545,7 @@ endobj
 /Flags 32
 /FontBBox [ -574 -339 1152 1036 ]
 /FontFamily (Kanit Light)
-/FontFile2 18 0 R
+/FontFile2 26 0 R
 /FontName /QHCFRM+Kanit-Light
 /FontStretch /Normal
 /FontWeight 300
@@ -2973,7 +3555,7 @@ endobj
 /XHeight 474
 >>
 endobj
-18 0 obj
+26 0 obj
 <<
 /Filter /FlateDecode
 /Length1 15214
@@ -3004,19 +3586,19 @@ Wf	˜êX~0À,_knr˜®áLƒ?•”J˙>Já##HˇÑ“vﬁô¢Ò_/+(Gã≤•¥2˜czôÚEô°ˆº(KIâ≤L)Ã( 
  È¢lDπqyMïØπ!ci˜ñÅ·¨˙Å˝√3©°*⁄J€h∫–ÍßaJ¬Ô§ç$ZÅö>»•‘M[–É∑6°ÔV⁄à˙ÌπÇv@ˆ£n;·Ÿ©Õ2åYá®ò·ªAŸè~Î(£∂“f‘ˆ`Œ^ÙŸäô{1€f<oB˝¶âw-§ÂT}¯]’@S¥»¢˙	}õ1vÊDÎˆçxX}d›—˛É¸óeêœ“WÈLs˚q∆^XıKˆZÖPœ∂„d™<πå(◊n†t˛‡çÖñ)˘JZ»\ì!LT-3UJ≈R∂qÅA´ä®<e≥åô«B«å^2P8Í¨ïß»;ÒÂuØqÖ™èˇW*åÅ:"@¸óç ˛à ÉK§ÙFuê–.é`ÍqËHÅIÄÄèªììõ++ü÷∆ˇ≠Xz721∏lfMacpq0 ªÕ€v
 endstream
 endobj
-19 0 obj
+27 0 obj
 <<
 /BaseFont /QHCFRM+Kanit-Regular
 /Encoding /WinAnsiEncoding
 /FirstChar 32
-/FontDescriptor 20 0 R
+/FontDescriptor 28 0 R
 /LastChar 121
 /Subtype /TrueType
 /Type /Font
 /Widths [ 230 0 341 0 0 0 668 0 325 325 0 0 211 468 179 0 651 319 0 519 0 515 0 0 0 573 179 0 0 0 0 0 0 700 631 597 649 550 524 641 654 235 431 625 525 757 667 696 590 0 610 555 568 674 700 869 677 0 0 0 0 0 0 0 0 547 582 474 582 537 0 554 578 285 0 537 280 856 578 581 582 0 359 464 359 578 578 746 540 598 ]
 >>
 endobj
-20 0 obj
+28 0 obj
 <<
 /Ascent 1061
 /CapHeight 644
@@ -3024,7 +3606,7 @@ endobj
 /Flags 32
 /FontBBox [ -594 -351 1157 1061 ]
 /FontFamily (Kanit)
-/FontFile2 21 0 R
+/FontFile2 29 0 R
 /FontName /QHCFRM+Kanit-Regular
 /FontStretch /Normal
 /FontWeight 400
@@ -3034,7 +3616,7 @@ endobj
 /XHeight 474
 >>
 endobj
-21 0 obj
+29 0 obj
 <<
 /Filter /FlateDecode
 /Length1 20617
@@ -3071,19 +3653,19 @@ iæyîËh4ëëJ!{bA4B›—”ºËM÷∆øÔ ˙!ˆ–ª∏÷Ç4|ª(ü˙9Ê®^πÓCmuj&◊Û@Ê6∂∏∞ÔÍîk÷Ô¬É˚
 cz^EÜ…œÉ˘géÅÁœâiù?ù<4ã„√ùË≤ƒˇL‚NE>E¸âŸY∫C0	é˘!qyçøgYJÙÜgyÒs|ôI˛^'ΩY`.IÆÁ§ÏåO'ıÍ¿(Pà“ú¡s¢9a8%Ó.)ÈW¯GaXˇ†2jÎ~	˚§}‘Ôv¨EÏÃ‰U≥pË(ø_?Q¯xV\ez3¢¥U¯Í∏%äeíudeq¬◊√/æ˛GŸˆRÁÓıÂ5ÕımπŒ⁄∫ˆ∆o§mß:B«–„z™#µQÂ”Fç⁄•∂œ€åıÍ‰∂–aË.-.¶vX4/µ"∂jU⁄Pµ˚√8Î¥ñ‰ƒnŒÖÃ&®.‘t#ßï›®÷Ñ∏z√‰Ω÷ëÉ –√RÏÆvcœ7’ã\(µ®€Nç–ºøDë∂ävû.˙ï>å^®£|ÄFùU>∆.V˜≥Aô»uƒG∆í«DõVÀî≠6K©yõæPüeJ6 1B™0ñHõ•<√*Yì,%CÒ√KÜõá6íi¥¯í!≤Mû™6®v»ÓÀdùé™~[gïªÌ>´ò( êΩ:Õ∑VïûòNaNŸ:]{'.®áÕRf¥IEí’ê*À±ŸL9”ØÔÚId(ªd∑ˇ` }Ò◊ÿ
 endstream
 endobj
-22 0 obj
+30 0 obj
 <<
 /BaseFont /QHCFRM+Kanit-Bold
 /Encoding /WinAnsiEncoding
 /FirstChar 32
-/FontDescriptor 23 0 R
+/FontDescriptor 31 0 R
 /LastChar 89
 /Subtype /TrueType
 /Type /Font
 /Widths [ 205 0 0 0 0 0 0 0 0 0 0 0 0 455 0 0 0 365 0 534 0 0 0 0 0 0 0 0 0 0 0 0 0 743 0 607 671 548 534 651 0 278 0 0 528 774 681 708 614 708 635 555 560 689 743 891 0 702 ]
 >>
 endobj
-23 0 obj
+31 0 obj
 <<
 /Ascent 1114
 /CapHeight 644
@@ -3091,7 +3673,7 @@ endobj
 /Flags 32
 /FontBBox [ -656 -377 1328 1114 ]
 /FontFamily (Kanit)
-/FontFile2 24 0 R
+/FontFile2 32 0 R
 /FontName /QHCFRM+Kanit-Bold
 /FontStretch /Normal
 /FontWeight 700
@@ -3101,7 +3683,7 @@ endobj
 /XHeight 474
 >>
 endobj
-24 0 obj
+32 0 obj
 <<
 /Filter /FlateDecode
 /Length1 15561
@@ -3129,19 +3711,19 @@ j„∂ˇ˙N ‘^Ú≤ê¨ÚíÄ~,‡s(Œïvc¸»3˙‰úÄ€å¥X«BÒ\`	çø"ÄèJ&‰≠ê%Ë{m§<= ≥Ä=!†mívË
 fHÏ˛ü%l¿{√â†àçåå}ëwr0p0$ld`w⁄Êœ¿`®» †‚8∏q⁄±ò±®qH∞≥rAÖ¸Ÿùò¨òÙÿ‰Y¡B<N˚‡=¿yÄÕÅÅïÅ(&Ë¥è¡Ab;ArŸ®¬ÿ±¡°#ƒOqŸ®‚Ô‡`Ä0∏DJoT	Ì‚h &áé‰ò8x∞;0Y0i∞I±≤ÚiÌ`¸ﬂ∫Å•w#ÉÀf÷6Ä  OL0k
 endstream
 endobj
-25 0 obj
+33 0 obj
 <<
 /BaseFont /QHCFRM+Kanit-Medium
 /Encoding /WinAnsiEncoding
 /FirstChar 32
-/FontDescriptor 26 0 R
+/FontDescriptor 34 0 R
 /LastChar 215
 /Subtype /TrueType
 /Type /Font
 /Widths [ 220 0 361 0 0 0 676 188 0 0 0 0 221 460 184 446 656 334 513 524 545 518 578 0 597 0 0 0 0 0 0 0 0 713 636 600 656 556 527 644 665 249 436 644 526 763 671 700 598 0 618 555 564 679 713 875 702 671 579 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 418 ]
 >>
 endobj
-26 0 obj
+34 0 obj
 <<
 /Ascent 1088
 /CapHeight 644
@@ -3149,7 +3731,7 @@ endobj
 /Flags 32
 /FontBBox [ -613 -363 1213 1088 ]
 /FontFamily (Kanit Medium)
-/FontFile2 27 0 R
+/FontFile2 35 0 R
 /FontName /QHCFRM+Kanit-Medium
 /FontStretch /Normal
 /FontWeight 500
@@ -3159,7 +3741,7 @@ endobj
 /XHeight 474
 >>
 endobj
-27 0 obj
+35 0 obj
 <<
 /Filter /FlateDecode
 /Length1 17481
@@ -3201,19 +3783,19 @@ _Öﬂ&—.àË“G:ÈΩ„÷„>Óx˛7…OìÍÄ‹yS†û≠Íe·”QØ√?ˆKêf»6vª\Äv≠>n≈j®Èj;ø)ÿ—N
 ‰b»UêµêvqöÇ‹6 ÿ¨õaTFúç¿z,(TdÍ/ı2Û"?ñéC√‰ö?rÏy¢ΩG´˙òö¶î)+ïséOïPe=v⁄_©)-™Ø„™2Ãq@˘RÍ8‰ƒ™Eµ(m A»Ÿ™MPá+/)k%P	t\s4)År{éQ—¡˚ﬁ3b≠Æ·S‹∞Â.q«¡ïΩp∫'F~á,í|(iÔS∫dgﬂòGﬁ'6v„1¨ö˙íŸ=KÓ1ÔY<] üeﬂxôdêA˛cˆÇDC àº„¿∑DCãà|¬%?˝?Ïd˚ iΩ;¯°Ø~…´l¸óÚÄ¬∞æEã…Éƒ≈q>…¶Õ–ˆ˘xì~Y®BD·2P ˛u›=@Ífh·2#N=Ù6Y•Œ`mì:'rH›@·là‘ç–c•nÜûù17193uÇ}iYq’ƒ‘Ç¸‚Í“˛ôp|+ßÂ8∏UP1RU—Xä£…c)ñH;-≈q´XÛ¶#∂úñ¡ûßïÁP5dlTâr§÷JZ≠§ÈÉ_°V≥qπ4	µ ©÷<¥ôèòr¥úè÷JQ.ÅΩ§Î^„)ÉÊ¢á…8Z•“ß^LDπ µä—f)º∏G5=E?Î‹Õ(É˛Ã’∑0kÆ.{}ñôSœÿñÖuÏò'vÈyÀÎ…#·hQlàâ¢D¡Êùlômúj˜ÂaÚí¶4è>ùO2è1i&ÔÑ&ˇfﬂÊ°Õñf≥çL46ˇÑ&≤u˝ÑÌòËPR˝#¨6#ßŒVõ# ˘Iıë¢‹‡I∫Åí◊G”qœ5H$[m^VßC\6Ôπ6>çGöÉL&ü®¶n®3nÆÁîtÿîo¶§§ Ä+i
 endstream
 endobj
-28 0 obj
+36 0 obj
 <<
 /BaseFont /QHCFRM+Kanit-Black
 /Encoding /WinAnsiEncoding
 /FirstChar 32
-/FontDescriptor 29 0 R
+/FontDescriptor 37 0 R
 /LastChar 84
 /Subtype /TrueType
 /Type /Font
 /Widths [ 195 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 777 657 618 0 555 550 0 715 312 0 0 540 791 0 720 636 0 656 0 570 ]
 >>
 endobj
-29 0 obj
+37 0 obj
 <<
 /Ascent 1174
 /CapHeight 644
@@ -3221,7 +3803,7 @@ endobj
 /Flags 32
 /FontBBox [ -725 -391 1445 1174 ]
 /FontFamily (Kanit Black)
-/FontFile2 30 0 R
+/FontFile2 38 0 R
 /FontName /QHCFRM+Kanit-Black
 /FontStretch /Normal
 /FontWeight 900
@@ -3231,7 +3813,7 @@ endobj
 /XHeight 474
 >>
 endobj
-30 0 obj
+38 0 obj
 <<
 /Filter /FlateDecode
 /Length1 14364
@@ -3263,19 +3845,19 @@ hé_T≈,Vµ≈DkïºZ‡)”@0u§039SÿI|”ÿ…Ïá©ÏÉ7¨™Ï`ÃÂ§r(f3{8Ôqrπ ∏πá¯ˆ3Ò
 ÷‘ﬁ∂µ≠0‘T[◊8≠¶⁄NÌÎVj†-‘FÛh1-RÃ£X6CÆ°Z∫≤ˆ+m°m∞◊©r)ÌÑ‹[+Ì@9Wµ“ÜVwP	-ƒ∑A=π~õhûj°fXÎ–f=|Z–r=ZkFπˆ∆±æÚo≤#,«ˇ™**àE!Ö®	•:xW„Ÿ¥-À≠ìz‚J˘ŒBãü"Z—>ké—´◊˜3∂g√!v<Å®n{?yBO‡OÏ≤L óÖ†Ø‹ª“UÏ NòÂ1µi≠'ƒK¯˜ÁMeÚÖN$¯¶x‹A2ilI°˚J€q9†≤˛˘¨k›˙C¡Æı≤\_÷ü+À«»1PŸÜÙ˛iz*a≤'ÿUW3Z!?A_Ö'»óÒ\˜”úëåâªπv˜s*;b÷ª©¨Ï jOx
 endstream
 endobj
-31 0 obj
+39 0 obj
 <<
 /BaseFont /QHCFRM+Kanit-SemiBold
 /Encoding /WinAnsiEncoding
 /FirstChar 32
-/FontDescriptor 32 0 R
+/FontDescriptor 40 0 R
 /LastChar 89
 /Subtype /TrueType
 /Type /Font
 /Widths [ 215 0 0 0 0 0 0 0 0 0 0 0 0 457 0 0 0 349 0 529 0 0 0 0 0 0 0 0 0 0 0 0 0 728 0 0 0 552 530 647 0 263 0 663 527 0 676 704 0 0 626 555 571 0 0 883 0 644 ]
 >>
 endobj
-32 0 obj
+40 0 obj
 <<
 /Ascent 1100
 /CapHeight 644
@@ -3283,7 +3865,7 @@ endobj
 /Flags 32
 /FontBBox [ -635 -370 1270 1100 ]
 /FontFamily (Kanit SemiBold)
-/FontFile2 33 0 R
+/FontFile2 41 0 R
 /FontName /QHCFRM+Kanit-SemiBold
 /FontStretch /Normal
 /FontWeight 600
@@ -3293,7 +3875,7 @@ endobj
 /XHeight 474
 >>
 endobj
-33 0 obj
+41 0 obj
 <<
 /Filter /FlateDecode
 /Length1 14811
@@ -3328,21 +3910,21 @@ wD«Ë[^Òƒƒî è‚RîüÔ=8ø°ªΩÒ‡û=≠ù®≠,øI›¬zUùÍnå
 ´óO‚yñ$≥9¢†èi=«Mœˆr*?a^n°ÚÚ0 \√u#
 endstream
 endobj
-34 0 obj
+42 0 obj
 <<
 /BBox [ 33.5662 169.401 79.8862 122.841 ]
-/Group 35 0 R
+/Group 43 0 R
 /Matrix [ 1 0.0 0.0 1 0.0 0.0 ]
 /Resources <<
 /ColorSpace <<
-/CS0 36 0 R
+/CS0 44 0 R
 >>
 /ExtGState <<
-/GS0 38 0 R
+/GS0 46 0 R
 >>
 /ProcSet [ /PDF /ImageC /ImageI ]
 /XObject <<
-/Im0 47 0 R
+/Im0 55 0 R
 >>
 >>
 /Subtype /Form
@@ -3357,7 +3939,7 @@ Q
 
 endstream
 endobj
-35 0 obj
+43 0 obj
 <<
 /I false
 /K false
@@ -3365,10 +3947,10 @@ endobj
 /Type /Group
 >>
 endobj
-36 0 obj
-[ /Indexed 10 0 R 50 37 0 R ]
+44 0 obj
+[ /Indexed 10 0 R 50 45 0 R ]
 endobj
-37 0 obj
+45 0 obj
 <<
 /Filter /FlateDecode
 /Length 92
@@ -3378,7 +3960,7 @@ Hâ…	 1¿ı@‘ˆˇÔ]öå@‚πw˜ÃΩsnÔÈŸÓ·ˆR£õ´ª(,Ì*ÙÄDIÑx≤ï@¶d$Ba¶+èpw3Kÿ´˜QŸ
 
 endstream
 endobj
-38 0 obj
+46 0 obj
 <<
 /AIS true
 /BM /Normal
@@ -3386,35 +3968,35 @@ endobj
 /OP false
 /OPM 1
 /SA true
-/SMask 39 0 R
+/SMask 47 0 R
 /Type /ExtGState
 /ca 1
 /op false
 >>
 endobj
-39 0 obj
+47 0 obj
 <<
-/BC 40 0 R
-/G 41 0 R
+/BC 48 0 R
+/G 49 0 R
 /S /Luminosity
 /Type /Mask
 >>
 endobj
-40 0 obj
+48 0 obj
 [ 1 1 1 1 ]
 endobj
-41 0 obj
+49 0 obj
 <<
 /BBox [ 33.5662 169.401 79.8862 122.841 ]
-/Group 42 0 R
+/Group 50 0 R
 /Matrix [ 1 0.0 0.0 1 0.0 0.0 ]
 /Resources <<
 /ExtGState <<
-/GS0 45 0 R
+/GS0 53 0 R
 >>
 /ProcSet [ /PDF /ImageB ]
 /XObject <<
-/Im0 46 0 R
+/Im0 54 0 R
 >>
 >>
 /Subtype /Form
@@ -3429,19 +4011,19 @@ Q
 
 endstream
 endobj
-42 0 obj
+50 0 obj
 <<
-/CS 43 0 R
+/CS 51 0 R
 /I false
 /K false
 /S /Transparency
 /Type /Group
 >>
 endobj
-43 0 obj
-[ /ICCBased 44 0 R ]
+51 0 obj
+[ /ICCBased 52 0 R ]
 endobj
-44 0 obj
+52 0 obj
 <<
 /Filter /FlateDecode
 /N 4
@@ -5240,7 +5822,7 @@ Aeôî‹r&ÔzÜÓœ”,ÄíÏR˙ÓI-+ŒaÎ_LT2˜I*Î]qC3¸úW3uı·€_∞ÀÇ¿ﬂó∏ÂF¡(ñ‡—µÛ'è=zÙƒ±3Wn?
 ˛ùªÚ∑Ï(£Ä<˘˝ªwÔø˛¡-ø~ˆ¨ŸÛñÆ€µÁ»¨ÕˇÔ”C|¸C¢SÛ¶¿^âØaê6*ËY}G?ïmü\?wœ=úÆx>≥yÕ	º-Ñ€g0€W£`» ÜÉ¿ˇ  ;≠2
 endstream
 endobj
-45 0 obj
+53 0 obj
 <<
 /AIS true
 /BM /Normal
@@ -5254,7 +5836,7 @@ endobj
 /op false
 >>
 endobj
-46 0 obj
+54 0 obj
 <<
 /BitsPerComponent 8
 /ColorSpace /DeviceGray
@@ -5274,16 +5856,16 @@ stream
 àå±¬2Ñt !∆)∞i—∂H≥ ŒÜ?ˇ‘De∞Nxf¯ådÑ!åöÜŸ)-Ü0C¬eàAÖ6Mí2∆pÙLc"!Å#!$ë!å(ˇ’ÃrF"BÜ	8ˆ∆c(DÜL'ºcñ∆2ûÒåBZd'†{£&!àà¿…≤lí3∆0√ˇ÷&Hãp¬Òh»F ë∂dZ$d$Iºa@@@ˇ◊ˇŸ
 endstream
 endobj
-47 0 obj
+55 0 obj
 <<
 /BitsPerComponent 8
-/ColorSpace 36 0 R
+/ColorSpace 44 0 R
 /Decode [ 0.0 255 ]
 /Filter /FlateDecode
 /Height 65
 /Intent /RelativeColorimetric
 /Name /X
-/SMask 48 0 R
+/SMask 56 0 R
 /Subtype /Image
 /Type /XObject
 /Width 65
@@ -5300,7 +5882,7 @@ Z©˚õÉãsÂ’•Í¨©ÆUÂºÎ¸t‘Œê›ÿì÷	WÌ—…≈8¢>>¿9Ã∞EèîîÍ≤≈ÍMkVÚrŸo>!«Ω5n§úÉ?ÖÕÜI
 9úzÍˇRﬂ~çZ=√π“>¥°√™®~Ù˝rﬂﬂ#öh6µ’cKˇpÄÖmSÈ§E˚†§∂k≠vÎhXÇ8Åë•∂´… ˇ¸ÀÎèßÄˇPëbP~`∞¶ÉjÔOÛ˙â∆NÙâ©hSØÆJ`%Ïç™nﬁk≠Ÿ4ıoVøyú@ü~ïGâ5‘ﬂ˘‰˜«±?O˛^ÎÃ„tÍu|›£Îˇh¸+¿ ëÅô#
 endstream
 endobj
-48 0 obj
+56 0 obj
 <<
 /BitsPerComponent 8
 /ColorSpace /DeviceGray
@@ -5320,21 +5902,21 @@ stream
 àå±¬2Ñt !∆)∞i—∂H≥ ŒÜ?ˇ‘De∞Nxf¯ådÑ!åöÜŸ)-Ü0C¬eàAÖ6Mí2∆pÙLc"!Å#!$ë!å(ˇ’ÃrF"BÜ	8ˆ∆c(DÜL'ºcñ∆2ûÒåBZd'†{£&!àà¿…≤lí3∆0√ˇ÷&Hãp¬Òh»F ë∂dZ$d$Iºa@@@ˇ◊ˇŸ
 endstream
 endobj
-49 0 obj
+57 0 obj
 <<
 /BBox [ 33.5662 124.281 79.8862 77.9613 ]
-/Group 50 0 R
+/Group 58 0 R
 /Matrix [ 1 0.0 0.0 1 0.0 0.0 ]
 /Resources <<
 /ColorSpace <<
-/CS0 51 0 R
+/CS0 59 0 R
 >>
 /ExtGState <<
-/GS0 53 0 R
+/GS0 61 0 R
 >>
 /ProcSet [ /PDF /ImageC /ImageI ]
 /XObject <<
-/Im0 59 0 R
+/Im0 67 0 R
 >>
 >>
 /Subtype /Form
@@ -5349,7 +5931,7 @@ Q
 
 endstream
 endobj
-50 0 obj
+58 0 obj
 <<
 /I false
 /K false
@@ -5357,10 +5939,10 @@ endobj
 /Type /Group
 >>
 endobj
-51 0 obj
-[ /Indexed 10 0 R 48 52 0 R ]
+59 0 obj
+[ /Indexed 10 0 R 48 60 0 R ]
 endobj
-52 0 obj
+60 0 obj
 <<
 /Filter /FlateDecode
 /Length 89
@@ -5369,7 +5951,7 @@ stream
 HââÅ¿0´Çh”˝Á-Ò^9ﬂ∑Áõ˜ÃÌ´1+≠Z ÏôñQwsó≥l—ûÜ¨Ñÿ dX@ï©ä¨∂øYÂ2=FYoÈœÛ‹sı` 5≠
 endstream
 endobj
-53 0 obj
+61 0 obj
 <<
 /AIS true
 /BM /Normal
@@ -5377,35 +5959,35 @@ endobj
 /OP false
 /OPM 1
 /SA true
-/SMask 54 0 R
+/SMask 62 0 R
 /Type /ExtGState
 /ca 1
 /op false
 >>
 endobj
-54 0 obj
+62 0 obj
 <<
-/BC 55 0 R
-/G 56 0 R
+/BC 63 0 R
+/G 64 0 R
 /S /Luminosity
 /Type /Mask
 >>
 endobj
-55 0 obj
+63 0 obj
 [ 1 1 1 1 ]
 endobj
-56 0 obj
+64 0 obj
 <<
 /BBox [ 33.5662 124.281 79.8862 77.9613 ]
-/Group 57 0 R
+/Group 65 0 R
 /Matrix [ 1 0.0 0.0 1 0.0 0.0 ]
 /Resources <<
 /ExtGState <<
-/GS0 45 0 R
+/GS0 53 0 R
 >>
 /ProcSet [ /PDF /ImageB ]
 /XObject <<
-/Im0 58 0 R
+/Im0 66 0 R
 >>
 >>
 /Subtype /Form
@@ -5420,16 +6002,16 @@ Q
 
 endstream
 endobj
-57 0 obj
+65 0 obj
 <<
-/CS 43 0 R
+/CS 51 0 R
 /I false
 /K false
 /S /Transparency
 /Type /Group
 >>
 endobj
-58 0 obj
+66 0 obj
 <<
 /BitsPerComponent 8
 /ColorSpace /DeviceGray
@@ -5449,16 +6031,16 @@ stream
 àå±¬¥ 8{¶Q∆1MÉNM≤Eôt0·ˇ‘@e∞Pxf¯ådÑ!åöÜ—)-Ü0C¬açìdâåÄ∆1ÄÉ›=,àÜLÑíDÜ0†?ˇ’É\ŒHƒHC%<„€åB!Ç	Óò∆%±ÖFS‹1KCÄÙOq&!àà¿¡≤lí3∆0¬Ñˇ÷ë2"‹0ºD€2nLë∏e%		oPˇ◊ˇŸ
 endstream
 endobj
-59 0 obj
+67 0 obj
 <<
 /BitsPerComponent 8
-/ColorSpace 51 0 R
+/ColorSpace 59 0 R
 /Decode [ 0.0 255 ]
 /Filter /FlateDecode
 /Height 65
 /Intent /RelativeColorimetric
 /Name /X
-/SMask 60 0 R
+/SMask 68 0 R
 /Subtype /Image
 /Type /XObject
 /Width 65
@@ -5474,7 +6056,7 @@ RQkóù¿u°öîÍ7=P @®v”Œ˝qÚ‚√|˜  °«-^ú|™é]Pà’G_ ®ÿ-Óêœn.……ˇ—”› !\≠*ò#Ù-Tö
 0 ‹mØ
 endstream
 endobj
-60 0 obj
+68 0 obj
 <<
 /BitsPerComponent 8
 /ColorSpace /DeviceGray
@@ -5494,21 +6076,21 @@ stream
 àå±¬¥ 8{¶Q∆1MÉNM≤Eôt0·ˇ‘@e∞Pxf¯ådÑ!åöÜ—)-Ü0C¬açìdâåÄ∆1ÄÉ›=,àÜLÑíDÜ0†?ˇ’É\ŒHƒHC%<„€åB!Ç	Óò∆%±ÖFS‹1KCÄÙOq&!àà¿¡≤lí3∆0¬Ñˇ÷ë2"‹0ºD€2nLë∏e%		oPˇ◊ˇŸ
 endstream
 endobj
-61 0 obj
+69 0 obj
 <<
 /BBox [ 33.5662 79.4014 79.8862 32.8414 ]
-/Group 62 0 R
+/Group 70 0 R
 /Matrix [ 1 0.0 0.0 1 0.0 0.0 ]
 /Resources <<
 /ColorSpace <<
-/CS0 63 0 R
+/CS0 71 0 R
 >>
 /ExtGState <<
-/GS0 65 0 R
+/GS0 73 0 R
 >>
 /ProcSet [ /PDF /ImageC /ImageI ]
 /XObject <<
-/Im0 71 0 R
+/Im0 79 0 R
 >>
 >>
 /Subtype /Form
@@ -5523,7 +6105,7 @@ Q
 
 endstream
 endobj
-62 0 obj
+70 0 obj
 <<
 /I false
 /K false
@@ -5531,10 +6113,10 @@ endobj
 /Type /Group
 >>
 endobj
-63 0 obj
-[ /Indexed 10 0 R 41 64 0 R ]
+71 0 obj
+[ /Indexed 10 0 R 41 72 0 R ]
 endobj
-64 0 obj
+72 0 obj
 <<
 /Filter /FlateDecode
 /Length 80
@@ -5543,7 +6125,7 @@ stream
 Hâ«	 !@°î"∫ˇˇÓb2ÈqÓÌ˚uüΩª˙®Zµ•!•≤*5ƒIR0ÉåÅ &1 3G:‡>‹ÕåaA√Ã˜l≠ı‚ı/¿  Ü[
 endstream
 endobj
-65 0 obj
+73 0 obj
 <<
 /AIS true
 /BM /Normal
@@ -5551,35 +6133,35 @@ endobj
 /OP false
 /OPM 1
 /SA true
-/SMask 66 0 R
+/SMask 74 0 R
 /Type /ExtGState
 /ca 1
 /op false
 >>
 endobj
-66 0 obj
+74 0 obj
 <<
-/BC 67 0 R
-/G 68 0 R
+/BC 75 0 R
+/G 76 0 R
 /S /Luminosity
 /Type /Mask
 >>
 endobj
-67 0 obj
+75 0 obj
 [ 1 1 1 1 ]
 endobj
-68 0 obj
+76 0 obj
 <<
 /BBox [ 33.5662 79.4014 79.8862 32.8414 ]
-/Group 69 0 R
+/Group 77 0 R
 /Matrix [ 1 0.0 0.0 1 0.0 0.0 ]
 /Resources <<
 /ExtGState <<
-/GS0 45 0 R
+/GS0 53 0 R
 >>
 /ProcSet [ /PDF /ImageB ]
 /XObject <<
-/Im0 70 0 R
+/Im0 78 0 R
 >>
 >>
 /Subtype /Form
@@ -5594,16 +6176,16 @@ Q
 
 endstream
 endobj
-69 0 obj
+77 0 obj
 <<
-/CS 43 0 R
+/CS 51 0 R
 /I false
 /K false
 /S /Transparency
 /Type /Group
 >>
 endobj
-70 0 obj
+78 0 obj
 <<
 /BitsPerComponent 8
 /ColorSpace /DeviceGray
@@ -5624,16 +6206,16 @@ stream
 ˇ’ÃrF"BÜœ8ˆ… !Ç	Ô∆ElaQî˜åb–√ =‹1DFçÉ`ëîê∆1Ü ?ˇ÷&2-¡xâ¥d#H⁄2-&Hìx¬ÄÄÄˇ◊ˇŸ
 endstream
 endobj
-71 0 obj
+79 0 obj
 <<
 /BitsPerComponent 8
-/ColorSpace 63 0 R
+/ColorSpace 71 0 R
 /Decode [ 0.0 255 ]
 /Filter /FlateDecode
 /Height 65
 /Intent /RelativeColorimetric
 /Name /X
-/SMask 72 0 R
+/SMask 80 0 R
 /Subtype /Image
 /Type /XObject
 /Width 65
@@ -5650,7 +6232,7 @@ $y!]µv‚åoÙ˝‚˙mÑLç-ˇ±v)PìOË+{ﬁ~M‹Xex]Ör/V2«≈y.FÅ†	…æoêã
 f4:¡ØΩÁÚΩ ÓŒrß	∞ﬂp ÕíA∑ôÁwtÌ|uëzÓlº◊+«±[7òPªeÎƒ9Ï ÇôÅ<â{]Ó·Á t8m¯E+ÍÒv›ü∆«Åw$ïi¥·¬iA¢·^◊_çŸü8±Ë¯g&•jæ,|ÄÌèoJ˛!˝¬ë¸0Í=Æ˙BË>sj√¯Û¸~öÚ%‡√gœçôáû>áa¯æ£Îh¸+¿ NóÒ
 endstream
 endobj
-72 0 obj
+80 0 obj
 <<
 /BitsPerComponent 8
 /ColorSpace /DeviceGray
@@ -5671,7 +6253,7 @@ stream
 ˇ’ÃrF"BÜœ8ˆ… !Ç	Ô∆ElaQî˜åb–√ =‹1DFçÉ`ëîê∆1Ü ?ˇ÷&2-¡xâ¥d#H⁄2-&Hìx¬ÄÄÄˇ◊ˇŸ
 endstream
 endobj
-73 0 obj
+81 0 obj
 <<
 /BitsPerComponent 8
 /ColorSpace 10 0 R
@@ -5679,7 +6261,7 @@ endobj
 /Height 515
 /Intent /RelativeColorimetric
 /Name /X
-/SMask 74 0 R
+/SMask 82 0 R
 /Subtype /Image
 /Type /XObject
 /Width 645
@@ -5713,7 +6295,7 @@ tÛﬁâπX‹"“¨¶©âôù»À7ùSi7ö™µå&©∆70⁄¡a%’∞ûÂá”LæKÓW”LÉË°º<®ù/XA≠{˜´z9XÊ<≠'∫3ﬁØZ9XÊ
 )Óià«9ùΩ¡R(ç8¢ç©ßWt¥‘ƒW1mL’Üôäfâà«r5S—HÏ/6ñµSLLÂáb€{[NIˆ^™±≥±¢ô¢ú#D◊5ià«Nì|è∞0e¶£l ¬ˇ–É                          3Î∏rR˝»…Æ´çÆµ6ë_r—^:úpÂÈ´uˆZv%‰’µã[∆™1∆'[≥âÈSL`÷ﬁÛoy™+∑Æm*à¬&vùéEv&ºÚ.ÎJ,lÌ(¶™™âô™*Ói∆rôá€~‰ùΩ˛g\¶öiöµXSèVyØà }7NH_nT‹Ì™±’·™‘Œâ√,byØò”{‰çˆˇ \W{∂™÷™i‘∆:#3îaoïê      ôå¶cô8=iºﬁhÂ-m)ÊWTu%‰Ì£í‹î≥Â/vÒÓ•]ªﬁéƒ\õ£+›sﬁ⁄ö∫±.X›ã99Nv‘’ﬁ÷TpD>ä;ÚZûZõ˘¥Lu*Ñp™é«ÿÂÓ÷Us&∫xeÙQÿÎºó>˘µÌËC@NiÏqsùíÌkO2™jÌüEç9W-MΩ⁄)û•J¯)›∆˝w‰ç⁄õ’⁄flÍôàôçL„L·:[ﬂnóZ&“ÛkMï11UZ#……Ï#‰áeÏeØ“ü/bœ$Î_cl˛î®Ì—…~EZróÀ	˜VòÍÃ>õ;k+juv5”iN8j©™*éåL©’Öÿ'…"”ŸUH†§w/—g]uE4”N5U3ÑDnÃπ˝àπa¢oi1µg_N#õÈ‰ÔíeÛŸ=]E`¥–Pô€ˆ2∫”å]ÓˆñõıÃQ-Sõmÿøí5Ë±≥≤≤éd◊=ú:Hî…C°o…æK^4WyÆ#râã?§D=¨y1E¥⁄ZY’:ö¢gLLÁæ‰Ö%øí¸ëéIﬁ¢ÒMgŸ≈:©—38ÂØöÈ4Sy≤Æ“∏≥¶äÈ™júf;ñbv¢^"*uu‰«#"™qºQN∑8uQŒƒV˜[◊$*º›m©∂¶∫iâäb®‘Íb#9àâ«y»fîà†P4ˇ—É                           3ã 6ƒ≈®åa®‚b¿‚ŒÜ†645±°®¥1ã 3âã 3âã 3âãÅâãÅâàâ°ÜA ‰Ob´nE›"ÁŸz-h¢jögU4U‹”38Ë™'=Áá%{ﬁ9)EV3gEïïS15UåN1¶pÍ8Ãd”∞Ô&˘»ªÑ›≠oEuZM•Z´*ÙMT”®äÚ¡	=‰üb.Bﬁn∂÷4[UiØYÕQg\U¶0ÛS4≠N™uÍqùN:'¨phî6aÄ–c Œ0b¿‚c,    ˇ“É                        À                ∞2    Ã  ê`          ˇ”É                                     ¿  , 2¿É Ãå2 0, À            ˇ‘É                                           ∞                 ˇ’É                                                             ˇ÷É                                                             ˇ◊É                                                             ˇŸ
 endstream
 endobj
-74 0 obj
+82 0 obj
 <<
 /BitsPerComponent 8
 /ColorSpace /DeviceGray
@@ -5764,7 +6346,7 @@ stream
 e¢§íÍ1‘R∆ª‹º≥Aı¶∑]ì$%§¢£Ñ+Ño+Œ≈‰£≤©2≤ ˆ$≤cïÑy,∏Àéº≠‰≈´¨â⁄ÚªBöWhRÀÇÁKÇÌ	‡]@ÆkÅx^ùÕq¡âu6õ©∞Kπ≤Œn„ÄbL±â!ÄÁC.Ì¬0Æc^≈≈‘∏0s\#é#ØbÒÕdQKèöº+◊Ø=ü,2	#6jÍﬁù5üfÕyG(Ú˜7QÒwû)Ú¨ôl˚"∏RYtµG),n!òñß⁄ñ⁄…$êñ2F72¬¯e  €™€+6k.ÚéíYncÚ≠wèüA`K%ëE<ÙíÀ,îíM∆ºt≥B9HGΩ∆›™·D∞√∫Ün&z	Ë,´iKdÿ‘ê•£§π™0Ñ–™ÊXKïÑ0*Â≈PqTˇ“√     9»‰éK«7éjï⁄/,±ÑYi#t^Ylô·~y•≥È%ø<≤€Jh_ûImÕ42Ø$∂Úñ,∂˙wíˆ9Zù·nÚÓq∑ysë‡NqΩ4/ŒaûÜhe]°ûä8.œIÉí\ÙíebÚÀûéã+ñ\Ù4«≈ÂñﬂX— º≤€´7Áñ[mb∆ˇ í∆∆é:xf]·f–G43.–≤h£~É∂&£éVbä0öHF)cTëå^¥gÉœAFH’ÇÌM®ßé±|âÏâaïz‘ñdê ΩJKa$2ØRíÿ√(ıi-îcïztñtcïzÛYQéU„ö»årØiktç#ã∑oˇ”√     @r 9¨¨≠ÕnaxLÊÈÕ—v]∏ªâw0§ãòREŒ$ãúK≈∆%é¨icÇ„ÕÇ„ÕÇ„ÕÇbi∞LM>úO>úY§¡ãòYt∞øEﬁu4/—wÖ±ßÖ˙.∂∂D/—ye∑6L/—Ãª¬ﬁŸp«Oπcg≥∂v,ê¢ñZ*Y!∆ûYÆØoqöf|ˆ÷e<∑3—QI≠Ã&én.ö:ip ˙ñ{;]AEàÏòSFx∆∏∆Y%å∞Æº»Î{N{+MKA=i£4Ú∆îuFÂAú§∑RÕ’uVR∑≠=¥∫¡x&≥„´√5ó^U“6Enë¶uƒÆ1#ã∑e€ãßˇ‘√     @  9Éµnk++qY[ä‹÷VÊ≤≤∑∏¨≠≈n J  ‹9s[ä‹¬59∫ât‚∑ïï∏¨ ˇ’√     ê  9r`‡rÄpÄ    pˇ÷√      9  é@  p 8  .   ?ˇ◊√       ‰ »   Ä     ˇ–√       ê   r8       ˇ—√        ê       ¿  ˇ“√                    ?ˇ”√                    ?ˇ‘√                    ?ˇ’√                    ?ˇ÷√                    ?ˇ◊√                    ?ˇŸ
 endstream
 endobj
-75 0 obj
+83 0 obj
 <<
 /BitsPerComponent 8
 /ColorSpace 10 0 R
@@ -5777,7 +6359,7 @@ endobj
 /Height 60
 /Intent /RelativeColorimetric
 /Name /X
-/SMask 76 0 R
+/SMask 84 0 R
 /Subtype /Image
 /Type /XObject
 /Width 60
@@ -5799,7 +6381,7 @@ G:†
 6ç:‘T=∏!,¬>Ï<›‹xÚ¯ŒÎÂ{+∞88<ùûbÄÑEQŒ¿¢Zpxpp∞ƒœ˛~0∞≥Ωππ˘Õ⁄⁄/˛≥WH{e˝?y˙tcgkxhgˇ⁄¯ˆ…„«Îè=¸Í´èﬁ¯Õ´¶ª_˜Î~›ØÔŸ˙è  ¿å¯Ì
 endstream
 endobj
-76 0 obj
+84 0 obj
 <<
 /BitsPerComponent 8
 /ColorSpace /DeviceGray
@@ -5823,7 +6405,7 @@ HâÏ÷K(DQ¿Òc»4»#ƒPbJ3õ	±0;!Jf#Ii$•<R"Õ∆¬FäíGöIŸ≤X!%Jâ∆#3eÑ…wàöÔûsœ7;e˛˚
 T˙Oô„”}É"ïÚàá-˝∂$ï gé{Yyøøôü¡ö[fx'Û”uÃÓπøù˜p©øLÖñ_©ÚJj[€Õ∫Ë–\∏?’ß  •>Ú
 endstream
 endobj
-77 0 obj
+85 0 obj
 <<
 /BitsPerComponent 8
 /ColorSpace 10 0 R
@@ -5831,7 +6413,7 @@ endobj
 /Height 60
 /Intent /RelativeColorimetric
 /Name /X
-/SMask 78 0 R
+/SMask 86 0 R
 /Subtype /Image
 /Type /XObject
 /Width 60
@@ -5853,7 +6435,7 @@ stream
 ,Ç $DCísïh	Ï ÕÙa=$Å4Ä ≈?¢jï2  Ç ?ˇŸ
 endstream
 endobj
-78 0 obj
+86 0 obj
 <<
 /BitsPerComponent 8
 /ColorSpace /DeviceGray
@@ -5876,7 +6458,7 @@ HâÏ’M(√a¿Òá±X+;¨ee•4VñHëÂ2ÖÌ@©Â5N^rRRîpêŸAéDyi^JQ [$"ôó±√ÏÒGK˚˝üÁˇ¸vS|Ô
 z’c§¶„ œnƒZøŒíü]h˛	èR˙RßHk˘T™Oi’7EJióŒî˙+84yKD)ΩÀe€a1•tÖIuw(gŸ)•Ù(QN3E{¨AnêînFA™ë›^~3¥y¨•vhÌhJ°¬€5∞Ûx{≠•—nºıC≠˙oﬂÛÄEëd≠°6Óo˝‡-©÷÷£˚<ã∑óq¿v„ÌR$∞Ux€ÔïŸè∂ï–∆ÓcÈ≥Z“éµN%i®ÔJ™XnI3éŒ0(Qüb®◊ƒ≤§	c«ôî®&ƒ‘≠e[í∞!¢7*3Ê»ˇÈ©àK	1Ì(—˚JH“üX©Ùqçºr®+E@•≤fXrπæ<veã> ˜ÍeCàõπuz◊ÛÕ|áÆû¬¥¸Je¥ÿµ÷Ã¯‹ø™ ›Êıú
 endstream
 endobj
-79 0 obj
+87 0 obj
 <<
 /BitsPerComponent 8
 /ColorSpace 10 0 R
@@ -5884,7 +6466,7 @@ endobj
 /Height 60
 /Intent /RelativeColorimetric
 /Name /X
-/SMask 80 0 R
+/SMask 88 0 R
 /Subtype /Image
 /Type /XObject
 /Width 60
@@ -5901,7 +6483,7 @@ dÆ™π%" ¬W\ba√&bçÀúVLàä‰óÓiìÖ∞Ä±Y≥W*Ebj gÈ" %*aA¢Ïò*¥j+¨t ßõEƒœÖ¬öC!∑heX»
 ä/Èêê ˇ“FA ’†s~¶µ6Œ©sO©†º¶â©}Prj™“ûUŸµ8< ™¡ÓñX·˚í* Ä"î¿ºAŸ"»≤‰+.ôUÚkÈ¢B·∞òj ≠Z4@B† ® íh *Ëô\‡˘[†Ä Ç ˇŸ
 endstream
 endobj
-80 0 obj
+88 0 obj
 <<
 /BitsPerComponent 8
 /ColorSpace /DeviceGray
@@ -5925,34 +6507,34 @@ g`”bJ©ùI”ü0ñ6∞Ïä“+≥ûZﬁpñvËÌ$í“É(HÕX´Z°-˚¿Z⁄≠å¶t⁄1ºµáªÇ∑Œh-çÿ≈[W™÷∆‹‚≠ZÏM∂
 ∑-£úñ‹Æ≈˝°’≠{Ä‹ó·ôÃœ“≥xÏ˛fﬁÛç° H¥¸*"∑‹÷Ÿ%WÁEãüıg˚` “°ıC
 endstream
 endobj
-81 0 obj
+89 0 obj
 <<
 /Producer (pypdf)
 >>
 endobj
-82 0 obj
+90 0 obj
 <<
+/Type /Font
+/Subtype /Type1
 /BaseFont /Helvetica
-/Encoding /WinAnsiEncoding
-/Name /F1
-/Subtype /Type1
-/Type /Font
 >>
 endobj
-83 0 obj
+91 0 obj
 <<
+/Type /Font
+/Subtype /Type1
 /BaseFont /Helvetica-Bold
-/Encoding /WinAnsiEncoding
-/Name /F2
-/Subtype /Type1
-/Type /Font
 >>
 endobj
-84 0 obj
+92 0 obj
 <<
-/Length 51211
+/Length 57903
 >>
 stream
+q
+q
+q
+q
 q
 q
 /CS0 cs 0.964 0.964 0.964  scn
@@ -8622,7 +9204,7 @@ BT
 ET
 BT
 1 0 0 1 408 202 Tm
-(CAPELTON US OPERATIONS) Tj
+() Tj
 T*
 ET
 0.392157 0.454902 0.545098 rg
@@ -8632,7 +9214,7 @@ BT
 ET
 BT
 1 0 0 1 408 191 Tm
-(Dallas Operations Hub \267 Dallas\054 TX) Tj
+() Tj
 T*
 ET
 0.886275 0.909804 0.941176 RG
@@ -8725,14 +9307,6 @@ ET
 Q
 
 Q
-
-endstream
-endobj
-85 0 obj
-<<
-/Length 2254
->>
-stream
 q
 0.0 0.0 609.449 793.701 re
 W
@@ -8795,7 +9369,7 @@ BT
 ET
 BT
 1 0 0 1 408 202 Tm
-(CAPELTON US OPERATIONS) Tj
+() Tj
 T*
 ET
 0.392157 0.454902 0.545098 rg
@@ -8805,7 +9379,7 @@ BT
 ET
 BT
 1 0 0 1 408 191 Tm
-(Dallas Operations Hub \267 Dallas\054 TX) Tj
+() Tj
 T*
 ET
 0.886275 0.909804 0.941176 RG
@@ -8897,106 +9471,582 @@ T*
 ET
 Q
 
+Q
+q
+0.0 0.0 609.449 793.701 re
+W
+n
+q
+1 1 1 rg
+394 0 216 230 re
+f
+Q
+q
+1 1 1 rg
+40 654 275 18 re
+f
+Q
+BT
+/F2-1 8.2 Tf
+0.118 0.161 0.231 rg
+43.18 660.1 Td
+(8\047\0550\042 L x 8\047\0550\042 W x 8\047\0556\042 H \05064 sq\056 ft\056 ext\056 \057 56 sq\056 ft\056 usable\051) Tj
+ET
+q
+1 1 1 rg
+0.796 0.835 0.882 RG
+1 w
+398 35 178 185 re
+B
+Q
+q
+0 0.694 0.251 rg
+398 216 178 4 re
+f
+Q
+BT
+/F2-1 9.5 Tf
+0.059 0.09 0.165 rg
+408 201 Td
+(CAPELTON LLC) Tj
+ET
+BT
+/F1-1 7.2 Tf
+0.392 0.455 0.545 rg
+408 190 Td
+(Texas Commercial Desk \055 Dallas\054 TX) Tj
+ET
+q
+0.886 0.91 0.941 RG
+0.7 w
+408 184 m
+566 184 l
+S
+Q
+BT
+/F2-1 8.8 Tf
+0.059 0.09 0.165 rg
+408 170 Td
+(sales\100capelton\056us) Tj
+ET
+BT
+/F2-1 7.6 Tf
+0 0.694 0.251 rg
+408 159 Td
+(https\072\057\057capelton\056us) Tj
+ET
+BT
+/F1-1 6.4 Tf
+0.392 0.455 0.545 rg
+408 149 Td
+(Email RFQs \046 Central Time Video Meetings) Tj
+ET
+q
+0.886 0.91 0.941 RG
+0.7 w
+408 143 m
+566 143 l
+S
+Q
+BT
+/F2-1 7.2 Tf
+0.059 0.09 0.165 rg
+408 131 Td
+(OPERATIONAL APPLICATIONS) Tj
+ET
+BT
+/F1-1 6.4 Tf
+0.2 0.255 0.333 rg
+408 118 Td
+(\055 Security \057 surveillance \046 access control) Tj
+ET
+BT
+/F1-1 6.4 Tf
+0.2 0.255 0.333 rg
+408 106.5 Td
+(\055 Visitor reception \046 ticketing counter) Tj
+ET
+BT
+/F1-1 6.4 Tf
+0.2 0.255 0.333 rg
+408 95 Td
+(\055 Operational jobsite supervision) Tj
+ET
+BT
+/F1-1 6.4 Tf
+0.2 0.255 0.333 rg
+408 83.5 Td
+(\055 A\057C System \050Heating upon request\051) Tj
+ET
+BT
+/F2-1 6 Tf
+0.392 0.455 0.545 rg
+408 47 Td
+(8\047\0550\042x8\047\0550\042x8\047\0556\042 \055 56 sq\056 ft\056 usable) Tj
+ET
+Q
+
+Q
+q
+0.0 0.0 609.449 793.701 re
+W
+n
+q
+1 1 1 rg
+394 0 216 230 re
+f
+Q
+q
+1 1 1 rg
+40 654 275 18 re
+f
+Q
+BT
+/F2-2 8.2 Tf
+0.118 0.161 0.231 rg
+43.18 660.1 Td
+(8\047\0550\042 L x 8\047\0550\042 W x 8\047\0556\042 H \05064 sq\056 ft\056 ext\056 \057 56 sq\056 ft\056 usable\051) Tj
+ET
+q
+1 1 1 rg
+0.796 0.835 0.882 RG
+1 w
+398 35 178 185 re
+B
+Q
+q
+0 0.694 0.251 rg
+398 216 178 4 re
+f
+Q
+BT
+/F2-2 9.5 Tf
+0.059 0.09 0.165 rg
+408 201 Td
+(CAPELTON LLC) Tj
+ET
+BT
+/F1-2 7.2 Tf
+0.392 0.455 0.545 rg
+408 190 Td
+(Texas Commercial Desk \055 Dallas\054 TX) Tj
+ET
+q
+0.886 0.91 0.941 RG
+0.7 w
+408 184 m
+566 184 l
+S
+Q
+BT
+/F2-2 8.8 Tf
+0.059 0.09 0.165 rg
+408 170 Td
+(sales\100capelton\056us) Tj
+ET
+BT
+/F2-2 7.6 Tf
+0 0.694 0.251 rg
+408 159 Td
+(https\072\057\057capelton\056us) Tj
+ET
+BT
+/F1-2 6.4 Tf
+0.392 0.455 0.545 rg
+408 149 Td
+(Email RFQs \046 Central Time Video Meetings) Tj
+ET
+q
+0.886 0.91 0.941 RG
+0.7 w
+408 143 m
+566 143 l
+S
+Q
+BT
+/F2-2 7.2 Tf
+0.059 0.09 0.165 rg
+408 131 Td
+(OPERATIONAL APPLICATIONS) Tj
+ET
+BT
+/F1-2 6.4 Tf
+0.2 0.255 0.333 rg
+408 118 Td
+(\055 Security \057 surveillance \046 access control) Tj
+ET
+BT
+/F1-2 6.4 Tf
+0.2 0.255 0.333 rg
+408 106.5 Td
+(\055 Visitor reception \046 ticketing counter) Tj
+ET
+BT
+/F1-2 6.4 Tf
+0.2 0.255 0.333 rg
+408 95 Td
+(\055 Operational jobsite supervision) Tj
+ET
+BT
+/F1-2 6.4 Tf
+0.2 0.255 0.333 rg
+408 83.5 Td
+(\055 A\057C System \050Heating upon request\051) Tj
+ET
+BT
+/F2-2 6 Tf
+0.392 0.455 0.545 rg
+408 47 Td
+(8\047\0550\042x8\047\0550\042x8\047\0556\042 \055 56 sq\056 ft\056 usable) Tj
+ET
+Q
+
+Q
+q
+0.0 0.0 609.449 793.701 re
+W
+n
+q
+1 1 1 rg
+394 0 216 230 re
+f
+Q
+q
+1 1 1 rg
+40 654 275 18 re
+f
+Q
+BT
+/F2-3 8.2 Tf
+0.118 0.161 0.231 rg
+43.18 660.1 Td
+(8\047\0550\042 L x 8\047\0550\042 W x 8\047\0556\042 H \05064 sq\056 ft\056 ext\056 \057 56 sq\056 ft\056 usable\051) Tj
+ET
+q
+1 1 1 rg
+0.796 0.835 0.882 RG
+1 w
+398 35 178 185 re
+B
+Q
+q
+0 0.694 0.251 rg
+398 216 178 4 re
+f
+Q
+BT
+/F2-3 9.5 Tf
+0.059 0.09 0.165 rg
+408 201 Td
+(CAPELTON LLC) Tj
+ET
+BT
+/F1-3 7.2 Tf
+0.392 0.455 0.545 rg
+408 190 Td
+(Texas Commercial Desk \055 Dallas\054 TX) Tj
+ET
+q
+0.886 0.91 0.941 RG
+0.7 w
+408 184 m
+566 184 l
+S
+Q
+BT
+/F2-3 8.8 Tf
+0.059 0.09 0.165 rg
+408 170 Td
+(sales\100capelton\056us) Tj
+ET
+BT
+/F2-3 7.6 Tf
+0 0.694 0.251 rg
+408 159 Td
+(https\072\057\057capelton\056us) Tj
+ET
+BT
+/F1-3 6.4 Tf
+0.392 0.455 0.545 rg
+408 149 Td
+(Email RFQs \046 Central Time Video Meetings) Tj
+ET
+q
+0.886 0.91 0.941 RG
+0.7 w
+408 143 m
+566 143 l
+S
+Q
+BT
+/F2-3 7.2 Tf
+0.059 0.09 0.165 rg
+408 131 Td
+(OPERATIONAL APPLICATIONS) Tj
+ET
+BT
+/F1-3 6.4 Tf
+0.2 0.255 0.333 rg
+408 118 Td
+(\055 Security \057 surveillance \046 access control) Tj
+ET
+BT
+/F1-3 6.4 Tf
+0.2 0.255 0.333 rg
+408 106.5 Td
+(\055 Visitor reception \046 ticketing counter) Tj
+ET
+BT
+/F1-3 6.4 Tf
+0.2 0.255 0.333 rg
+408 95 Td
+(\055 Operational jobsite supervision) Tj
+ET
+BT
+/F1-3 6.4 Tf
+0.2 0.255 0.333 rg
+408 83.5 Td
+(\055 A\057C System \050Heating upon request\051) Tj
+ET
+BT
+/F2-3 6 Tf
+0.392 0.455 0.545 rg
+408 47 Td
+(8\047\0550\042x8\047\0550\042x8\047\0556\042 \055 56 sq\056 ft\056 usable) Tj
+ET
+Q
+
+Q
+
 endstream
 endobj
-86 0 obj
-[ 84 0 R 85 0 R ]
+93 0 obj
+<<
+/Length 1514
+>>
+stream
+q
+0.0 0.0 609.449 793.701 re
+W
+n
+q
+1 1 1 rg
+394 0 216 230 re
+f
+Q
+q
+1 1 1 rg
+40 654 275 18 re
+f
+Q
+BT
+/F2-4 8.2 Tf
+0.118 0.161 0.231 rg
+43.18 660.1 Td
+(8\047\0550\042 L x 8\047\0550\042 W x 8\047\0556\042 H \05064 sq\056 ft\056 ext\056 \057 56 sq\056 ft\056 usable\051) Tj
+ET
+q
+1 1 1 rg
+0.796 0.835 0.882 RG
+1 w
+398 35 178 185 re
+B
+Q
+q
+0 0.694 0.251 rg
+398 216 178 4 re
+f
+Q
+BT
+/F2-4 9.5 Tf
+0.059 0.09 0.165 rg
+408 201 Td
+(CAPELTON LLC) Tj
+ET
+BT
+/F1-4 7.2 Tf
+0.392 0.455 0.545 rg
+408 190 Td
+(Texas Commercial Desk \055 Dallas\054 TX) Tj
+ET
+q
+0.886 0.91 0.941 RG
+0.7 w
+408 184 m
+566 184 l
+S
+Q
+BT
+/F2-4 8.8 Tf
+0.059 0.09 0.165 rg
+408 170 Td
+(sales\100capelton\056us) Tj
+ET
+BT
+/F2-4 7.6 Tf
+0 0.694 0.251 rg
+408 159 Td
+(https\072\057\057capelton\056us) Tj
+ET
+BT
+/F1-4 6.4 Tf
+0.392 0.455 0.545 rg
+408 149 Td
+(Email RFQs \046 Central Time Video Meetings) Tj
+ET
+q
+0.886 0.91 0.941 RG
+0.7 w
+408 143 m
+566 143 l
+S
+Q
+BT
+/F2-4 7.2 Tf
+0.059 0.09 0.165 rg
+408 131 Td
+(OPERATIONAL APPLICATIONS) Tj
+ET
+BT
+/F1-4 6.4 Tf
+0.2 0.255 0.333 rg
+408 118 Td
+(\055 Security \057 surveillance \046 access control) Tj
+ET
+BT
+/F1-4 6.4 Tf
+0.2 0.255 0.333 rg
+408 106.5 Td
+(\055 Visitor reception \046 ticketing counter) Tj
+ET
+BT
+/F1-4 6.4 Tf
+0.2 0.255 0.333 rg
+408 95 Td
+(\055 Operational jobsite supervision) Tj
+ET
+BT
+/F1-4 6.4 Tf
+0.2 0.255 0.333 rg
+408 83.5 Td
+(\055 A\057C System \050Heating upon request\051) Tj
+ET
+BT
+/F2-4 6 Tf
+0.392 0.455 0.545 rg
+408 47 Td
+(8\047\0550\042x8\047\0550\042x8\047\0556\042 \055 56 sq\056 ft\056 usable) Tj
+ET
+Q
+
+endstream
+endobj
+94 0 obj
+[ 92 0 R 93 0 R ]
 endobj
 xref
-0 87
+0 95
 0000000000 65535 f 
 0000000015 00000 n 
 0000000064 00000 n 
 0000000123 00000 n 
-0000000823 00000 n 
-0000000854 00000 n 
-0000049879 00000 n 
-0000052165 00000 n 
-0000052231 00000 n 
-0000052266 00000 n 
-0000054918 00000 n 
-0000054955 00000 n 
-0000057608 00000 n 
-0000057731 00000 n 
-0000057869 00000 n 
-0000057977 00000 n 
-0000058090 00000 n 
-0000058406 00000 n 
-0000058685 00000 n 
-0000065611 00000 n 
-0000066084 00000 n 
-0000066360 00000 n 
-0000076687 00000 n 
-0000077022 00000 n 
-0000077295 00000 n 
-0000084470 00000 n 
-0000085096 00000 n 
-0000085378 00000 n 
-0000093883 00000 n 
-0000094189 00000 n 
-0000094469 00000 n 
-0000100818 00000 n 
-0000101145 00000 n 
-0000101431 00000 n 
-0000108152 00000 n 
-0000108515 00000 n 
-0000108585 00000 n 
-0000108631 00000 n 
-0000108795 00000 n 
-0000108918 00000 n 
-0000108988 00000 n 
-0000109016 00000 n 
-0000109341 00000 n 
-0000109422 00000 n 
-0000109459 00000 n 
-0000602133 00000 n 
-0000602255 00000 n 
-0000603186 00000 n 
-0000604469 00000 n 
-0000605400 00000 n 
-0000605761 00000 n 
-0000605831 00000 n 
-0000605877 00000 n 
-0000606038 00000 n 
-0000606161 00000 n 
-0000606231 00000 n 
-0000606259 00000 n 
-0000606582 00000 n 
-0000606663 00000 n 
-0000607594 00000 n 
-0000608880 00000 n 
-0000609811 00000 n 
-0000610173 00000 n 
-0000610243 00000 n 
-0000610289 00000 n 
-0000610441 00000 n 
-0000610564 00000 n 
-0000610634 00000 n 
-0000610662 00000 n 
-0000610986 00000 n 
-0000611067 00000 n 
-0000611994 00000 n 
-0000613281 00000 n 
-0000614208 00000 n 
-0000625571 00000 n 
-0000630853 00000 n 
-0000633593 00000 n 
-0000634306 00000 n 
-0000635636 00000 n 
-0000636351 00000 n 
-0000637808 00000 n 
-0000638519 00000 n 
-0000638559 00000 n 
-0000638667 00000 n 
-0000638780 00000 n 
-0000690045 00000 n 
-0000692352 00000 n 
+0000000927 00000 n 
+0000000958 00000 n 
+0000057519 00000 n 
+0000059085 00000 n 
+0000059151 00000 n 
+0000059186 00000 n 
+0000061838 00000 n 
+0000061875 00000 n 
+0000064528 00000 n 
+0000064651 00000 n 
+0000064789 00000 n 
+0000064897 00000 n 
+0000065005 00000 n 
+0000065076 00000 n 
+0000065147 00000 n 
+0000065218 00000 n 
+0000065331 00000 n 
+0000065444 00000 n 
+0000065520 00000 n 
+0000065596 00000 n 
+0000065672 00000 n 
+0000065988 00000 n 
+0000066267 00000 n 
+0000073193 00000 n 
+0000073666 00000 n 
+0000073942 00000 n 
+0000084269 00000 n 
+0000084604 00000 n 
+0000084877 00000 n 
+0000092052 00000 n 
+0000092678 00000 n 
+0000092960 00000 n 
+0000101465 00000 n 
+0000101771 00000 n 
+0000102051 00000 n 
+0000108400 00000 n 
+0000108727 00000 n 
+0000109013 00000 n 
+0000115734 00000 n 
+0000116097 00000 n 
+0000116167 00000 n 
+0000116213 00000 n 
+0000116377 00000 n 
+0000116500 00000 n 
+0000116570 00000 n 
+0000116598 00000 n 
+0000116923 00000 n 
+0000117004 00000 n 
+0000117041 00000 n 
+0000609715 00000 n 
+0000609837 00000 n 
+0000610768 00000 n 
+0000612051 00000 n 
+0000612982 00000 n 
+0000613343 00000 n 
+0000613413 00000 n 
+0000613459 00000 n 
+0000613620 00000 n 
+0000613743 00000 n 
+0000613813 00000 n 
+0000613841 00000 n 
+0000614164 00000 n 
+0000614245 00000 n 
+0000615176 00000 n 
+0000616462 00000 n 
+0000617393 00000 n 
+0000617755 00000 n 
+0000617825 00000 n 
+0000617871 00000 n 
+0000618023 00000 n 
+0000618146 00000 n 
+0000618216 00000 n 
+0000618244 00000 n 
+0000618568 00000 n 
+0000618649 00000 n 
+0000619576 00000 n 
+0000620863 00000 n 
+0000621790 00000 n 
+0000633153 00000 n 
+0000638435 00000 n 
+0000641175 00000 n 
+0000641888 00000 n 
+0000643218 00000 n 
+0000643933 00000 n 
+0000645390 00000 n 
+0000646101 00000 n 
+0000646141 00000 n 
+0000646212 00000 n 
+0000646288 00000 n 
+0000704245 00000 n 
+0000705812 00000 n 
 trailer
 <<
-/Size 87
+/Size 95
 /Root 1 0 R
-/Info 81 0 R
+/Info 89 0 R
 >>
 startxref
-692386
+705846
 %%EOF

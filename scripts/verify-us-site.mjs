@@ -164,11 +164,29 @@ for (const chunkUrl of referencedJsChunks) {
   });
 }
 
-// 6. Certified PDF Specs, CAPELTON LLC, Consent Mode v2 & Dual RFQ Checks
-console.log("\n--- Checking Certified Specs, Consent Mode v2, Dual RFQ & Sitemap ---");
+// 6. Certified PDF Specs, Custom Builds Hero, Consent Mode v2, Dual RFQ & Sitemap Checks
+console.log("\n--- Checking Custom Builds Hero, Specs, Restroom, Privacy, Consent Mode v2 & Sitemap ---");
+const customBuildsHtml = fs.readFileSync(path.join(outDir, "custom-builds.html"), "utf-8");
+const howWeBuildHtml = fs.readFileSync(path.join(outDir, "how-we-build.html"), "utf-8");
+const restroomHtml = fs.readFileSync(path.join(outDir, "models", "restroom-unit.html"), "utf-8");
+const privacyHtml = fs.readFileSync(path.join(outDir, "privacy-policy.html"), "utf-8");
+
 assert(usHtml.includes("CAPELTON LLC"), "US home displays CAPELTON LLC");
 assert(usHtml.includes("sales@capelton.us"), "US home displays sales@capelton.us");
 assert(usHtml.includes("Product Catalog"), "US home displays Product Catalog title");
+assert(usHtml.includes("Custom Design. Without the Premium Price Tag."), "US home displays Custom Design slogan");
+assert(usHtml.includes("Your operation is unique. Your workspace should be too."), "US home displays Custom Design complementary copy");
+assert(usHtml.includes("Standardize what works. Customize what matters."), "US home displays Capelton philosophy");
+assert(usHtml.includes("Discuss Your Custom Project"), "US home displays Discuss Your Custom Project CTA");
+assert(customBuildsHtml.includes("Custom Design. Without the Premium Price Tag."), "/custom-builds displays Custom Design slogan");
+assert(customBuildsHtml.includes("Standardize what works. Customize what matters."), "/custom-builds displays Capelton philosophy");
+assert(customBuildsHtml.includes("Conceptual Render") && customBuildsHtml.includes("Real Custom Deployment"), "/custom-builds distinguishes conceptual renders vs real deployments");
+assert(!howWeBuildHtml.includes("Certified Specs"), "/how-we-build has 0 'Certified Specs' references");
+assert(!restroomHtml.includes("Verified directly against official Capelton US"), "/models/restroom-unit does NOT claim finalized/verified specs while in development");
+assert(restroomHtml.includes("Currently in Development - Inquire About Availability"), "/models/restroom-unit displays development status banner");
+assert(privacyHtml.includes("Google Calendar") && privacyHtml.includes("Google Meet"), "/privacy-policy documents Google Calendar & Google Meet");
+assert(privacyHtml.includes("@capelton.us"), "/privacy-policy documents @capelton.us corporate mailboxes");
+assert(usHtml.includes("Direct Manufacturer Warranty"), "US comparator displays homologated Direct Manufacturer Warranty");
 assert(usHtml.includes("146 sq. ft."), "US home displays 8×20 ft net usable interior area (146 sq. ft.)");
 assert(usHtml.includes("206 sq. ft."), "US home displays 8×28 ft net usable interior area (206 sq. ft.)");
 assert(usHtml.includes("56 sq. ft."), "US home displays 8×8 ft net usable interior area (56 sq. ft.)");

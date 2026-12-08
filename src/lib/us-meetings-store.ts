@@ -2,6 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import scheduleConfig from "@/config/us-meeting-schedule.json";
+import {
+  BusyInterval,
+  centralLocalToUtcDate,
+  queryGoogleCalendarFreeBusy,
+} from "@/lib/google-calendar";
 
 export interface MeetingAttribution {
   utm_source?: string;
@@ -13,7 +18,11 @@ export interface MeetingAttribution {
 }
 
 export interface MeetingBooking {
-  bookingId: string;
+  referenceId: string; // Unified CAP-US-YYYYMM-XXXX project reference
+  bookingId: string; // Alias of referenceId for backward compatibility
+  manageToken: string; // Secure token for self-service cancel / reschedule links
+  calendarEventId?: string | null;
+  calendarMode: "google_calendar" | "webhook" | "simulation";
   status: "confirmed" | "cancelled";
   date: string; // YYYY-MM-DD (Central Time)
   timeCT: string; // HH:mm (24h Central Time)
@@ -41,6 +50,7 @@ export interface AvailableDateSlot {
     timeCT: string;
     labelCT: string;
     available: boolean;
+    blockedReason?: "grace_window" | "booked" | "calendar_busy";
   }[];
 }
 
@@ -62,6 +72,26 @@ const WEEKDAY_KEYS: WeekdayKey[] = [
   "friday",
   "saturday",
 ];
+
+/**
+ * Generates a unique project reference number: CAP-US-YYYYMM-XXXX
+ */
+export function generateProjectReferenceId(): string {
+  const ym = new Date().toISOString().slice(0, 7).replace("-", "");
+  const suffix = crypto.randomInt(1000, 10000);
+  return `CAP-US-${ym}-${suffix}`;
+}
+
+export function generateManageToken(): string {
+  return crypto.randomBytes(24).toString("hex");
+}
+
+export function getMinNoticeMinutes(): number {
+  return (
+    (scheduleConfig as { minNoticeMinutes?: number }).minNoticeMinutes ??
+    (scheduleConfig.minNoticeHours || 1) * 60
+  );
+}
 
 function getStorePath(): string {
   return process.env.MEETINGS_STORE_PATH || "/tmp/capelton-us-meetings.json";
@@ -99,23 +129,16 @@ export function formatTimeCT(time24: string): string {
   return `${h12}:${String(m).padStart(2, "0")} ${suffix} CT`;
 }
 
-function getNowInCentralParts(): { dateStr: string; minutesSinceMidnight: number } {
-  const now = new Date();
+function getCentralDateString(now: Date): string {
   const fmt = new Intl.DateTimeFormat("en-CA", {
     timeZone: scheduleConfig.timeZone,
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
   });
   const parts = fmt.formatToParts(now);
   const get = (type: string) => parts.find((p) => p.type === type)?.value || "00";
-  const dateStr = `${get("year")}-${get("month")}-${get("day")}`;
-  const hour = Number(get("hour")) % 24;
-  const minute = Number(get("minute"));
-  return { dateStr, minutesSinceMidnight: hour * 60 + minute };
+  return `${get("year")}-${get("month")}-${get("day")}`;
 }
 
 function addDaysToYmd(ymd: string, days: number): string {
@@ -148,41 +171,100 @@ function formatDateLabel(ymd: string): { weekdayLabel: string; dateLabel: string
   return { weekdayLabel, dateLabel };
 }
 
-export function getAvailableSchedule(): {
+function overlapsBusy(
+  slotStartMs: number,
+  slotEndMs: number,
+  busyIntervals: BusyInterval[]
+): boolean {
+  return busyIntervals.some((interval) => {
+    const busyStart = Date.parse(interval.start);
+    const busyEnd = Date.parse(interval.end);
+    return Number.isFinite(busyStart) && Number.isFinite(busyEnd) && slotStartMs < busyEnd && slotEndMs > busyStart;
+  });
+}
+
+/**
+ * Computes real Central Time availability combining:
+ * 1) Configurable windows in src/config/us-meeting-schedule.json
+ * 2) Strict 60-minute grace window (now + 60 min) so Paulina never gets unscheduled last-minute calls
+ * 3) Local anti-double-booking store
+ * 4) Live Google Calendar FreeBusy API (`CAPELTON US | Sales & Meetings`) when configured
+ */
+export async function getAvailableSchedule(referenceNow?: Date): Promise<{
+  calendarName: string;
+  hostName: string;
   timeZone: string;
   timeZoneLabel: string;
   slotDurationMinutes: number;
+  minNoticeMinutes: number;
   meetingPlatform: string;
+  calendarMode: "google_calendar" | "simulation";
   dates: AvailableDateSlot[];
-} {
+}> {
+  const now = referenceNow || new Date();
+  const minNoticeMinutes = getMinNoticeMinutes();
+  const graceCutoffMs = now.getTime() + minNoticeMinutes * 60 * 1000;
+  const durationMs = (scheduleConfig.slotDurationMinutes || 30) * 60 * 1000;
+  const windowDays = scheduleConfig.bookingWindowDays || 14;
+
+  const todayCT = getCentralDateString(now);
+  const endDateCT = addDaysToYmd(todayCT, windowDays + 1);
+
+  const freeBusyResult = await queryGoogleCalendarFreeBusy(
+    now.toISOString(),
+    centralLocalToUtcDate(endDateCT, "23:59").toISOString()
+  );
+
   const bookings = readAllBookings().filter((b) => b.status === "confirmed");
   const bookedKeys = new Set(bookings.map((b) => `${b.date}__${b.timeCT}`));
   const blockedDates = new Set(scheduleConfig.blockedDates || []);
-  const { dateStr: todayCT, minutesSinceMidnight: nowMinutesCT } = getNowInCentralParts();
-  const minNoticeMinutes = (scheduleConfig.minNoticeHours || 2) * 60;
 
   const dates: AvailableDateSlot[] = [];
-  const windowDays = scheduleConfig.bookingWindowDays || 14;
 
   for (let offset = 0; offset <= windowDays; offset++) {
     const candidateDate = addDaysToYmd(todayCT, offset);
     if (blockedDates.has(candidateDate)) continue;
 
     const weekdayKey = getWeekdayForYmd(candidateDate);
-    const daySlots = (scheduleConfig.weeklyAvailability as Record<WeekdayKey, string[]>)[weekdayKey] || [];
+    const daySlots =
+      (scheduleConfig.weeklyAvailability as Record<WeekdayKey, string[]>)[weekdayKey] || [];
     if (daySlots.length === 0) continue;
 
     const slots = daySlots.map((timeCT) => {
-      const [h, m] = timeCT.split(":").map(Number);
-      const slotMinutes = h * 60 + m;
-      const isPastNotice =
-        offset === 0 && slotMinutes < nowMinutesCT + minNoticeMinutes;
-      const isBooked = bookedKeys.has(`${candidateDate}__${timeCT}`);
+      const slotStartMs = centralLocalToUtcDate(candidateDate, timeCT).getTime();
+      const slotEndMs = slotStartMs + durationMs;
+
+      if (slotStartMs < graceCutoffMs) {
+        return {
+          timeCT,
+          labelCT: formatTimeCT(timeCT),
+          available: false,
+          blockedReason: "grace_window" as const,
+        };
+      }
+
+      if (bookedKeys.has(`${candidateDate}__${timeCT}`)) {
+        return {
+          timeCT,
+          labelCT: formatTimeCT(timeCT),
+          available: false,
+          blockedReason: "booked" as const,
+        };
+      }
+
+      if (overlapsBusy(slotStartMs, slotEndMs, freeBusyResult.busy)) {
+        return {
+          timeCT,
+          labelCT: formatTimeCT(timeCT),
+          available: false,
+          blockedReason: "calendar_busy" as const,
+        };
+      }
 
       return {
         timeCT,
         labelCT: formatTimeCT(timeCT),
-        available: !isPastNotice && !isBooked,
+        available: true,
       };
     });
 
@@ -198,44 +280,62 @@ export function getAvailableSchedule(): {
   }
 
   return {
+    calendarName: scheduleConfig.calendarName || "CAPELTON US | Sales & Meetings",
+    hostName: scheduleConfig.hostName || "Paulina",
     timeZone: scheduleConfig.timeZone,
     timeZoneLabel: scheduleConfig.timeZoneLabel,
     slotDurationMinutes: scheduleConfig.slotDurationMinutes,
+    minNoticeMinutes,
     meetingPlatform: scheduleConfig.meetingPlatform,
+    calendarMode: freeBusyResult.mode,
     dates,
   };
 }
 
-export function isSlotValidAndOpen(
+/**
+ * Validates that a Central Time slot respects:
+ * - Schedule windows & blocked dates
+ * - Strict 60-minute grace window (now + 60 min)
+ * - No local duplicate booking
+ * - No Google Calendar FreeBusy overlap
+ */
+export async function isSlotValidAndOpen(
   date: string,
   timeCT: string,
-  excludeBookingId?: string
-): { valid: boolean; reason?: string } {
+  excludeReferenceId?: string,
+  referenceNow?: Date
+): Promise<{ valid: boolean; reason?: string; code?: string }> {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(timeCT)) {
-    return { valid: false, reason: "Invalid date or time format." };
+    return { valid: false, reason: "Invalid date or time format.", code: "INVALID_FORMAT" };
   }
 
   const blockedDates = new Set(scheduleConfig.blockedDates || []);
   if (blockedDates.has(date)) {
-    return { valid: false, reason: "Selected date is unavailable." };
+    return { valid: false, reason: "Selected date is unavailable.", code: "BLOCKED_DATE" };
   }
 
   const weekdayKey = getWeekdayForYmd(date);
   const allowedSlots =
     (scheduleConfig.weeklyAvailability as Record<WeekdayKey, string[]>)[weekdayKey] || [];
   if (!allowedSlots.includes(timeCT)) {
-    return { valid: false, reason: "Selected time slot is outside Central Time commercial hours." };
+    return {
+      valid: false,
+      reason: "Selected time slot is outside Central Time commercial hours.",
+      code: "OUTSIDE_HOURS",
+    };
   }
 
-  const { dateStr: todayCT, minutesSinceMidnight: nowMinutesCT } = getNowInCentralParts();
-  if (date < todayCT) {
-    return { valid: false, reason: "Cannot book a date in the past." };
-  }
-  if (date === todayCT) {
-    const [h, m] = timeCT.split(":").map(Number);
-    if (h * 60 + m < nowMinutesCT + (scheduleConfig.minNoticeHours || 2) * 60) {
-      return { valid: false, reason: "Selected time slot requires more advance notice." };
-    }
+  const now = referenceNow || new Date();
+  const minNoticeMinutes = getMinNoticeMinutes();
+  const slotStartMs = centralLocalToUtcDate(date, timeCT).getTime();
+  const graceCutoffMs = now.getTime() + minNoticeMinutes * 60 * 1000;
+
+  if (slotStartMs < graceCutoffMs) {
+    return {
+      valid: false,
+      reason: `Meetings must be scheduled at least ${minNoticeMinutes} minutes in advance so our specialist can prepare for your project.`,
+      code: "GRACE_WINDOW",
+    };
   }
 
   const bookings = readAllBookings();
@@ -244,65 +344,40 @@ export function isSlotValidAndOpen(
       b.status === "confirmed" &&
       b.date === date &&
       b.timeCT === timeCT &&
-      b.bookingId !== excludeBookingId
+      b.referenceId !== excludeReferenceId &&
+      b.bookingId !== excludeReferenceId
   );
 
   if (conflict) {
     return {
       valid: false,
       reason: "That Central Time slot was just reserved. Please select another available time.",
+      code: "SLOT_CONFLICT",
+    };
+  }
+
+  const durationMs = (scheduleConfig.slotDurationMinutes || 30) * 60 * 1000;
+  const freeBusy = await queryGoogleCalendarFreeBusy(
+    new Date(slotStartMs).toISOString(),
+    new Date(slotStartMs + durationMs).toISOString()
+  );
+
+  if (overlapsBusy(slotStartMs, slotStartMs + durationMs, freeBusy.busy)) {
+    return {
+      valid: false,
+      reason: "That Central Time slot is occupied on our sales calendar. Please select another time.",
+      code: "CALENDAR_BUSY",
     };
   }
 
   return { valid: true };
 }
 
-export async function provisionGoogleMeetLink(booking: {
-  bookingId: string;
-  date: string;
-  timeCT: string;
-  contactName: string;
-  companyName: string;
-  businessEmail: string;
-  selectedModel: string;
-}): Promise<string> {
-  const webhookOrCalendar = process.env.GOOGLE_MEET_WEBHOOK_OR_CALENDAR_ID || "";
-
-  // If a webhook URL is configured, invoke it to generate a live Google Meet / Calendar link
-  if (webhookOrCalendar.startsWith("http://") || webhookOrCalendar.startsWith("https://")) {
-    try {
-      const resp = await fetch(webhookOrCalendar, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "create_meeting",
-          timeZone: scheduleConfig.timeZone,
-          durationMinutes: scheduleConfig.slotDurationMinutes,
-          ...booking,
-        }),
-      });
-      if (resp.ok) {
-        const data = await resp.json();
-        if (typeof data?.meetingLink === "string" && data.meetingLink.startsWith("http")) {
-          return data.meetingLink;
-        }
-      }
-    } catch (err) {
-      console.error("[CAPELTON US MEET WEBHOOK ERROR]:", err);
-    }
-  }
-
-  // Deterministic Google Meet room reference fallback (or calendar invite link)
-  const chars = "abcdefghjkmnpqrstuvwxyz";
-  const seg = (len: number) =>
-    Array.from({ length: len }, () => chars[crypto.randomInt(chars.length)]).join("");
-  return `${scheduleConfig.defaultMeetingBaseUrl}/${seg(3)}-${seg(4)}-${seg(3)}`;
-}
-
 export function createBookingRecord(
-  input: Omit<MeetingBooking, "bookingId" | "status" | "timeLabelCT" | "durationMinutes" | "sequence" | "createdAt" | "updatedAt"> & {
-    bookingId: string;
-  }
+  input: Omit<
+    MeetingBooking,
+    "status" | "timeLabelCT" | "durationMinutes" | "sequence" | "createdAt" | "updatedAt"
+  >
 ): MeetingBooking {
   const bookings = readAllBookings();
   const conflict = bookings.find(
@@ -328,17 +403,42 @@ export function createBookingRecord(
   return record;
 }
 
-export function rescheduleBookingRecord(
-  bookingId: string,
-  businessEmail: string,
-  newDate: string,
-  newTimeCT: string
-): MeetingBooking {
+function findMatchingBookingIndex(
+  bookings: MeetingBooking[],
+  referenceId: string,
+  businessEmail?: string,
+  manageToken?: string
+): number {
+  const normalizedRef = referenceId.trim().toUpperCase();
+  return bookings.findIndex((b) => {
+    const idMatches =
+      (b.referenceId || b.bookingId).toUpperCase() === normalizedRef ||
+      b.bookingId.toUpperCase() === normalizedRef;
+    if (!idMatches) return false;
+
+    if (manageToken && b.manageToken && manageToken.trim() === b.manageToken) {
+      return true;
+    }
+    if (businessEmail && b.businessEmail.toLowerCase() === businessEmail.trim().toLowerCase()) {
+      return true;
+    }
+    return false;
+  });
+}
+
+export async function rescheduleBookingRecord(params: {
+  referenceId: string;
+  businessEmail?: string;
+  manageToken?: string;
+  newDate: string;
+  newTimeCT: string;
+}): Promise<MeetingBooking> {
   const bookings = readAllBookings();
-  const idx = bookings.findIndex(
-    (b) =>
-      b.bookingId.toUpperCase() === bookingId.trim().toUpperCase() &&
-      b.businessEmail.toLowerCase() === businessEmail.trim().toLowerCase()
+  const idx = findMatchingBookingIndex(
+    bookings,
+    params.referenceId,
+    params.businessEmail,
+    params.manageToken
   );
 
   if (idx === -1) {
@@ -348,16 +448,20 @@ export function rescheduleBookingRecord(
     throw new Error("ALREADY_CANCELLED");
   }
 
-  const check = isSlotValidAndOpen(newDate, newTimeCT, bookings[idx].bookingId);
+  const check = await isSlotValidAndOpen(
+    params.newDate,
+    params.newTimeCT,
+    bookings[idx].referenceId || bookings[idx].bookingId
+  );
   if (!check.valid) {
     throw new Error(check.reason || "SLOT_CONFLICT");
   }
 
   const updated: MeetingBooking = {
     ...bookings[idx],
-    date: newDate,
-    timeCT: newTimeCT,
-    timeLabelCT: formatTimeCT(newTimeCT),
+    date: params.newDate,
+    timeCT: params.newTimeCT,
+    timeLabelCT: formatTimeCT(params.newTimeCT),
     sequence: (bookings[idx].sequence || 0) + 1,
     updatedAt: new Date().toISOString(),
   };
@@ -367,12 +471,17 @@ export function rescheduleBookingRecord(
   return updated;
 }
 
-export function cancelBookingRecord(bookingId: string, businessEmail: string): MeetingBooking {
+export function cancelBookingRecord(params: {
+  referenceId: string;
+  businessEmail?: string;
+  manageToken?: string;
+}): MeetingBooking {
   const bookings = readAllBookings();
-  const idx = bookings.findIndex(
-    (b) =>
-      b.bookingId.toUpperCase() === bookingId.trim().toUpperCase() &&
-      b.businessEmail.toLowerCase() === businessEmail.trim().toLowerCase()
+  const idx = findMatchingBookingIndex(
+    bookings,
+    params.referenceId,
+    params.businessEmail,
+    params.manageToken
   );
 
   if (idx === -1) {

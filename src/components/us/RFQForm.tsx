@@ -17,6 +17,7 @@ import {
   RefreshCw,
   XCircle,
   ExternalLink,
+  Bell,
 } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
 import { SITE_US_CONFIG } from "@/config/site-us";
@@ -38,7 +39,7 @@ const US_SOLUTION_OPTIONS = [
   "8×28 ft Mobile Office",
   "8×8 ft Portable Booth",
   "Modular Restroom Unit",
-  "Custom Project / Other",
+  "Custom Builds / Custom Design",
 ] as const;
 
 const EXACT_CONFIRMATION_MESSAGE =
@@ -50,6 +51,7 @@ interface SlotOption {
   timeCT: string;
   labelCT: string;
   available: boolean;
+  blockedReason?: "grace_window" | "booked" | "calendar_busy";
 }
 
 interface DateSchedule {
@@ -62,6 +64,7 @@ interface DateSchedule {
 interface ConfirmationState {
   mode: FollowUpMode;
   referenceId: string;
+  manageToken?: string;
   date?: string;
   timeLabelCT?: string;
   meetingLink?: string;
@@ -73,7 +76,7 @@ function resolveSolutionName(val?: string | null): string {
   if (!val) return "8×20 ft Mobile Office";
   const normalized = val.trim().toLowerCase();
   if (normalized.includes("custom") || normalized.includes("other")) {
-    return "Custom Project / Other";
+    return "Custom Builds / Custom Design";
   }
   if (normalized.includes("restroom")) {
     return "Modular Restroom Unit";
@@ -101,7 +104,7 @@ function formatTime24ToCT(time24: string): string {
 
 /**
  * Client-side Central Time schedule builder from src/config/us-meeting-schedule.json
- * Used immediately on load and as a fallback if /api/meetings is unreachable in preview.
+ * Enforces the 60-minute grace window (now + 60 min) as immediate UI guidance and preview fallback.
  */
 function buildLocalCentralSchedule(): DateSchedule[] {
   const weekdayKeys = [
@@ -128,7 +131,8 @@ function buildLocalCentralSchedule(): DateSchedule[] {
   const get = (t: string) => parts.find((p) => p.type === t)?.value || "00";
   const todayStr = `${get("year")}-${get("month")}-${get("day")}`;
   const nowMinutes = (Number(get("hour")) % 24) * 60 + Number(get("minute"));
-  const minNotice = (scheduleConfig.minNoticeHours || 2) * 60;
+  const minNoticeMinutes =
+    (scheduleConfig as { minNoticeMinutes?: number }).minNoticeMinutes ?? 60;
   const blocked = new Set(scheduleConfig.blockedDates || []);
 
   const [ty, tm, td] = todayStr.split("-").map(Number);
@@ -148,8 +152,13 @@ function buildLocalCentralSchedule(): DateSchedule[] {
 
     const slots: SlotOption[] = rawSlots.map((timeCT) => {
       const [h, m] = timeCT.split(":").map(Number);
-      const available = offset > 0 || h * 60 + m >= nowMinutes + minNotice;
-      return { timeCT, labelCT: formatTime24ToCT(timeCT), available };
+      const isWithinGraceWindow = offset === 0 && h * 60 + m < nowMinutes + minNoticeMinutes;
+      return {
+        timeCT,
+        labelCT: formatTime24ToCT(timeCT),
+        available: !isWithinGraceWindow,
+        ...(isWithinGraceWindow ? { blockedReason: "grace_window" as const } : {}),
+      };
     });
 
     if (slots.some((s) => s.available)) {
@@ -172,6 +181,8 @@ function buildLocalCentralSchedule(): DateSchedule[] {
 interface RFQFormCoreProps extends RFQFormProps {
   urlModel?: string | null;
   urlType?: string | null;
+  urlManageRef?: string | null;
+  urlManageToken?: string | null;
 }
 
 function RFQFormCore({
@@ -180,9 +191,11 @@ function RFQFormCore({
   embedded = false,
   urlModel,
   urlType,
+  urlManageRef,
+  urlManageToken,
 }: RFQFormCoreProps) {
   const initialModel = resolveSolutionName(
-    urlType === "custom" ? "Custom Project / Other" : urlModel || selectedModelCode
+    urlType === "custom" ? "Custom Builds / Custom Design" : urlModel || selectedModelCode
   );
 
   const [formData, setFormData] = useState({
@@ -194,7 +207,9 @@ function RFQFormCore({
     notes: "",
   });
 
-  const [followUpMode, setFollowUpMode] = useState<FollowUpMode>("email");
+  const [followUpMode, setFollowUpMode] = useState<FollowUpMode>(
+    urlManageRef ? "video_meeting" : "email"
+  );
   const [scheduleDates, setScheduleDates] = useState<DateSchedule[]>(() =>
     buildLocalCentralSchedule()
   );
@@ -206,9 +221,10 @@ function RFQFormCore({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<ConfirmationState | null>(null);
 
-  // Manage existing booking (reschedule / cancel)
-  const [showManagePanel, setShowManagePanel] = useState(false);
-  const [manageBookingId, setManageBookingId] = useState("");
+  // Manage existing booking (reschedule / cancel via secure token or reference + email)
+  const [showManagePanel, setShowManagePanel] = useState(Boolean(urlManageRef));
+  const [manageRefId, setManageRefId] = useState(urlManageRef || "");
+  const [manageToken, setManageToken] = useState(urlManageToken || "");
   const [manageEmail, setManageEmail] = useState("");
   const [manageNewDate, setManageNewDate] = useState("");
   const [manageNewTimeCT, setManageNewTimeCT] = useState("");
@@ -222,7 +238,8 @@ function RFQFormCore({
     setLoadingSlots(true);
     try {
       const resp = await fetch("/api/meetings", { cache: "no-store" });
-      if (resp.ok) {
+      const isJson = resp.headers.get("content-type")?.includes("application/json");
+      if (resp.ok && isJson) {
         const data = await resp.json();
         if (Array.isArray(data?.dates) && data.dates.length > 0) {
           setScheduleDates(data.dates);
@@ -235,7 +252,7 @@ function RFQFormCore({
         }
       }
     } catch {
-      // Fallback gracefully to local schedule config
+      // Fallback gracefully to local Central Time schedule config
     } finally {
       setLoadingSlots(false);
     }
@@ -254,9 +271,18 @@ function RFQFormCore({
   }, [followUpMode, showManagePanel, fetchLiveAvailability]);
 
   useEffect(() => {
+    if (urlManageRef) {
+      setFollowUpMode("video_meeting");
+      setShowManagePanel(true);
+      setManageRefId(urlManageRef);
+      if (urlManageToken) setManageToken(urlManageToken);
+    }
+  }, [urlManageRef, urlManageToken]);
+
+  useEffect(() => {
     if (urlType === "custom") {
-      setFormData((prev) => ({ ...prev, selectedModel: "Custom Project / Other" }));
-      if (onModelChange) onModelChange("Custom Project / Other");
+      setFormData((prev) => ({ ...prev, selectedModel: "Custom Builds / Custom Design" }));
+      if (onModelChange) onModelChange("Custom Builds / Custom Design");
     } else if (urlModel) {
       const resolved = resolveSolutionName(urlModel);
       setFormData((prev) => ({ ...prev, selectedModel: resolved }));
@@ -345,21 +371,22 @@ function RFQFormCore({
         const isJson = response.headers.get("content-type")?.includes("application/json");
         const data = isJson ? await response.json() : null;
 
-        if (!response.ok) {
-          throw new Error(data?.error || "Unable to submit quote request.");
+        if (!response.ok || !data?.success) {
+          throw new Error(data?.error || "Unable to submit quote request right now.");
         }
 
-        const quoteId = data?.quoteId || "CAP-US-CONFIRMED";
+        const referenceId = data.referenceId || data.quoteId;
         setConfirmation({
           mode: "email",
-          referenceId: quoteId,
-          message: data?.message || EXACT_CONFIRMATION_MESSAGE,
+          referenceId,
+          message: data.message || EXACT_CONFIRMATION_MESSAGE,
         });
 
+        // Strictly PII-free conversion event dispatched ONLY on confirmed submission
         trackUsRfqEmailSubmitted({
           model_selected: formData.selectedModel,
           delivery_region: formData.jobSiteZip,
-          quote_id: quoteId,
+          reference_id: referenceId,
         });
       } else {
         const chosenDate = activeDay!.date;
@@ -382,29 +409,33 @@ function RFQFormCore({
         const isJson = response.headers.get("content-type")?.includes("application/json");
         const data = isJson ? await response.json() : null;
 
-        if (!response.ok) {
-          if (response.status === 409) {
+        if (!response.ok || !data?.success) {
+          if (response.status === 409 || response.status === 422) {
             void fetchLiveAvailability();
           }
           throw new Error(data?.error || "Unable to reserve the selected Central Time slot.");
         }
 
-        const bookingId = data?.bookingId || "CAP-MTG-CONFIRMED";
-        setManageBookingId(bookingId);
+        const referenceId = data.referenceId || data.bookingId;
+        setManageRefId(referenceId);
+        if (data.manageToken) setManageToken(data.manageToken);
         setManageEmail(formData.businessEmail);
+
         setConfirmation({
           mode: "video_meeting",
-          referenceId: bookingId,
-          date: data?.date || chosenDate,
-          timeLabelCT: data?.timeLabelCT || formatTime24ToCT(selectedTimeCT),
-          meetingLink: data?.meetingLink,
-          message: data?.message || EXACT_CONFIRMATION_MESSAGE,
+          referenceId,
+          manageToken: data.manageToken,
+          date: data.date || chosenDate,
+          timeLabelCT: data.timeLabelCT || formatTime24ToCT(selectedTimeCT),
+          meetingLink: data.meetingLink,
+          message: data.message || EXACT_CONFIRMATION_MESSAGE,
         });
 
+        // Strictly PII-free conversion event fired ONLY after video meeting reservation is confirmed
         trackUsVideoMeetingBooked({
           model_selected: formData.selectedModel,
           delivery_region: formData.jobSiteZip,
-          booking_id: bookingId,
+          reference_id: referenceId,
           meeting_date_ct: `${chosenDate} ${selectedTimeCT} CT`,
         });
       }
@@ -419,8 +450,7 @@ function RFQFormCore({
       setErrorMessage(
         `${msg} You may retry or send your details directly to ${SITE_US_CONFIG.email}.`
       );
-      // Preserve mailto option on server outage without losing user input
-      if (msg.toLowerCase().includes("fetch") || msg.toLowerCase().includes("unexpected")) {
+      if (msg.toLowerCase().includes("fetch") || msg.toLowerCase().includes("right now")) {
         setConfirmation({
           mode: followUpMode,
           referenceId: "DIRECT-EMAIL",
@@ -437,10 +467,15 @@ function RFQFormCore({
 
   const handleReschedule = async () => {
     setManageStatus(null);
-    if (!manageBookingId.trim() || !manageEmail.trim() || !manageDay?.date || !manageNewTimeCT) {
+    if (
+      !manageRefId.trim() ||
+      (!manageEmail.trim() && !manageToken.trim()) ||
+      !manageDay?.date ||
+      !manageNewTimeCT
+    ) {
       setManageStatus({
         type: "error",
-        text: "Enter your Booking Reference, email, and choose a new Central Time slot.",
+        text: "Enter your Project Reference Number, email (or secure token), and choose a new Central Time slot.",
       });
       return;
     }
@@ -451,8 +486,9 @@ function RFQFormCore({
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          bookingId: manageBookingId.trim(),
-          businessEmail: manageEmail.trim(),
+          referenceId: manageRefId.trim(),
+          businessEmail: manageEmail.trim() || undefined,
+          manageToken: manageToken.trim() || undefined,
           newDate: manageDay.date,
           newTimeCT: manageNewTimeCT,
         }),
@@ -464,9 +500,9 @@ function RFQFormCore({
 
       setManageStatus({
         type: "success",
-        text: `Meeting ${data.bookingId} rescheduled to ${data.date} · ${data.timeLabelCT}. Confirmation sent via email.`,
+        text: `Meeting ${data.referenceId} rescheduled to ${data.date} · ${data.timeLabelCT}. Updated invite sent.`,
       });
-      if (confirmation && confirmation.referenceId === data.bookingId) {
+      if (confirmation && confirmation.referenceId === data.referenceId) {
         setConfirmation({
           ...confirmation,
           date: data.date,
@@ -486,10 +522,10 @@ function RFQFormCore({
 
   const handleCancelBooking = async () => {
     setManageStatus(null);
-    if (!manageBookingId.trim() || !manageEmail.trim()) {
+    if (!manageRefId.trim() || (!manageEmail.trim() && !manageToken.trim())) {
       setManageStatus({
         type: "error",
-        text: "Enter your Booking Reference and corporate email to cancel.",
+        text: "Enter your Project Reference Number and corporate email (or secure token) to cancel.",
       });
       return;
     }
@@ -500,8 +536,9 @@ function RFQFormCore({
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          bookingId: manageBookingId.trim(),
-          businessEmail: manageEmail.trim(),
+          referenceId: manageRefId.trim(),
+          businessEmail: manageEmail.trim() || undefined,
+          manageToken: manageToken.trim() || undefined,
         }),
       });
       const data = await resp.json();
@@ -511,7 +548,7 @@ function RFQFormCore({
 
       setManageStatus({
         type: "success",
-        text: `Meeting ${data.bookingId} has been cancelled and the time slot is now released.`,
+        text: `Meeting ${data.referenceId} has been cancelled and the time slot is now released.`,
       });
       void fetchLiveAvailability();
     } catch (err: unknown) {
@@ -556,7 +593,7 @@ function RFQFormCore({
             </span>
 
             <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">
-              Reference ID:{" "}
+              Project Reference:{" "}
               <span className="font-mono text-capelton-green">{confirmation.referenceId}</span>
             </h3>
 
@@ -588,6 +625,12 @@ function RFQFormCore({
                   <span className="font-semibold text-capelton-green">
                     {confirmation.date} · {confirmation.timeLabelCT}
                   </span>
+                </div>
+              )}
+              {confirmation.mode === "video_meeting" && (
+                <div className="flex justify-between py-1 border-b border-white/5">
+                  <span className="text-neutral-400">Calendar Reminders:</span>
+                  <span className="font-semibold text-white">Immediate &amp; 30 min prior</span>
                 </div>
               )}
               {confirmation.meetingLink && (
@@ -825,7 +868,7 @@ function RFQFormCore({
             <textarea
               name="notes"
               rows={3}
-              placeholder="Share layout preference (Open Plan, Private Office, w/ Restroom), quantity, or target delivery window..."
+              placeholder="Share layout preference (Open Plan, Private Office, w/ Restroom, Custom Design), quantity, or target delivery window..."
               value={formData.notes}
               onChange={handleChange}
               className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-neutral-500 text-xs sm:text-sm focus:outline-none focus:border-capelton-green transition-colors"
@@ -856,7 +899,7 @@ function RFQFormCore({
                   <span>Send via Email</span>
                 </div>
                 <p className="text-[11px] text-neutral-400 leading-snug">
-                  Receive your quote &amp; technical submittals directly from {SITE_US_CONFIG.email}.
+                  Receive a Project Reference Number &amp; quote directly from {SITE_US_CONFIG.email}.
                 </p>
               </button>
 
@@ -877,7 +920,7 @@ function RFQFormCore({
                   <span>Schedule Video Meeting</span>
                 </div>
                 <p className="text-[11px] text-neutral-400 leading-snug">
-                  Reserve a 30-min Google Meet consultation in Central Time (CT).
+                  Book a 30-min Google Meet consultation in Central Time (CT) with live availability.
                 </p>
               </button>
             </div>
@@ -888,11 +931,18 @@ function RFQFormCore({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-xs font-bold text-white">
                     <Calendar className="w-4 h-4 text-capelton-green" />
-                    <span>Select Date &amp; Time — {scheduleConfig.timeZoneLabel}</span>
+                    <span>{scheduleConfig.calendarName} · {scheduleConfig.timeZoneLabel}</span>
                   </div>
                   <span className="text-[11px] text-neutral-400 inline-flex items-center gap-1">
                     <Clock className="w-3 h-3 text-capelton-green" />
                     <span>{scheduleConfig.slotDurationMinutes} min · {scheduleConfig.meetingPlatform}</span>
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2 text-[11px] text-neutral-400 bg-white/[0.03] px-3 py-2 rounded-xl border border-white/10">
+                  <Bell className="w-3.5 h-3.5 text-capelton-green shrink-0" />
+                  <span>
+                    Slots starting within 60 minutes are automatically held so our specialist can review your project beforehand. Calendar invite includes automatic reminders.
                   </span>
                 </div>
 
@@ -983,14 +1033,14 @@ function RFQFormCore({
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <input
                           type="text"
-                          placeholder="Booking ID (e.g. CAP-MTG-...)"
-                          value={manageBookingId}
-                          onChange={(e) => setManageBookingId(e.target.value)}
+                          placeholder="Project Ref (e.g. CAP-US-...)"
+                          value={manageRefId}
+                          onChange={(e) => setManageRefId(e.target.value)}
                           className="px-3 py-2 rounded-lg bg-white/10 border border-white/15 text-white text-xs"
                         />
                         <input
                           type="email"
-                          placeholder="Corporate Email used"
+                          placeholder={manageToken ? "Verified via secure link" : "Corporate Email used"}
                           value={manageEmail}
                           onChange={(e) => setManageEmail(e.target.value)}
                           className="px-3 py-2 rounded-lg bg-white/10 border border-white/15 text-white text-xs"
@@ -1136,13 +1186,13 @@ function RFQFormCore({
               Tell Us About Your Project
             </h2>
             <p className="text-sm sm:text-base text-neutral-300 font-normal leading-relaxed">
-              Submit your project requirements via email to {SITE_US_CONFIG.email} or schedule a Central Time (CT) video meeting with our team.
+              Submit your project requirements via email to {SITE_US_CONFIG.email} or schedule a Central Time (CT) Google Meet consultation with our commercial specialist.
             </p>
           </div>
         </FadeIn>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Side: Commercial Support Info (Zero phone numbers) */}
+          {/* Left Side: Commercial Support Info */}
           <div className="lg:col-span-4 space-y-6">
             <div className="p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md">
               <h4 className="text-base font-bold text-white mb-3 flex items-center gap-2">
@@ -1150,7 +1200,7 @@ function RFQFormCore({
                 <span>Direct Factory Support</span>
               </h4>
               <p className="text-xs text-neutral-300 leading-relaxed mb-4">
-                Every commercial inquiry includes published technical spec sheets, layout guidance, and coordinated delivery planning across Texas.
+                Every inquiry receives a unique Project Reference Number, published technical spec sheets, and coordinated Texas delivery planning.
               </p>
               <div className="space-y-2.5 text-xs text-neutral-300">
                 <div className="flex items-center gap-2">
@@ -1163,11 +1213,11 @@ function RFQFormCore({
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-capelton-green shrink-0" />
-                  <span>Email RFQs or Central Time video meetings</span>
+                  <span>Email RFQs or Central Time Google Meet</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-capelton-green shrink-0" />
-                  <span>Standardized &amp; custom layout options</span>
+                  <span>Standardized &amp; Custom Design options</span>
                 </div>
               </div>
             </div>
@@ -1201,8 +1251,18 @@ function RFQFormWithParams(props: RFQFormProps) {
   const searchParams = useSearchParams();
   const urlModel = searchParams?.get("model");
   const urlType = searchParams?.get("type");
+  const urlManageRef = searchParams?.get("manageRef");
+  const urlManageToken = searchParams?.get("token");
 
-  return <RFQFormCore {...props} urlModel={urlModel} urlType={urlType} />;
+  return (
+    <RFQFormCore
+      {...props}
+      urlModel={urlModel}
+      urlType={urlType}
+      urlManageRef={urlManageRef}
+      urlManageToken={urlManageToken}
+    />
+  );
 }
 
 export default function RFQForm(props: RFQFormProps) {

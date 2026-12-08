@@ -7,7 +7,13 @@ export interface SmtpConfig {
   port: number;
   user: string;
   pass: string;
+  salesEmail: string;
+  paulinaEmail: string;
   marcosEmail: string;
+  andrewEmail: string;
+  financeEmail: string;
+  productionEmail: string;
+  designEmail: string;
 }
 
 export interface EmailAttachment {
@@ -34,12 +40,19 @@ export interface SendMailResult {
 }
 
 export function getUsSmtpConfig(): SmtpConfig {
+  const salesEmail = process.env.SALES_EMAIL || process.env.SMTP_USER || "sales@capelton.us";
   return {
     host: process.env.SMTP_HOST || "smtp.office365.com",
     port: Number(process.env.SMTP_PORT || "587"),
-    user: process.env.SMTP_USER || "sales@capelton.us",
+    user: process.env.SMTP_USER || salesEmail,
     pass: process.env.SMTP_PASS || "",
-    marcosEmail: process.env.MARCOS_EMAIL || process.env.SMTP_USER || "sales@capelton.us",
+    salesEmail,
+    paulinaEmail: process.env.PAULINA_EMAIL || "paulina@capelton.us",
+    marcosEmail: process.env.MARCOS_EMAIL || "marcos@capelton.us",
+    andrewEmail: process.env.ANDREW_EMAIL || "andrew@capelton.us",
+    financeEmail: process.env.FINANCE_EMAIL || "finance@capelton.us",
+    productionEmail: process.env.PRODUCTION_EMAIL || "production@capelton.us",
+    designEmail: process.env.DESIGN_EMAIL || "design@capelton.us",
   };
 }
 
@@ -128,10 +141,6 @@ function buildMimeMessage(
   return `${headers.join("\r\n")}\r\n\r\n${parts.join("\r\n")}\r\n`;
 }
 
-/**
- * Lightweight zero-dependency SMTP client supporting Microsoft 365 STARTTLS (port 587)
- * and SMTPS (port 465).
- */
 async function sendRawSmtp(
   config: SmtpConfig,
   envelopeFrom: string,
@@ -160,7 +169,6 @@ async function sendRawSmtp(
         const onData = (chunk: Buffer) => {
           buffer += chunk.toString("utf8");
           const lines = buffer.split("\r\n");
-          // Check complete multi-line or single-line SMTP response
           for (let i = 0; i < lines.length - 1; i++) {
             const line = lines[i];
             if (/^\d{3} /.test(line)) {
@@ -228,7 +236,6 @@ async function sendRawSmtp(
           await sendCommand(`EHLO ${ehloHost}`, [250]);
         }
 
-        // Microsoft 365 supports AUTH LOGIN
         await sendCommand("AUTH LOGIN", [334]);
         await sendCommand(Buffer.from(config.user, "utf8").toString("base64"), [334]);
         await sendCommand(Buffer.from(config.pass, "utf8").toString("base64"), [235]);
@@ -239,7 +246,6 @@ async function sendRawSmtp(
         }
 
         await sendCommand("DATA", [354]);
-        // Dot-stuff lines beginning with "." per RFC 5321
         const stuffed = rawMessage.replace(/\r\n\./g, "\r\n..");
         socket.write(`${stuffed}\r\n.\r\n`);
         const dataResp = await readResponse();
@@ -299,9 +305,9 @@ export async function sendUsEmail(options: SendMailOptions): Promise<SendMailRes
     };
   }
 
-  // If SMTP_PASS is not configured in environment, log safely without failing UX
-  if (!config.pass) {
-    console.log("[CAPELTON US MAILER - DRY RUN (SMTP_PASS not set)]", {
+  // Safe simulation / dry-run when SMTP_PASS is not yet provisioned
+  if (!config.pass || config.pass.includes("REPLACE_WITH")) {
+    console.log("[CAPELTON US MAILER - SIMULATION MODE (SMTP_PASS not active)]", {
       host: config.host,
       port: config.port,
       from: config.user,
@@ -335,6 +341,7 @@ export function buildMeetingIcs(params: {
   location: string;
   organizerEmail: string;
   attendeeEmail: string;
+  hostEmail?: string;
   status?: "CONFIRMED" | "CANCELLED";
   sequence?: number;
 }): string {
@@ -352,6 +359,11 @@ export function buildMeetingIcs(params: {
   const status = params.status || "CONFIRMED";
   const method = status === "CANCELLED" ? "CANCEL" : "REQUEST";
   const escapedDesc = params.description.replace(/\n/g, "\\n");
+
+  const attendees = [`ATTENDEE;RSVP=TRUE:mailto:${params.attendeeEmail}`];
+  if (params.hostEmail && params.hostEmail.toLowerCase() !== params.attendeeEmail.toLowerCase()) {
+    attendees.push(`ATTENDEE;RSVP=TRUE:mailto:${params.hostEmail}`);
+  }
 
   return [
     "BEGIN:VCALENDAR",
@@ -384,9 +396,19 @@ export function buildMeetingIcs(params: {
     `DESCRIPTION:${escapedDesc}`,
     `LOCATION:${params.location}`,
     `ORGANIZER;CN=CAPELTON LLC:mailto:${params.organizerEmail}`,
-    `ATTENDEE;RSVP=TRUE:mailto:${params.attendeeEmail}`,
+    ...attendees,
     `STATUS:${status}`,
     `SEQUENCE:${params.sequence ?? 0}`,
+    "BEGIN:VALARM",
+    "ACTION:DISPLAY",
+    "DESCRIPTION:Capelton US Video Meeting starts in 30 minutes",
+    "TRIGGER:-PT30M",
+    "END:VALARM",
+    "BEGIN:VALARM",
+    "ACTION:DISPLAY",
+    "DESCRIPTION:Capelton US Video Meeting is starting now",
+    "TRIGGER:PT0M",
+    "END:VALARM",
     "END:VEVENT",
     "END:VCALENDAR",
   ].join("\r\n");

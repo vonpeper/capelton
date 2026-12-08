@@ -6,19 +6,13 @@ import Link from "next/link";
 import {
   Box,
   Users,
-  ArrowRight,
-  CheckCircle2,
   Layers,
-  Sparkles,
-  Mail,
   FileText,
   Eye,
   Clock,
-  Network,
 } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
 import { US_MODELS, USModelDetail } from "@/data/us-models";
-import { SITE_US_CONFIG } from "@/config/site-us";
 
 export type USModel = USModelDetail;
 export const US_MODELS_DATA: USModelDetail[] = US_MODELS;
@@ -42,13 +36,13 @@ export default function ModelsCatalogUS({ onSelectModelForQuote }: ModelsCatalog
               Mobile Solutions for Your Operation
             </h2>
             <p className="text-sm sm:text-base text-[#6e6e73] font-normal leading-relaxed">
-              Standardized modular configurations engineered for jobsite operations in Texas, backed by official imperial product specifications.
+              Standardized modular configurations engineered for jobsite operations in Texas, backed by published imperial product specifications.
             </p>
           </div>
         </FadeIn>
 
         {/* 4 Core Solutions Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-6 mb-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-6">
           {US_MODELS_DATA.map((model, idx) => (
             <FadeIn key={model.slug} direction="up" delay={idx * 80}>
               <div className="bg-white rounded-2xl p-5 xl:p-6 border border-black/[0.06] hover:border-black/20 hover:shadow-md transition-all duration-200 flex flex-col justify-between h-full group">
@@ -105,10 +99,10 @@ export default function ModelsCatalogUS({ onSelectModelForQuote }: ModelsCatalog
                     <div className="flex items-center justify-between gap-2">
                       <span className="flex items-center gap-1.5 text-neutral-500 font-medium">
                         <Layers className="w-3.5 h-3.5 text-capelton-green shrink-0" />
-                        <span>Usable Area:</span>
+                        <span>Usable Floor Area:</span>
                       </span>
                       <span className="font-bold text-capelton-green truncate">
-                        {model.usableAreaSqFt ? `${model.usableAreaSqFt} sq. ft. (net)` : "TBD"}
+                        {model.usableAreaSqFt ? `${model.usableAreaSqFt} sq. ft. (net)` : "In Development"}
                       </span>
                     </div>
 
@@ -170,89 +164,6 @@ export default function ModelsCatalogUS({ onSelectModelForQuote }: ModelsCatalog
             </FadeIn>
           ))}
         </div>
-
-        {/* Custom Modular Builds Mini-Section */}
-        <FadeIn direction="up">
-          <div
-            id="custom-builds"
-            className="rounded-3xl p-7 sm:p-10 bg-[#0f141c] text-white relative overflow-hidden border border-white/10 shadow-xl scroll-mt-24"
-          >
-            <div className="absolute top-1/2 right-10 -translate-y-1/2 w-[400px] h-[250px] bg-capelton-green/15 rounded-full blur-[120px] pointer-events-none" />
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-              <div className="lg:col-span-8">
-                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider text-capelton-green bg-capelton-green/10 border border-capelton-green/20 mb-3">
-                  <Sparkles className="w-3 h-3" />
-                  <span>CUSTOM MODULAR BUILDS</span>
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
-                  Custom Modular Builds
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-300 max-w-2xl font-normal leading-relaxed mb-6">
-                  Every operation has unique layout requirements. We configure custom dimensions, interior partitions, Air Conditioning Systems (heating available upon request), and electrical distributions tailored to your project.
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs text-neutral-200 mb-2">
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-capelton-green shrink-0 mt-0.5" />
-                    <div>
-                      <span className="font-bold text-white block">Tailored Layouts &amp; Partitions</span>
-                      <span className="text-neutral-400 text-[11px]">Private offices, collaborative areas, restrooms, and custom door/window placements.</span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-2.5">
-                    <Network className="w-4 h-4 text-capelton-green shrink-0 mt-0.5" />
-                    <div>
-                      <span className="font-bold text-white block">Multi-Unit Configurations</span>
-                      <span className="text-neutral-400 text-[11px]">Coordinated modular arrangements for expanded site offices and project teams.</span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-capelton-green shrink-0 mt-0.5" />
-                    <div>
-                      <span className="font-bold text-white block">Air Conditioning &amp; Electrical Options</span>
-                      <span className="text-neutral-400 text-[11px]">Air Conditioning System (heating upon request), voice &amp; data outlets, and custom circuits.</span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-capelton-green shrink-0 mt-0.5" />
-                    <div>
-                      <span className="font-bold text-white block">Interior Finishes &amp; Branding</span>
-                      <span className="text-neutral-400 text-[11px]">SPC rigid core flooring, built-in melamine workstations, and exterior branding options.</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="lg:col-span-4 flex flex-col gap-3 justify-center">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSelectModelForQuote("Custom Project / Other");
-                    const el = document.getElementById("rfq");
-                    if (el) el.scrollIntoView({ behavior: "smooth" });
-                  }}
-                  className="w-full py-3.5 px-6 rounded-full text-xs font-bold text-white bg-capelton-green hover:bg-[#009435] transition-all shadow-xs flex items-center justify-center gap-2 group cursor-pointer whitespace-nowrap"
-                >
-                  <FileText className="w-4 h-4" />
-                  <span>Discuss Your Custom Project</span>
-                  <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                </button>
-
-                <a
-                  href={`mailto:${SITE_US_CONFIG.email}?subject=Custom%20Modular%20Build%20Inquiry`}
-                  className="w-full py-3 px-6 rounded-full text-xs font-semibold text-center text-white bg-white/10 hover:bg-white/15 border border-white/20 transition-all flex items-center justify-center gap-2 whitespace-nowrap"
-                >
-                  <Mail className="w-3.5 h-3.5 text-capelton-green" />
-                  <span>Email {SITE_US_CONFIG.email}</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </FadeIn>
       </div>
     </section>
   );

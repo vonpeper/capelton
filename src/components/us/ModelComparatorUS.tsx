@@ -359,6 +359,19 @@ export default function ModelComparatorUS({ onSelectModelForQuote }: ModelCompar
 
                 <tr className="bg-white">
                   <td className="py-3 px-4 sm:px-6 font-semibold text-neutral-800 flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5 text-capelton-green shrink-0" />
+                    <span>Direct Manufacturer Warranty</span>
+                  </td>
+                  <td className="py-3 px-4 sm:px-6 text-neutral-700 text-xs">
+                    {modelA.warranty}
+                  </td>
+                  <td className="py-3 px-4 sm:px-6 text-neutral-700 text-xs">
+                    {modelB.warranty}
+                  </td>
+                </tr>
+
+                <tr className="bg-neutral-50/50">
+                  <td className="py-3 px-4 sm:px-6 font-semibold text-neutral-800 flex items-center gap-1.5">
                     <FileDown className="w-3.5 h-3.5 text-capelton-green shrink-0" />
                     <span>Technical Spec Sheet</span>
                   </td>

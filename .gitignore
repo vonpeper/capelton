@@ -34,5 +34,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local scratch artifacts
+# local scratch artifacts & runtime data fallback logs
 /scratch/
+/data/

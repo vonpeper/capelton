@@ -1,4 +1,6 @@
 import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
 import scheduleConfig from "@/config/us-meeting-schedule.json";
 
 export interface BusyInterval {
@@ -35,6 +37,8 @@ export interface UsTeamRouting {
   productionEmail: string;
   designEmail: string;
   calendarIdSales: string;
+  calendarIdDesign: string;
+  calendarIdVisits: string;
   calendarName: string;
 }
 
@@ -53,8 +57,30 @@ export function getUsTeamRouting(): UsTeamRouting {
       !process.env.GOOGLE_MEET_WEBHOOK_OR_CALENDAR_ID.startsWith("http")
         ? process.env.GOOGLE_MEET_WEBHOOK_OR_CALENDAR_ID
         : ""),
+    calendarIdDesign: process.env.GOOGLE_CALENDAR_ID_DESIGN || "",
+    calendarIdVisits: process.env.GOOGLE_CALENDAR_ID_VISITS || "",
     calendarName: scheduleConfig.calendarName || "CAPELTON US | Sales & Meetings",
   };
+}
+
+function appendCalendarSimLog(entry: Record<string, unknown>): void {
+  const candidates = [
+    process.env.CALENDAR_SIM_LOG_PATH || path.join(process.cwd(), "data", "us-calendar-sim.jsonl"),
+    "/tmp/capelton-us-calendar-sim.jsonl",
+  ];
+  const line = `${JSON.stringify({ timestamp: new Date().toISOString(), ...entry })}\n`;
+  for (const filePath of candidates) {
+    try {
+      const dir = path.dirname(filePath);
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+      fs.appendFileSync(filePath, line, "utf-8");
+      return;
+    } catch {
+      // Try next writable fallback path
+    }
+  }
 }
 
 function base64UrlEncode(input: Buffer | string): string {
@@ -399,12 +425,27 @@ export async function createGoogleCalendarMeetEvent(
   }
 
   // 3. Safe Simulation / Dry-Run Mode (when corporate accounts / Google credentials are not yet active)
-  return {
+  const simResult: CalendarEventResult = {
     mode: "simulation",
     calendarEventId: `sim-${input.referenceId}`,
     meetingLink: generateSimulatedMeetLink(),
     calendarId: routing.calendarIdSales || "CAPELTON_US_SALES_SIMULATION",
   };
+  appendCalendarSimLog({
+    action: "create_event",
+    calendarName: routing.calendarName,
+    hostEmail: routing.paulinaEmail,
+    referenceId: input.referenceId,
+    date: input.date,
+    timeCT: input.timeCT,
+    durationMinutes: input.durationMinutes,
+    prospectEmail: input.businessEmail,
+    companyName: input.companyName,
+    selectedModel: input.selectedModel,
+    reminders: ["0m", "30m"],
+    ...simResult,
+  });
+  return simResult;
 }
 
 export async function updateGoogleCalendarEvent(params: {
@@ -415,6 +456,14 @@ export async function updateGoogleCalendarEvent(params: {
 }): Promise<boolean> {
   const routing = getUsTeamRouting();
   if (!params.calendarEventId || params.calendarEventId.startsWith("sim-") || !routing.calendarIdSales) {
+    appendCalendarSimLog({
+      action: "reschedule_event",
+      calendarName: routing.calendarName,
+      calendarEventId: params.calendarEventId || null,
+      newDate: params.newDate,
+      newTimeCT: params.newTimeCT,
+      durationMinutes: params.durationMinutes,
+    });
     return false;
   }
 
@@ -451,6 +500,11 @@ export async function updateGoogleCalendarEvent(params: {
 export async function deleteGoogleCalendarEvent(calendarEventId?: string | null): Promise<boolean> {
   const routing = getUsTeamRouting();
   if (!calendarEventId || calendarEventId.startsWith("sim-") || !routing.calendarIdSales) {
+    appendCalendarSimLog({
+      action: "cancel_event",
+      calendarName: routing.calendarName,
+      calendarEventId: calendarEventId || null,
+    });
     return false;
   }
 

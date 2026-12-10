@@ -1,6 +1,28 @@
 import net from "node:net";
 import tls from "node:tls";
 import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+
+function appendOutboxLog(entry: Record<string, unknown>): void {
+  const candidates = [
+    process.env.OUTBOX_LOG_PATH || path.join(process.cwd(), "data", "us-outbox-log.jsonl"),
+    "/tmp/capelton-us-outbox-log.jsonl",
+  ];
+  const line = `${JSON.stringify({ timestamp: new Date().toISOString(), ...entry })}\n`;
+  for (const filePath of candidates) {
+    try {
+      const dir = path.dirname(filePath);
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+      fs.appendFileSync(filePath, line, "utf-8");
+      return;
+    } catch {
+      // Try next writable fallback path
+    }
+  }
+}
 
 export interface SmtpConfig {
   host: string;
@@ -305,17 +327,22 @@ export async function sendUsEmail(options: SendMailOptions): Promise<SendMailRes
     };
   }
 
-  // Safe simulation / dry-run when SMTP_PASS is not yet provisioned
+  // Safe simulation / dry-run with disk audit log when SMTP_PASS is not yet provisioned
   if (!config.pass || config.pass.includes("REPLACE_WITH")) {
-    console.log("[CAPELTON US MAILER - SIMULATION MODE (SMTP_PASS not active)]", {
+    const logPayload = {
+      mode: "dry_run",
       host: config.host,
       port: config.port,
       from: config.user,
       to: toList,
       cc: ccList,
+      replyTo: options.replyTo || null,
       subject: options.subject,
+      attachments: (options.attachments || []).map((a) => a.filename),
       messageId,
-    });
+    };
+    console.log("[CAPELTON US MAILER - SIMULATION MODE (SMTP_PASS not active)]", logPayload);
+    appendOutboxLog(logPayload);
     return { sent: true, mode: "dry_run", messageId };
   }
 
@@ -323,10 +350,29 @@ export async function sendUsEmail(options: SendMailOptions): Promise<SendMailRes
 
   try {
     await sendRawSmtp(config, config.user, recipients, rawMime);
+    appendOutboxLog({
+      mode: "smtp",
+      status: "sent",
+      from: config.user,
+      to: toList,
+      cc: ccList,
+      subject: options.subject,
+      messageId,
+    });
     return { sent: true, mode: "smtp", messageId };
   } catch (error) {
     const errMsg = error instanceof Error ? error.message : String(error);
     console.error("[CAPELTON US MAILER ERROR]:", errMsg);
+    appendOutboxLog({
+      mode: "smtp_fallback_disk",
+      status: "queued_on_disk",
+      from: config.user,
+      to: toList,
+      cc: ccList,
+      subject: options.subject,
+      messageId,
+      error: errMsg,
+    });
     return { sent: false, mode: "smtp", messageId, error: errMsg };
   }
 }

@@ -215,6 +215,23 @@ assert(nginxConf.includes("location = /models/cmv6m2 { return 301 https://capelt
 assert(nginxConf.includes("location = /api/rfq"), "Nginx proxies /api/rfq to capelton-api");
 assert(nginxConf.includes("location = /api/meetings"), "Nginx proxies /api/meetings to capelton-api");
 
+// Env template verification (3 calendars + corporate mailboxes + disk fallback paths)
+const envExample = fs.readFileSync(path.join(rootDir, "deploy/capelton-api.env.example"), "utf-8");
+[
+  "PAULINA_EMAIL=paulina@capelton.us",
+  "MARCOS_EMAIL=marcos@capelton.us",
+  "ANDREW_EMAIL=andrew@capelton.us",
+  "SALES_EMAIL=sales@capelton.us",
+  "GOOGLE_CALENDAR_ID_SALES=",
+  "GOOGLE_CALENDAR_ID_DESIGN=",
+  "GOOGLE_CALENDAR_ID_VISITS=",
+  "GOOGLE_SERVICE_ACCOUNT_JSON=",
+  "OUTBOX_LOG_PATH=",
+  "RFQ_STORE_PATH=",
+].forEach((needle) => {
+  assert(envExample.includes(needle), `capelton-api.env.example includes ${needle}`);
+});
+
 // 7. Verify Mexican Models & PDFs Remain Intact
 console.log("\n--- Checking Mexican Model Pages & Spec Sheets Remain Intact ---");
 assert(fs.existsSync(path.join(outDir, "modelos", "cm6m.html")), "out/modelos/cm6m.html intact");

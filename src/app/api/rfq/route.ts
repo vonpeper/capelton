@@ -1,6 +1,28 @@
+import fs from "node:fs";
+import path from "node:path";
 import { NextResponse } from "next/server";
 import { sendUsEmail, getUsSmtpConfig } from "@/lib/us-mailer";
 import { generateProjectReferenceId } from "@/lib/us-meetings-store";
+
+function persistRfqFallback(record: Record<string, unknown>): void {
+  const candidates = [
+    process.env.RFQ_STORE_PATH || path.join(process.cwd(), "data", "us-rfqs.jsonl"),
+    "/tmp/capelton-us-rfqs.jsonl",
+  ];
+  const line = `${JSON.stringify({ createdAt: new Date().toISOString(), ...record })}\n`;
+  for (const filePath of candidates) {
+    try {
+      const dir = path.dirname(filePath);
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+      fs.appendFileSync(filePath, line, "utf-8");
+      return;
+    } catch {
+      // Try next writable fallback path
+    }
+  }
+}
 
 export interface RFQPayload {
   companyName: string;
@@ -161,6 +183,21 @@ export async function POST(request: Request) {
       subject: `Capelton US — Quote Request Confirmation (${referenceId})`,
       text: clientText,
       html: clientHtml,
+    });
+
+    persistRfqFallback({
+      referenceId,
+      contactName: body.contactName.trim(),
+      companyName: body.companyName.trim(),
+      businessEmail: body.businessEmail.trim(),
+      phone: body.phone?.trim() || "",
+      jobSiteZip: body.jobSiteZip.trim(),
+      selectedModel: body.selectedModel.trim(),
+      notes: notesText,
+      attribution: body.attribution || {},
+      routedTo: smtp.paulinaEmail,
+      ccBackup: ccBackup || [],
+      deliveryMode: internalMail.mode,
     });
 
     return NextResponse.json(

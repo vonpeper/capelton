@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120" width="300" height="120">
-  <rect width="300" height="120" fill="none"/>
-  <text x="50%" y="68%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="52" letter-spacing="4" fill="#1b365d">SEMAR</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="320" height="120" role="img" aria-label="SEMAR - Secretaría de Marina">
+  <rect width="320" height="120" fill="none"/>
+  <line x1="36" y1="22" x2="284" y2="22" stroke="#1d1d1f" stroke-width="3.5"/>
+  <text x="160" y="60" dominant-baseline="middle" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="900" font-size="50" letter-spacing="6" fill="#1d1d1f">SEMAR</text>
+  <line x1="36" y1="84" x2="284" y2="84" stroke="#1d1d1f" stroke-width="2"/>
+  <text x="160" y="99" dominant-baseline="middle" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="700" font-size="12.5" letter-spacing="2.2" fill="#1d1d1f">SECRETARÍA DE MARINA</text>
 </svg>

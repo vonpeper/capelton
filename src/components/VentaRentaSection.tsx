@@ -1,132 +1,122 @@
 "use client";
 
 import React from "react";
-import { MessageCircle, CheckCircle2, ArrowRight, ShieldCheck, Clock, Sparkles } from "lucide-react";
+import { MessageCircle, CheckCircle2, ArrowRight, Building2, Clock } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
 import { useLanguage } from "@/context/LanguageContext";
-import { useCMSContent } from "@/context/CMSContext";
+import { CONTACT_INFO, getCommercialWhatsAppUrl } from "@/lib/data";
 import { trackWhatsAppClick } from "@/lib/analytics";
-import { CONTACT_INFO } from "@/lib/data";
 
 export default function VentaRentaSection() {
   const { t, language } = useLanguage();
-  const { data } = useCMSContent();
-  const vr = data.ventaRenta;
+  const ventaWaUrl = getCommercialWhatsAppUrl("venta", language);
+  const rentaWaUrl = getCommercialWhatsAppUrl("renta", language);
 
   return (
-    <section id="modalidades" className="py-20 sm:py-28 bg-[#f5f5f7] text-[#1d1d1f] relative overflow-hidden scroll-mt-20">
+    <section
+      id="venta-renta"
+      className="py-16 sm:py-24 bg-[#f5f5f7] text-[#1d1d1f] relative overflow-hidden scroll-mt-24"
+    >
+      <span id="modalidades" className="absolute -top-24 pointer-events-none" />
       <span id="cotizacion" className="absolute -top-24 pointer-events-none" />
-      {/* Ambient Breathing Radial Pulse in Capelton Green */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-gradient-to-r from-capelton-green/12 via-capelton-green/4 to-transparent rounded-full blur-[150px] pointer-events-none animate-pulse duration-[5000ms]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <FadeIn direction="up">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <span className="text-xs sm:text-sm font-semibold text-capelton-green uppercase tracking-wider block mb-2">
-              {t("Modalidades de Adquisición", "Acquisition Options")}
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+            <span className="text-xs font-bold text-capelton-green uppercase tracking-wider block mb-2">
+              {t("ESQUEMAS COMERCIALES", "ACQUISITION OPTIONS")}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1d1d1f] leading-[1.1] mb-3">
-              {language === "en" ? (
-                <>
-                  Two tailored schemes.
-                  <br />
-                  Direct sale or flexible rental.
-                </>
-              ) : vr?.heading && (vr.heading.includes("<br") || vr.heading.includes("\n")) ? (
-                vr.heading.split(/<br\s*\/?>|\n/i).map((part, i) => (
-                  <React.Fragment key={i}>
-                    {i > 0 && <br />}
-                    {part.trim()}
-                  </React.Fragment>
-                ))
-              ) : (
-                <>
-                  Dos esquemas a tu medida.
-                  <br />
-                  Venta directa o Renta flexible.
-                </>
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#111827] leading-[1.1] mb-3">
+              {t(
+                "Elige el esquema ideal para tu operación",
+                "Choose the Ideal Scheme for Your Operation"
               )}
             </h2>
-            <p className="text-sm sm:text-base text-[#6e6e73] font-normal leading-relaxed">
+            <p className="text-sm sm:text-base text-[#515154] font-normal leading-relaxed">
               {t(
-                "Soluciones adaptadas a los tiempos, logística y presupuesto de tu obra o empresa.",
-                "Solutions adapted to the timeline, logistics, and budget of your site or business."
+                "Atención directa por WhatsApp para compra de unidades nuevas o renta de espacios de trabajo.",
+                "Direct WhatsApp commercial support for purchasing new units or renting mobile workspaces."
               )}
             </p>
           </div>
         </FadeIn>
 
-        {/* Dual Cards Grid: Venta Directa & Renta Flexible */}
+        {/* Dual Equal-Weight Cards Grid: COMPRA TU OFICINA MÓVIL & RENTA TU OFICINA MÓVIL */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto">
-          {/* VENTA CARD */}
-          <FadeIn direction="up" delay={80}>
-            <div className="bg-white rounded-[28px] sm:rounded-[32px] p-7 sm:p-10 shadow-[0_8px_30px_rgba(0,0,0,0.03)] border border-neutral-100 hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col justify-between h-full relative overflow-hidden group">
+          {/* COLUMNA 1: COMPRA TU OFICINA MÓVIL */}
+          <FadeIn direction="up" delay={60}>
+            <div className="bg-white rounded-[28px] sm:rounded-[32px] p-7 sm:p-10 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-black/10 hover:border-capelton-green/60 hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col justify-between h-full">
               <div>
                 <div className="flex items-center justify-between mb-5">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#86868b] bg-[#f5f5f7] px-3.5 py-1.5 rounded-full">
-                    {t("Activo Patrimonial", "Capital Asset")}
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#007a2c] bg-capelton-green/12 border border-capelton-green/30 px-3.5 py-1.5 rounded-full">
+                    {t("VENTA DIRECTA", "DIRECT PURCHASE")}
                   </span>
-                  <div className="w-9 h-9 rounded-full bg-[#f5f5f7] flex items-center justify-center text-black">
-                    <ShieldCheck className="w-5 h-5 text-capelton-green" />
+                  <div className="w-10 h-10 rounded-full bg-capelton-green/10 flex items-center justify-center">
+                    <Building2 className="w-5 h-5 text-capelton-green" />
                   </div>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-bold text-black tracking-tight mb-6">
-                  {t("Venta Directa", "Direct Sale")}
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111827] tracking-tight mb-3">
+                  {t("COMPRA TU OFICINA MÓVIL", "BUY YOUR MOBILE OFFICE")}
                 </h3>
 
-                <div className="space-y-3 mb-8">
-                  <div className="flex items-start gap-2.5">
+                <p className="text-sm text-[#515154] leading-relaxed mb-6">
+                  {t(
+                    "Una solución para empresas que necesitan espacios de trabajo de manera permanente o recurrente.",
+                    "A solid solution for companies requiring workspaces on a permanent or recurring basis."
+                  )}
+                </p>
+
+                <ul className="space-y-3 mb-8">
+                  <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-capelton-green shrink-0 mt-0.5" />
                     <span className="text-xs sm:text-sm text-[#1d1d1f]">
-                      {t(
-                        "Unidades nuevas con disponibilidad sujeta a confirmación según modelo y envíos a todo México.",
-                        "Brand-new units with availability subject to confirmation per model and nationwide shipping across Mexico."
-                      )}
+                      {t("Adquiere un activo para tu empresa.", "Acquire a long-term asset for your company.")}
                     </span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
+                  </li>
+                  <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-capelton-green shrink-0 mt-0.5" />
                     <span className="text-xs sm:text-sm text-[#1d1d1f]">
-                      {t(
-                        "Muros de panel sándwich de 3” (ignífugo y termoacústico) y pisos SPC.",
-                        "3\" sandwich panel walls (flame-retardant and thermo-acoustic) with durable SPC flooring."
-                      )}
+                      {t("Aprovecha la unidad en diferentes proyectos.", "Redeploy the unit across multiple project sites.")}
                     </span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
+                  </li>
+                  <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-capelton-green shrink-0 mt-0.5" />
                     <span className="text-xs sm:text-sm text-[#1d1d1f]">
-                      {t(
-                        "Estructura de acero de alta resistencia y garantía integral de fábrica.",
-                        "High-strength structural steel frame with comprehensive factory warranty."
-                      )}
+                      {t("Consulta nuestras opciones de personalización.", "Explore our custom layout and build options.")}
                     </span>
-                  </div>
-                </div>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-capelton-green shrink-0 mt-0.5" />
+                    <span className="text-xs sm:text-sm text-[#1d1d1f]">
+                      {t("Conoce nuestros modelos y configuraciones.", "Review our standard models and configurations.")}
+                    </span>
+                  </li>
+                </ul>
               </div>
 
-              {/* BOTÓN PROTAGÓNICO DE VENTA */}
               <div className="pt-2">
                 <a
-                  href={CONTACT_INFO.ventas.waLink}
+                  href={ventaWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackWhatsAppClick("ventas", "venta_renta_section")}
-                  className="w-full py-4 sm:py-5 px-8 rounded-full text-base font-bold text-white bg-black hover:bg-capelton-green transition-all duration-300 shadow-md hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2.5 group"
+                  data-department="ventas"
+                  data-tracking-context="venta_renta_section_venta"
+                  onClick={() => trackWhatsAppClick("ventas", "closing_venta")}
+                  className="w-full py-4 sm:py-5 px-8 rounded-full text-sm sm:text-base font-extrabold uppercase tracking-wide text-white bg-capelton-green hover:bg-capelton-darkgreen transition-all duration-300 shadow-[0_10px_28px_rgba(0,177,64,0.3)] hover:shadow-[0_14px_36px_rgba(0,177,64,0.45)] flex items-center justify-center gap-2.5 group"
                 >
-                  <MessageCircle className="w-5 h-5 fill-white" />
-                  <span>{t("Cotizar compra", "Quote for Purchase")}</span>
-                  <ArrowRight className="w-5 h-5 transform group-hover:translate-x-1.5 transition-transform" />
+                  <MessageCircle className="w-5 h-5 fill-white shrink-0" />
+                  <span>{t("COTIZAR COMPRA", "QUOTE PURCHASE")}</span>
+                  <ArrowRight className="w-5 h-5 transform motion-safe:group-hover:translate-x-1 transition-transform" />
                 </a>
-                <div className="flex items-center justify-center gap-2 mt-3 text-[11px] text-[#86868b]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-capelton-green animate-pulse" />
+                <div className="flex items-center justify-center gap-2 mt-3 text-[11px] text-[#6e6e73]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-capelton-green" />
                   <span>
                     {t("Llamada directa:", "Direct call:")}{" "}
                     <a
                       href={CONTACT_INFO.ventas.telHref}
-                      className="text-black hover:text-capelton-green font-semibold transition-colors"
+                      className="text-[#111827] hover:text-capelton-green font-semibold transition-colors"
                     >
                       {CONTACT_INFO.ventas.phone}
                     </a>
@@ -136,77 +126,87 @@ export default function VentaRentaSection() {
             </div>
           </FadeIn>
 
-          {/* RENTA CARD */}
-          <FadeIn direction="up" delay={160}>
-            <div className="bg-white rounded-[28px] sm:rounded-[32px] p-7 sm:p-10 shadow-[0_8px_30px_rgba(0,0,0,0.03)] border-2 border-capelton-green/30 hover:border-capelton-green hover:shadow-[0_16px_40px_rgba(0,177,64,0.12)] transition-all duration-300 flex flex-col justify-between h-full relative overflow-hidden group">
+          {/* COLUMNA 2: RENTA TU OFICINA MÓVIL */}
+          <FadeIn direction="up" delay={120}>
+            <div className="bg-white rounded-[28px] sm:rounded-[32px] p-7 sm:p-10 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-black/10 hover:border-[#111827]/60 hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col justify-between h-full">
               <div>
                 <div className="flex items-center justify-between mb-5">
-                  <span className="text-xs font-bold uppercase tracking-wider text-capelton-green bg-capelton-green/10 px-3.5 py-1.5 rounded-full flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>{t("Esquema Operativo", "Operating Scheme")}</span>
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-white bg-[#111827] px-3.5 py-1.5 rounded-full">
+                    {t("RENTA FLEXIBLE", "FLEXIBLE RENTAL")}
                   </span>
-                  <div className="w-9 h-9 rounded-full bg-capelton-green/10 flex items-center justify-center text-capelton-green">
-                    <Clock className="w-5 h-5 text-capelton-green" />
+                  <div className="w-10 h-10 rounded-full bg-black/[0.05] flex items-center justify-center">
+                    <Clock className="w-5 h-5 text-[#111827]" />
                   </div>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-bold text-black tracking-tight mb-6">
-                  {t("Renta Flexible", "Flexible Rental")}
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111827] tracking-tight mb-3">
+                  {t("RENTA TU OFICINA MÓVIL", "RENT YOUR MOBILE OFFICE")}
                 </h3>
 
-                <div className="space-y-3 mb-8">
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-capelton-green shrink-0 mt-0.5" />
+                <p className="text-sm text-[#515154] leading-relaxed mb-6">
+                  {t(
+                    "Una solución práctica para proyectos temporales, necesidades operativas y espacios de trabajo durante periodos determinados.",
+                    "A practical solution for temporary projects, field operations, and workspaces needed for defined timeframes."
+                  )}
+                </p>
+
+                <ul className="space-y-3 mb-8">
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#111827] shrink-0 mt-0.5" />
+                    <span className="text-xs sm:text-sm text-[#1d1d1f]">
+                      {t("Reduce el desembolso inicial.", "Reduce upfront capital outlay.")}
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#111827] shrink-0 mt-0.5" />
                     <span className="text-xs sm:text-sm text-[#1d1d1f]">
                       {t(
-                        "Contratos mensuales adaptados al cronograma y duración de tu proyecto.",
-                        "Monthly lease terms adapted to your project's timeline and duration."
+                        "Utiliza el espacio durante el periodo que lo necesites, conforme a las condiciones de contratación.",
+                        "Use the space for the period you require, subject to agreement terms."
                       )}
                     </span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-capelton-green shrink-0 mt-0.5" />
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#111827] shrink-0 mt-0.5" />
+                    <span className="text-xs sm:text-sm text-[#1d1d1f]">
+                      {t("Consulta los modelos disponibles.", "Check currently available rental models.")}
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#111827] shrink-0 mt-0.5" />
                     <span className="text-xs sm:text-sm text-[#1d1d1f]">
                       {t(
-                        "Flota en inventario con alta disponibilidad para despliegue ágil en sitio.",
-                        "Inventory fleet with high availability for rapid on-site deployment."
+                        "Evita adquirir una unidad cuando tu necesidad es temporal.",
+                        "Avoid purchasing a unit when your operational need is temporary."
                       )}
                     </span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-capelton-green shrink-0 mt-0.5" />
-                    <span className="text-xs sm:text-sm text-[#1d1d1f]">
-                      {t(
-                        "Servicio confiable y asistencia técnica directa durante todo el periodo.",
-                        "Reliable service and direct technical support throughout the entire period."
-                      )}
-                    </span>
-                  </div>
-                </div>
+                  </li>
+                </ul>
               </div>
 
-              {/* BOTÓN PROTAGÓNICO DE RENTA */}
               <div className="pt-2">
                 <a
-                  href={CONTACT_INFO.rentas.waLink}
+                  href={rentaWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackWhatsAppClick("rentas", "venta_renta_section")}
-                  className="w-full py-4 sm:py-5 px-8 rounded-full text-base font-bold text-white bg-capelton-green hover:bg-capelton-darkgreen transition-all duration-300 shadow-[0_10px_30px_rgba(0,177,64,0.35)] hover:shadow-[0_14px_40px_rgba(0,177,64,0.5)] hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2.5 group"
+                  data-department="rentas"
+                  data-tracking-context="venta_renta_section_renta"
+                  onClick={() => trackWhatsAppClick("rentas", "closing_renta")}
+                  className="w-full py-4 sm:py-5 px-8 rounded-full text-sm sm:text-base font-extrabold uppercase tracking-wide text-white bg-[#111827] hover:bg-black border border-neutral-800 transition-all duration-300 shadow-[0_10px_28px_rgba(17,24,39,0.22)] hover:shadow-[0_14px_36px_rgba(17,24,39,0.34)] flex items-center justify-center gap-2.5 group"
                 >
-                  <MessageCircle className="w-5 h-5 fill-white" />
-                  <span>{t("Consultar disponibilidad", "Check Availability")}</span>
-                  <ArrowRight className="w-5 h-5 transform group-hover:translate-x-1.5 transition-transform" />
+                  <MessageCircle className="w-5 h-5 text-capelton-green shrink-0" />
+                  <span>{t("COTIZAR RENTA", "QUOTE RENTAL")}</span>
+                  <ArrowRight className="w-5 h-5 transform motion-safe:group-hover:translate-x-1 transition-transform" />
                 </a>
-                <div className="flex items-center justify-center gap-2 mt-3 text-[11px] text-[#86868b]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-capelton-green animate-pulse" />
+                <div className="flex items-center justify-center gap-2 mt-3 text-[11px] text-[#6e6e73]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#111827]" />
                   <span>
                     {t("Llamada directa:", "Direct call:")}{" "}
                     <a
-                      href={CONTACT_INFO.rentas.telHref}
-                      className="text-black hover:text-capelton-green font-semibold transition-colors"
+                      href={CONTACT_INFO.ventas.telHref}
+                      className="text-[#111827] hover:text-capelton-green font-semibold transition-colors"
                     >
-                      {CONTACT_INFO.rentas.phone}
+                      {CONTACT_INFO.ventas.phone}
                     </a>
                   </span>
                 </div>

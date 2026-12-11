@@ -78,16 +78,16 @@ export default function NosotrosContent() {
       icon: <ThermometerSnowflake className="w-6 h-6 text-capelton-green" />,
       title: t("Muros Panel Sándwich de 3”", "3\" Insulated Sandwich Panels"),
       desc: t(
-        "Panel sándwich de 3 pulgadas con lámina pintro y pintura al horno. Con propiedades ignífugas, aislante térmico, aislante acústico y resistente al agua.",
-        "3-inch sandwich panels with pre-painted steel enamel facing. Flame-retardant, thermal-insulating, acoustic-dampening, and waterproof properties."
+        "Panel sándwich de 3 pulgadas con lámina pintro y pintura al horno. Con propiedades ignífugas, aislante térmico, aislante acústico y resistente a intemperie.",
+        "3-inch sandwich panels with pre-painted steel enamel facing. Flame-retardant, thermal-insulating, acoustic-dampening, and weather-resistant properties."
       ),
     },
     {
       icon: <Zap className="w-6 h-6 text-capelton-green" />,
       title: t("Pisos de Aleación Mineral SPC", "SPC Mineral Alloy Flooring"),
       desc: t(
-        "Piso laminado SPC (aleación de minerales con PVC) 100% impermeable, antideslizante y de extrema resistencia para tránsito rudo en obra.",
-        "Waterproof SPC rigid-core mineral alloy flooring, slip-resistant and designed for heavy-duty commercial and jobsite foot traffic."
+        "Piso laminado SPC (aleación de minerales con PVC) resistente a humedad, antideslizante y de alta durabilidad para tránsito rudo en obra.",
+        "Moisture-resistant SPC rigid-core mineral alloy flooring, slip-resistant and designed for heavy-duty commercial and jobsite foot traffic."
       ),
     },
     {

@@ -21,7 +21,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { ProductModel } from "@/lib/types";
-import { getTechnicalSheetDetails, CONTACT_INFO } from "@/lib/data";
+import { getTechnicalSheetDetails, COMMERCIAL_WHATSAPP_NUMBER } from "@/lib/data";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCMSContent } from "@/context/CMSContext";
 import { usePdfViewer } from "@/context/PdfViewerContext";
@@ -99,7 +99,7 @@ export default function ProductCard({ product, forcedLang }: ProductCardProps) {
           ) : blueprintImage ? (
             <div className="relative w-full h-full flex flex-col items-center justify-center">
               <Image
-                src={blueprintImage}
+                src={toThumbUrl(blueprintImage)}
                 alt={`Plano ${product.title}`}
                 fill
                 loading="lazy"
@@ -200,10 +200,10 @@ export default function ProductCard({ product, forcedLang }: ProductCardProps) {
               <a
                 href={
                   activeLang === "en"
-                    ? `${CONTACT_INFO.ventas.waLink}?text=${encodeURIComponent(
+                    ? `https://wa.me/${COMMERCIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(
                         `Hello, I would like to request certified engineering specs for model ${product.modelCode}`
                       )}`
-                    : `${CONTACT_INFO.ventas.waLink}?text=${encodeURIComponent(
+                    : `https://wa.me/${COMMERCIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(
                         `Hola, deseo solicitar la ficha técnica validada con Ingeniería para el modelo ${product.modelCode}`
                       )}`
                 }
@@ -226,7 +226,7 @@ export default function ProductCard({ product, forcedLang }: ProductCardProps) {
               </Link>
             )}
             <a
-              href={`${CONTACT_INFO.ventas.waLink}?text=${encodeURIComponent(
+              href={`https://wa.me/${COMMERCIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(
                 activeLang === "en"
                   ? `Hello, I would like to request a quote for model ${product.titleEn || product.title} (Purchase / Rental options).`
                   : `Hola, solicito cotización del modelo ${product.title} (Opciones de Compra / Renta).`

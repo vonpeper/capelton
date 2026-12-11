@@ -1,55 +1,74 @@
 "use client";
 
 import React from "react";
-import dynamic from "next/dynamic";
 import Hero from "@/components/Hero";
-import AppleScrollytelling from "@/components/AppleScrollytelling";
 import CategoryGrid from "@/components/CategoryGrid";
 import ModelsCatalog from "@/components/ModelsCatalog";
+import ClientsSection from "@/components/ClientsSection";
 import CustomProjectsBanner from "@/components/CustomProjectsBanner";
-import ClientsAndDistributors from "@/components/ClientsAndDistributors";
+import DuoSwitcher from "@/components/DuoSwitcher";
+import AppleScrollytelling from "@/components/AppleScrollytelling";
+import ProjectsSection from "@/components/ProjectsSection";
+import InstagramCommsConsole from "@/components/InstagramCommsConsole";
+import VexonSection from "@/components/VexonSection";
+import FaqSection from "@/components/FaqSection";
 import VentaRentaSection from "@/components/VentaRentaSection";
 import { products, categories } from "@/lib/data";
 
-const DuoSwitcher = dynamic(() => import("@/components/DuoSwitcher"), {
-  ssr: false,
-  loading: () => <div className="py-16 min-h-[480px] w-full" />,
-});
-
-const InstagramCommsConsole = dynamic(() => import("@/components/InstagramCommsConsole"), {
-  ssr: false,
-  loading: () => <div className="py-16 min-h-[420px] w-full" />,
-});
-
+/**
+ * Capelton México (capeltonmexico.com) — Orden estratégico Etapa 1 (Punto 20)
+ * 1. Hero Section
+ * 2. Catálogo de productos (#catalogo)
+ * 3. Modelos destacados — Top 6 (#modelos)
+ * 4. Nuestros clientes (#clientes)
+ * 5. Custom Design (#custom-design)
+ * 6. Comparador de unidades (#comparador)
+ * 7. Fichas técnicas y fabricación (#como-fabricamos)
+ * 8. Proyectos realizados (#proyectos)
+ * 9. Videos (#videos)
+ * 10. VEXON (#vexon)
+ * 11. Preguntas frecuentes (#faq)
+ * 12. Cierre comercial — Venta y renta (#venta-renta)
+ * (13. Footer renderizado por MexicoShell)
+ */
 export default function MainSiteContent() {
   return (
     <>
-      {/* 1. Hero Principal */}
+      {/* 1. Hero Section */}
       <Hero />
 
-      {/* 2. Cómo construimos nuestros espacios móviles */}
-      <AppleScrollytelling />
-
-      {/* 3. Comparador Dúo (Herramienta de decisión) */}
-      <DuoSwitcher />
-
-      {/* 4. Soluciones por Operación (Líneas de Espacios Móviles) */}
+      {/* 2. Catálogo de productos (#catalogo) */}
       <CategoryGrid />
 
-      {/* 5. Catálogo Curado y Modelos */}
+      {/* 3. Modelos destacados — Top 6 (#modelos) */}
       <ModelsCatalog products={products} categories={categories} />
 
-      {/* 6. Banner Full Width: Proyectos a la Medida (CTA Dinámico) */}
+      {/* 4. Nuestros clientes (#clientes) */}
+      <ClientsSection />
+
+      {/* 5. Custom Design (#custom-design) */}
       <CustomProjectsBanner />
 
-      {/* 7. Experiencia: Clientes, Proyectos y Alianzas */}
-      <ClientsAndDistributors />
+      {/* 6. Comparador de unidades (#comparador) */}
+      <DuoSwitcher />
 
-      {/* 7. Modalidades de Adquisición (Venta / Renta en MX, Venta Directa en USA) */}
-      <VentaRentaSection />
+      {/* 7. Fichas técnicas y fabricación (#como-fabricamos) */}
+      <AppleScrollytelling />
 
-      {/* 8. Videos e Historias de Proyectos (Capelton en Acción) */}
+      {/* 8. Proyectos realizados (#proyectos) */}
+      <ProjectsSection />
+
+      {/* 9. Videos (#videos) */}
       <InstagramCommsConsole />
+
+      {/* 10. VEXON (#vexon) */}
+      <VexonSection />
+
+      {/* 11. Preguntas frecuentes (#faq) */}
+      <FaqSection />
+
+      {/* 12. Cierre comercial — Venta y renta (#venta-renta) */}
+      <VentaRentaSection />
     </>
   );
 }

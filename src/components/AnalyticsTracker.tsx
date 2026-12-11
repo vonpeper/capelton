@@ -54,11 +54,14 @@ export default function AnalyticsTracker() {
           href.includes("wa.link") ||
           href.includes("whatsapp.com"))
       ) {
+        const explicitDepartment = target.getAttribute("data-department");
         const isRenta =
-          href.includes("5579483632") ||
-          href.includes("x5qgqf") ||
-          href.toLowerCase().includes("renta") ||
-          (target.textContent || "").toLowerCase().includes("renta");
+          explicitDepartment === "rentas" ||
+          (explicitDepartment !== "ventas" &&
+            (href.includes("5579483632") ||
+              href.includes("x5qgqf") ||
+              href.toLowerCase().includes("renta") ||
+              (target.textContent || "").toLowerCase().includes("renta")));
 
         const department = isRenta ? "rentas" : "ventas";
         const rawContext =

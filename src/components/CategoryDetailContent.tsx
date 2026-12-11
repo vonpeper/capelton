@@ -70,8 +70,8 @@ export default function CategoryDetailContent({
             <p className="text-base sm:text-lg text-[#6e6e73] leading-relaxed">
               {(activeLang === "en" && category.taglineEn) ? category.taglineEn : category.tagline}{" "}
               {activeLang === "en"
-                ? `We offer ${categoryProducts.length} field-proven engineering configurations ready for immediate deployment.`
-                : `Contamos con ${categoryProducts.length} configuraciones de ingeniería probada en campo para entrega inmediata.`}
+                ? `We offer ${categoryProducts.length} field-proven engineering configurations available for deployment or custom build.`
+                : `Contamos con ${categoryProducts.length} configuraciones de ingeniería probada en campo para tu proyecto.`}
             </p>
           </div>
           {(category.image || category.corteImage) && (

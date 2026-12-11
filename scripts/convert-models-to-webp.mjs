@@ -152,6 +152,48 @@ if (fs.existsSync(bodegaDir)) {
   }
 }
 
+// Automatically register lightweight 360px -thumb.webp variants for all gallery/realPhotos assets in products.json
+try {
+  const productsJsonPath = path.join(rootDir, "src/data/products.json");
+  if (fs.existsSync(productsJsonPath)) {
+    const productsList = JSON.parse(fs.readFileSync(productsJsonPath, "utf8"));
+    const mediaUrls = new Set();
+    for (const prod of productsList) {
+      for (const u of prod.realPhotos || []) mediaUrls.add(u);
+      for (const u of prod.images || []) mediaUrls.add(u);
+      if (prod.blueprintUrl) mediaUrls.add(prod.blueprintUrl);
+    }
+
+    for (const rawUrl of mediaUrls) {
+      if (typeof rawUrl !== "string" || !rawUrl.startsWith("/")) continue;
+      const cleanPath = rawUrl.split("?")[0];
+      if (
+        cleanPath.toLowerCase().endsWith(".svg") ||
+        cleanPath.includes("-thumb.") ||
+        cleanPath.includes("-mobile.") ||
+        cleanPath.includes("-720w.")
+      ) {
+        continue;
+      }
+      const inRel = `public${cleanPath}`;
+      const thumbRel = inRel.replace(/\.(png|jpe?g|webp)$/i, "-thumb.webp");
+      if (
+        fs.existsSync(path.join(rootDir, inRel)) &&
+        !filesToConvert.some((f) => f.output === thumbRel)
+      ) {
+        filesToConvert.push({
+          input: inRel,
+          output: thumbRel,
+          quality: 78,
+          resize: 360,
+        });
+      }
+    }
+  }
+} catch (err) {
+  console.warn("[WARN] No se pudieron registrar miniaturas de galería:", err.message);
+}
+
 let convertedCount = 0;
 let totalSavedBytes = 0;
 

@@ -2,18 +2,18 @@
   "version": "1.0.0",
   "lastUpdated": "2026-10-13T23:43:46.790Z",
   "hero": {
-    "overline": "FABRICACIÓN DIRECTA · CAPELTON MÉXICO",
-    "overlineEn": "DIRECT MANUFACTURING · CAPELTON",
-    "headline": "Oficinas móviles y espacios modulares a la medida.",
-    "headlineEn": "Mobile offices and tailored modular spaces.",
-    "subtitle": "Fabricamos espacios móviles que se adaptan a tu forma de trabajar.",
-    "subtitleEn": "We build mobile spaces that adapt to the way you work.",
-    "ctaPrimaryText": "Solicitar cotización",
-    "ctaPrimaryTextEn": "Request a Quote",
-    "ctaPrimaryLink": "https://wa.link/n81wvt",
-    "ctaSecondaryText": "Explorar productos",
-    "ctaSecondaryTextEn": "Explore Products",
-    "ctaSecondaryLink": "#catalogo",
+    "overline": "",
+    "overlineEn": "",
+    "headline": "OFICINAS MÓVILES",
+    "headlineEn": "MOBILE OFFICES",
+    "subtitle": "y Espacios modulares a la medida",
+    "subtitleEn": "and Custom Modular Spaces",
+    "ctaPrimaryText": "VENTA",
+    "ctaPrimaryTextEn": "BUY",
+    "ctaPrimaryLink": "https://wa.me/525529640104?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20la%20VENTA%20de%20oficinas%20m%C3%B3viles%20CAPELTON.",
+    "ctaSecondaryText": "RENTA",
+    "ctaSecondaryTextEn": "RENT",
+    "ctaSecondaryLink": "https://wa.me/525529640104?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20la%20RENTA%20de%20oficinas%20m%C3%B3viles%20CAPELTON.",
     "flagshipImage": "/images/models/cm10m-720w.webp?v=2027",
     "flagshipFootnote": "",
     "flagshipFootnoteEn": "",
@@ -23,91 +23,91 @@
   "reelsSection": {
     "eyebrow": "CAPELTON EN ACCIÓN",
     "eyebrowEn": "CAPELTON IN ACTION",
-    "heading": "Capelton en Acción",
-    "headingEn": "Capelton in Action",
-    "subtitle": "Unidades reales en fabricación, maniobra y entrega técnica.",
-    "subtitleEn": "Real units during manufacturing, rigging, and jobsite deployment.",
+    "heading": "Conoce nuestras unidades y atención regional",
+    "headingEn": "Explore Our Units & Regional Service",
+    "subtitle": "Cobertura en Jalisco, recorrido técnico de la CM-8M y razones para invertir en tu propia oficina móvil.",
+    "subtitleEn": "Jalisco regional presence, CM-8M 8-meter unit tour, and long-term ownership benefits.",
     "reels": [
       {
         "id": 1,
-        "channel": "Fabricación",
-        "channelEn": "Manufacturing",
-        "code": "FABRICACIÓN",
-        "codeEn": "MANUFACTURING",
-        "title": "Proceso de fabricación",
-        "titleEn": "Manufacturing Process",
-        "tagline": "Acero reforzado y muros aislados.",
-        "taglineEn": "Reinforced steel & insulated walls.",
-        "quote": "Fabricación con chasis de acero con protección anticorrosiva y pisos de uso rudo para responder a la operación de tu empresa.",
-        "quoteEn": "Engineered with anti-corrosion protected steel chassis and heavy-duty flooring built to last.",
+        "channel": "Jalisco · Occidente",
+        "channelEn": "Jalisco · West Mexico",
+        "code": "PRESENCIA EN JALISCO",
+        "codeEn": "JALISCO COVERAGE",
+        "title": "CAPELTON en Jalisco: Venta y Renta",
+        "titleEn": "CAPELTON in Jalisco: Sales & Rentals",
+        "tagline": "Cobertura comercial regional, características constructivas y disponibilidad.",
+        "taglineEn": "Regional commercial service, build features, and availability.",
+        "quote": "Conoce nuestra atención comercial en Jalisco y Zona Occidente, opciones de configuración y disponibilidad para venta o renta de unidades.",
+        "quoteEn": "Explore our regional service in Jalisco & Western Mexico, modular options, and sales or rental availability.",
         "specs": [
-          "Acero Reforzado",
-          "Piso SPC",
-          "Muros Aislados"
+          "Atención Jalisco",
+          "Venta y Renta",
+          "Logística Regional"
         ],
         "specsEn": [
-          "Reinforced Steel",
-          "SPC Floor",
-          "Insulated Walls"
+          "Jalisco Service",
+          "Sale & Rental",
+          "Regional Logistics"
         ],
-        "videoSrc": "/videos/reel-1.mp4",
-        "posterSrc": "/videos/reel-1.webp",
-        "instagramUrl": "https://www.instagram.com/p/DdmVHWHBuyK/",
-        "duration": "0:41"
+        "videoSrc": "",
+        "posterSrc": "/images/proyectos/AIFA.webp",
+        "instagramUrl": "https://www.instagram.com/capelton_co/",
+        "duration": "Video Jalisco"
       },
       {
         "id": 2,
-        "channel": "Control de Calidad",
-        "channelEn": "Quality Control",
-        "code": "CALIDAD",
-        "codeEn": "QUALITY",
-        "title": "Control de calidad y acabados",
-        "titleEn": "Quality Control & Finishes",
-        "tagline": "Supervisión directa en planta.",
-        "taglineEn": "Direct plant quality oversight.",
-        "quote": "Procesos estandarizados y acabados durables en cada entrega técnica a nivel nacional.",
-        "quoteEn": "Standardized processes and durable finishes delivered nationwide.",
+        "channel": "Unidad de 8 Metros",
+        "channelEn": "8-Meter Unit",
+        "code": "UNIDAD CM-8M",
+        "codeEn": "CM-8M UNIT",
+        "title": "Oficina móvil de 8 metros (CM-8M)",
+        "titleEn": "8-Meter Mobile Office (CM-8M)",
+        "tagline": "8.00 × 2.50 × 3.42 m · Aforo para 9 personas.",
+        "taglineEn": "8.00 × 2.50 × 3.42 m · Suggested capacity: 9 people.",
+        "quote": "Recorre las dimensiones exteriores oficiales, el equipamiento de serie, el medio baño privado integrado y la funcionalidad diaria de la CM-8M.",
+        "quoteEn": "Explore official exterior dimensions, standard workstations, private half-bath, and daily operational versatility of the CM-8M.",
         "specs": [
-          "Procesos Homologados",
-          "Acabados de Uso Rudo",
-          "Supervisión en Planta"
+          "8.00 × 2.50 × 3.42 m",
+          "Medio Baño Privado",
+          "9 Personas"
         ],
         "specsEn": [
-          "Standardized Process",
-          "Heavy-Duty Finishes",
-          "Plant QA Oversight"
+          "8.00 × 2.50 × 3.42 m",
+          "Private Half-Bath",
+          "9 People"
         ],
-        "videoSrc": "/videos/reel-2.mp4",
-        "posterSrc": "/videos/reel-2.webp",
-        "instagramUrl": "https://www.instagram.com/p/Dd4Oc68xq9e/",
-        "duration": "0:38"
+        "videoSrc": "",
+        "posterSrc": "/images/models/cm8m.webp?v=2027",
+        "instagramUrl": "https://www.instagram.com/capelton_co/",
+        "duration": "Unidad 8m"
       },
       {
         "id": 3,
-        "channel": "Maniobra y Entrega",
-        "channelEn": "Rigging & Delivery",
-        "code": "ENTREGA",
-        "codeEn": "DELIVERY",
-        "title": "Entrega de unidades",
-        "titleEn": "Unit Delivery",
-        "tagline": "Maniobra milimétrica con grúa.",
-        "taglineEn": "Precision crane rigging.",
-        "quote": "Despliegue de módulos de hasta 14 metros con traslado en plataforma y nivelación en obra.",
-        "quoteEn": "Deployment of units up to 14 meters with flatbed transport and site leveling.",
+        "channel": "Inversión y Compra",
+        "channelEn": "Ownership & ROI",
+        "code": "BENEFICIOS DE COMPRA",
+        "codeEn": "PURCHASE BENEFITS",
+        "title": "Compra tu oficina móvil con Alexis",
+        "titleEn": "Why Buy a Mobile Office with Alexis",
+        "tagline": "Beneficios de adquirir una unidad CAPELTON como activo de empresa.",
+        "taglineEn": "Long-term advantages of owning a CAPELTON mobile unit.",
+        "quote": "Descubre cómo aprovechar una oficina móvil propia a lo largo de múltiples obras y proyectos como activo reutilizable de tu operación.",
+        "quoteEn": "Learn how owning your CAPELTON mobile office provides long-term operational value across multiple project sites.",
         "specs": [
-          "Hasta 14 Metros",
-          "Maniobra con Grúa",
-          "Entrega Nacional"
+          "Activo Propio",
+          "Uso Multiproyecto",
+          "Fabricación Directa"
         ],
         "specsEn": [
-          "Up to 14 Meters",
-          "Crane Rigging",
-          "Nationwide Logistics"
+          "Company Asset",
+          "Multi-Project Use",
+          "Direct Factory"
         ],
-        "videoSrc": "/videos/reel-3.mp4",
-        "posterSrc": "/videos/reel-3.webp",
-        "instagramUrl": "https://www.instagram.com/p/DcwQZTRBlhu/",
-        "duration": "0:35"
+        "videoSrc": "",
+        "posterSrc": "/images/proyectos/JURADO.webp",
+        "instagramUrl": "https://www.instagram.com/capelton_co/",
+        "duration": "Video Compra"
       }
     ]
   },
@@ -128,8 +128,8 @@
         "metricEn": "Reinforced Steel",
         "metricSub": "Chasis y bastidor",
         "metricSubEn": "Chassis & subfloor",
-        "description": "Estructura de acero con soldadura reforzada en chasis, bastidor y flecha. Diseñada para soportar izajes con grúa y caminos de terracería sin deformarse.",
-        "descriptionEn": "Heavy-duty structural steel frame with reinforced welds on chassis, subfloor, and tongue. Engineered for crane rigging and unpaved terrain without deformation."
+        "description": "Estructura de acero con soldadura reforzada en chasis, bastidor y flecha, ensamblada para soportar maniobras de izaje con grúa y traslados en caminos de terracería.",
+        "descriptionEn": "Heavy-duty structural steel frame with reinforced welds on chassis, subfloor, and tongue. Engineered for crane rigging and unpaved jobsite transport."
       },
       {
         "id": 1,
@@ -147,7 +147,7 @@
         "metricSub": "Acabado blanco brillante",
         "metricSubEn": "Gloss white interior finish",
         "description": "Muros exteriores e interiores con panel sándwich de 3 pulgadas pintro blanco brillante (ignífugo, termoacústico y resistente al agua).",
-        "descriptionEn": "Exterior and interior walls built with 3-inch gloss white pre-painted sandwich panels (flame-retardant, thermal-acoustic, and waterproof)."
+        "descriptionEn": "Exterior and interior walls built with 3-inch gloss white pre-painted sandwich panels (flame-retardant, thermal-acoustic, and weather-resistant)."
       },
       {
         "id": 2,
@@ -226,8 +226,8 @@
         "titleEn": "3\" Flame-Retardant Sandwich Panels",
         "badge": "3” // Ignífugo y Térmico",
         "badgeEn": "3” // Flame-Retardant & Thermal",
-        "description": "Panel sándwich de 3 pulgadas de espesor con lámina pintro blanco brillante: ignífugo, aislante térmico, acústico y 100% resistente al agua.",
-        "descriptionEn": "3-inch insulated sandwich panel with gloss white pre-painted steel facing: flame-retardant, thermal-acoustic insulation, and 100% waterproof."
+        "description": "Panel sándwich de 3 pulgadas de espesor con lámina pintro blanco brillante: ignífugo, aislante térmico, acústico y resistente a la humedad en intemperie.",
+        "descriptionEn": "3-inch insulated sandwich panel with gloss white pre-painted steel facing: flame-retardant core, thermal-acoustic insulation, and weather moisture resistance."
       },
       {
         "id": "antitorsion",
@@ -238,7 +238,7 @@
         "titleEn": "Chassis & Frame Rigidity",
         "badge": "Soldadura Reforzada",
         "badgeEn": "Reinforced Welds",
-        "description": "Estructura de acero con soldadura reforzada en chasis y bastidor, diseñada para maniobras de izaje y traslados continuos en sitio sin deformarse.",
+        "description": "Estructura de acero con soldadura reforzada en chasis y bastidor, diseñada para maniobras de izaje y traslados continuos en obra.",
         "descriptionEn": "Reinforced steel framing with certified welds on chassis and subfloor, engineered for crane rigging and repeated jobsite transport."
       },
       {
@@ -298,8 +298,8 @@
         "titleEn": "SPC Stone Mineral Flooring",
         "badge": "Aleación Mineral + PVC",
         "badgeEn": "Mineral Alloy + PVC",
-        "description": "Piso laminado SPC (aleación de minerales con PVC) antideslizante, 100% resistente al agua, rayaduras y uso rudo en obras.",
-        "descriptionEn": "Stone polymer composite (SPC) flooring with mineral-PVC alloy, non-slip, 100% waterproof for harsh jobsite wear."
+        "description": "Piso laminado SPC (aleación de minerales con PVC) antideslizante, de superficie lavable resistente a la humedad, rayaduras y uso rudo en obras.",
+        "descriptionEn": "Stone polymer composite (SPC) flooring with mineral-PVC alloy, non-slip, washable and moisture-resistant for heavy jobsite wear."
       }
     ]
   },
@@ -327,13 +327,13 @@
         "points": [
           "Distribución eficiente con mobiliario de línea (MDF melamina de 15mm) según cada necesidad operativa.",
           "Espacios configurables: desde oficinas individuales de supervisión hasta complejos habitacionales y comedores de obra.",
-          "Pisos laminados SPC (aleación de minerales con PVC) antideslizantes y 100% resistentes al agua y al alto tráfico.",
+          "Pisos laminados SPC (aleación de minerales con PVC) antideslizantes, lavables y resistentes a la humedad y alto tráfico.",
           "Muros de panel sándwich de 3” pintro blanco, de fácil limpieza y resistencia en entornos exigentes."
         ],
         "pointsEn": [
           "Efficient layouts with factory-grade 15mm melamine furniture tailored to each operational task.",
           "Configurable spaces: from individual supervisor offices to full residential dorms and jobsite dining halls.",
-          "SPC mineral-PVC alloy non-slip flooring, 100% waterproof and engineered for high foot traffic.",
+          "SPC mineral-PVC alloy non-slip flooring, washable and moisture-resistant for high foot traffic.",
           "3” pre-painted white sandwich panels, easy to clean and built to withstand harsh field environments."
         ],
         "ctaText": "Cotizar unidad para mi operación",
@@ -361,7 +361,7 @@
         ],
         "pointsEn": [
           "High-strength steel chassis and frame protected with automotive-grade paint for lasting weather resilience.",
-          "3-inch sandwich wall panels (gloss white pre-painted steel, flame-retardant properties, thermal/acoustic insulator, and waterproof).",
+          "3-inch sandwich wall panels (gloss white pre-painted steel, flame-retardant properties, thermal/acoustic insulator, and weather-resistant).",
           "Gypsum grid ceiling with concealed thermal insulation, 6mm glass aluminum windows, and mosquito screens.",
           "NOM-standard electrical system with LED lighting, 127V outlets, and industrial load distribution center."
         ],
@@ -401,172 +401,172 @@
     ]
   },
   "ventaRenta": {
-    "eyebrow": "MODALIDADES DE ADQUISICIÓN",
+    "eyebrow": "ESQUEMAS COMERCIALES",
     "eyebrowEn": "ACQUISITION OPTIONS",
-    "heading": "Dos esquemas a tu medida.<br>Venta directa o Renta flexible.",
-    "headingEn": "Two Tailored Schemes: Direct Sale or Flexible Rental.",
-    "subtitle": "Soluciones diseñadas para adaptarse al flujo operativo, duración y requerimientos de tu proyecto en cualquier estado del país.",
-    "subtitleEn": "Workspaces engineered around your operational cashflow, project duration, and site demands nationwide.",
+    "heading": "Elige el esquema ideal para tu operación",
+    "headingEn": "Choose the Ideal Scheme for Your Operation",
+    "subtitle": "Atención directa por WhatsApp para compra de unidades nuevas o renta de espacios de trabajo.",
+    "subtitleEn": "Direct WhatsApp commercial support for purchasing new units or renting mobile workspaces.",
     "ventaCard": {
-      "badge": "Venta Directa",
-      "title": "Compra y Fabricación",
-      "titleEn": "Direct Purchase & Manufacturing",
-      "description": "Unidades nuevas fabricadas en nuestra planta de Metepec con panel sándwich de 3” ignífugo, chasis de acero automotriz y garantía directa de fábrica.",
-      "descriptionEn": "Brand-new modular units built at our Metepec plant with 3\" flame-retardant panels, automotive-finish steel frame, and direct factory warranty.",
+      "badge": "VENTA DIRECTA",
+      "title": "COMPRA TU OFICINA MÓVIL",
+      "titleEn": "BUY YOUR MOBILE OFFICE",
+      "description": "Una solución para empresas que necesitan espacios de trabajo de manera permanente o recurrente.",
+      "descriptionEn": "A solid solution for companies requiring workspaces on a permanent or recurring basis.",
       "features": [
         {
-          "text": "Fabricación directa en Metepec, Estado de México, sin intermediarios.",
-          "textEn": "Direct manufacturing in Metepec, State of Mexico, with no middleman markups."
+          "text": "Adquiere un activo para tu empresa.",
+          "textEn": "Acquire a long-term asset for your company."
         },
         {
-          "text": "Panel sándwich de 3” ignífugo y termoacústico con acabados lavables de alta durabilidad.",
-          "textEn": "3-inch flame-retardant and thermal-acoustic sandwich panels with durable, washable surfaces."
+          "text": "Aprovecha la unidad en diferentes proyectos.",
+          "textEn": "Redeploy the unit across multiple project sites."
         },
         {
-          "text": "Pisos laminados SPC de aleación mineral y chasis con pintura automotriz de larga vida.",
-          "textEn": "SPC mineral-alloy flooring and high-strength steel chassis with automotive protective coating."
+          "text": "Consulta nuestras opciones de personalización.",
+          "textEn": "Explore our custom layout and build options."
         },
         {
-          "text": "Catálogo adaptable en distribución y rotulación con garantía directa de fábrica.",
-          "textEn": "Customizable layouts and corporate branding, backed by direct factory warranty."
+          "text": "Conoce nuestros modelos y configuraciones.",
+          "textEn": "Review our standard models and configurations."
         }
       ],
-      "ctaText": "Cotizar compra",
-      "ctaTextEn": "Quote Purchase",
+      "ctaText": "COTIZAR COMPRA",
+      "ctaTextEn": "QUOTE PURCHASE",
       "ctaType": "ventas"
     },
     "rentaCard": {
-      "badge": "Renta Flexible",
-      "title": "Arrendamiento Inmediato",
-      "titleEn": "Flexible Immediate Rental",
-      "description": "Solución ágil para frentes de obra temporales y proyectos por fases, con alta disponibilidad de inventario y coordinación de entrega en sitio.",
-      "descriptionEn": "Agile solution for temporary project fronts, offering high inventory availability and on-site delivery coordination.",
+      "badge": "RENTA FLEXIBLE",
+      "title": "RENTA TU OFICINA MÓVIL",
+      "titleEn": "RENT YOUR MOBILE OFFICE",
+      "description": "Una solución práctica para proyectos temporales, necesidades operativas y espacios de trabajo durante periodos determinados.",
+      "descriptionEn": "A practical solution for temporary projects, field operations, and workspaces needed for defined timeframes.",
       "features": [
         {
-          "text": "Alta disponibilidad en inventario y asesoría para despliegue ágil en sitio.",
-          "textEn": "High inventory availability ready for agile deployment on site."
+          "text": "Reduce el desembolso inicial.",
+          "textEn": "Reduce upfront capital outlay."
         },
         {
-          "text": "Unidades listas para operar con aire acondicionado Minisplit e instalación eléctrica NOM.",
-          "textEn": "Turnkey units equipped with Minisplit HVAC and NOM-compliant electrical systems."
+          "text": "Utiliza el espacio durante el periodo que lo necesites, conforme a las condiciones de contratación.",
+          "textEn": "Use the space for the period you require, subject to agreement terms."
         },
         {
-          "text": "Esquemas mes a mes para optimizar flujo de efectivo sin descapitalización.",
-          "textEn": "Month-to-month lease options to preserve operational working capital."
+          "text": "Consulta los modelos disponibles.",
+          "textEn": "Check currently available rental models."
         },
         {
-          "text": "Asistencia técnica directa durante todo el periodo de arrendamiento.",
-          "textEn": "Direct ongoing technical maintenance and factory support throughout the lease term."
+          "text": "Evita adquirir una unidad cuando tu necesidad es temporal.",
+          "textEn": "Avoid purchasing a unit when your operational need is temporary."
         }
       ],
-      "ctaText": "Consultar disponibilidad",
-      "ctaTextEn": "Check Availability",
+      "ctaText": "COTIZAR RENTA",
+      "ctaTextEn": "QUOTE RENTAL",
       "ctaType": "rentas"
     }
   },
   "categoryGrid": {
-    "eyebrow": "SOLUCIONES MÓVILES",
-    "eyebrowEn": "MOBILE SOLUTIONS",
-    "heading": "Soluciones móviles para cada operación.",
-    "headingEn": "Mobile Solutions for Every Operation.",
-    "subtitle": "Diseñadas y configuradas para cubrir desde puestos de vigilancia perimetral hasta complejos habitacionales completos en campo.",
-    "subtitleEn": "Engineered from perimeter guard booths to complete turnkey base camps.",
+    "eyebrow": "SOLUCIONES MODULARES CAPELTON",
+    "eyebrowEn": "CAPELTON MODULAR SOLUTIONS",
+    "heading": "CATÁLOGO DE PRODUCTOS",
+    "headingEn": "PRODUCT CATALOG",
+    "subtitle": "Oficinas móviles, casetas y soluciones modulares diseñadas para operar desde el primer día en cualquier frente de trabajo.",
+    "subtitleEn": "Mobile offices, booths, and modular spaces ready to operate from day one on any site.",
     "categories": [
       {
         "id": "oficinas",
-        "name": "Oficinas Móviles",
-        "nameEn": "Mobile Offices",
+        "name": "OFICINAS MÓVILES",
+        "nameEn": "MOBILE OFFICES",
         "badge": "Línea Insignia",
         "badgeEn": "Flagship Line",
-        "tagline": "Oficinas móviles diseñadas para adaptarse a tu proyecto y entorno, combinando comodidad, funcionalidad y acabados ejecutivos.",
-        "taglineEn": "Mobile offices engineered to adapt to your project and environment, combining comfort, functionality, and executive finishes.",
+        "tagline": "Tu espacio de trabajo, donde lo necesites.",
+        "taglineEn": "Your workspace, wherever your operation goes.",
         "modelsLabel": "8 modelos",
         "modelsLabelEn": "8 models",
-        "image": "/images/models/cm10m-thumb.webp?v=2027"
+        "image": "/images/proyectos/AIFA.webp"
       },
       {
         "id": "casetas",
-        "name": "Casetas",
-        "nameEn": "Portable Booths",
+        "name": "CASETAS",
+        "nameEn": "PORTABLE BOOTHS",
         "badge": "Control de Acceso",
         "badgeEn": "Access Control",
-        "tagline": "Casetas móviles de vigilancia y control perimetral equipadas con visibilidad panorámica, climatización e iluminación eficiente.",
-        "taglineEn": "Portable security and perimeter control booths equipped with panoramic visibility, climate control, and efficient lighting.",
+        "tagline": "Control y supervisión en sitio.",
+        "taglineEn": "On-site access control and security.",
         "modelsLabel": "2 modelos",
         "modelsLabelEn": "2 models",
-        "image": "/images/models/cmv6m2-thumb.webp?v=2027"
+        "image": "/images/models/cmv6m2.webp?v=2027"
       },
       {
         "id": "dormitorios",
-        "name": "Dormitorios Móviles",
-        "nameEn": "Crew Quarters",
+        "name": "DORMITORIOS",
+        "nameEn": "CREW QUARTERS",
         "badge": "Campamentos",
         "badgeEn": "Base Camps",
-        "tagline": "Comodidad y funcionalidad en un solo espacio: diseñados para que tu equipo recupere energía y descanse en campo.",
-        "taglineEn": "Comfort and functionality in one space: engineered for crew rest, recovery, and optimal jobsite living.",
-        "modelsLabel": "4 modelos",
-        "modelsLabelEn": "4 models",
-        "image": "/images/models/cmd12m-thumb.webp?v=2027"
+        "tagline": "Espacios de descanso para tu equipo.",
+        "taglineEn": "Comfortable rest quarters for your crew.",
+        "modelsLabel": "7 modelos",
+        "modelsLabelEn": "7 models",
+        "image": "/images/proyectos/CFE.webp"
       },
       {
         "id": "sanitarios",
-        "name": "Sanitarios Móviles",
-        "nameEn": "Restroom Units",
+        "name": "SANITARIOS",
+        "nameEn": "RESTROOM UNITS",
         "badge": "Higiene y Confort",
         "badgeEn": "Hygiene & Comfort",
-        "tagline": "Espacios de higiene listos para ser trasladados, instalados y operados de inmediato en cualquier frente de trabajo.",
-        "taglineEn": "Hygiene facilities ready for transport, installation, and immediate operation across any active project.",
+        "tagline": "Servicios sanitarios donde tu operación los necesita.",
+        "taglineEn": "Restroom facilities wherever work happens.",
         "modelsLabel": "3 modelos",
         "modelsLabelEn": "3 models",
-        "image": "/images/models/cms10m-thumb.webp?v=2027"
+        "image": "/images/models/cml6x16.webp?v=2027"
       },
       {
         "id": "comedores",
-        "name": "Comedores Móviles",
-        "nameEn": "Dining Units",
+        "name": "COMEDORES",
+        "nameEn": "DINING UNITS",
         "badge": "Servicio y Alimentos",
         "badgeEn": "Food & Dining Service",
-        "tagline": "Donde el trabajo se mueve, también lo hace el comedor: espacios higiénicos, cómodos y hechos para durar.",
-        "taglineEn": "Where work moves, dining follows: hygienic, comfortable spaces built for durable long-term performance.",
+        "tagline": "Áreas prácticas para alimentación en campo.",
+        "taglineEn": "Practical dining spaces built for the field.",
         "modelsLabel": "3 modelos",
         "modelsLabelEn": "3 models",
-        "image": "/images/models/cmk8m-thumb.webp?v=2027"
+        "image": "/images/models/cmk8m.webp?v=2027"
       },
       {
         "id": "contenedores",
-        "name": "Minibodegas",
-        "nameEn": "Storage Units",
+        "name": "MINIBODEGAS",
+        "nameEn": "STORAGE UNITS",
         "badge": "Resguardo en Sitio",
         "badgeEn": "On-Site Storage",
-        "tagline": "Módulos que combinan versatilidad, resistencia y seguridad, listos para resguardo de herramienta y maquinaria en sitio.",
-        "taglineEn": "Heavy-duty secure modules combining versatility, strength, and protection for jobsite equipment and materials.",
+        "tagline": "Resguardo seguro de herramienta y equipo.",
+        "taglineEn": "Secure storage for tools and equipment.",
         "modelsLabel": "3 modelos",
         "modelsLabelEn": "3 models",
-        "image": "/images/categoria-almacenes-thumb.webp?v=2027"
+        "image": "/images/categoria-almacenes.webp?v=2027"
       },
       {
         "id": "consultorios",
-        "name": "Consultorios Móviles",
-        "nameEn": "Mobile Medical Units",
+        "name": "CONSULTORIOS",
+        "nameEn": "MOBILE MEDICAL UNITS",
         "badge": "Salud y Brigadas",
         "badgeEn": "Health & Field Care",
-        "tagline": "Atención médica en campo con tecnología, diseño funcional, materiales asépticos y versatilidad eficiente.",
-        "taglineEn": "On-site occupational healthcare units featuring certified medical finishes, technology, and field agility.",
-        "modelsLabel": "2 modelos",
-        "modelsLabelEn": "2 models",
-        "image": "/images/models/cmm12co-thumb.webp?v=2027"
+        "tagline": "Atención médica equipada en sitio.",
+        "taglineEn": "Equipped on-site medical care units.",
+        "modelsLabel": "4 modelos",
+        "modelsLabelEn": "4 models",
+        "image": "/images/proyectos/MASTO.webp"
       },
       {
         "id": "edificios-modulares",
-        "name": "Edificios Modulares",
-        "nameEn": "Modular Buildings",
+        "name": "EDIFICIOS MODULARES",
+        "nameEn": "MODULAR BUILDINGS",
         "badge": "Multi-Módulo",
         "badgeEn": "Multi-Unit Complexes",
-        "tagline": "Espacios modulares ensamblando dos o más equipos para crear áreas más amplias y funcionales adaptadas a tu proyecto.",
-        "taglineEn": "Multi-unit modular assemblies engineered to create expansive, functional complexes tailored to your project.",
+        "tagline": "Complejos amplios ensamblados a tu proyecto.",
+        "taglineEn": "Multi-unit complexes built to your scale.",
         "modelsLabel": "A la medida",
         "modelsLabelEn": "Engineered to Order",
-        "image": "/images/models/hotel12x60-thumb.webp?v=2027"
+        "image": "/images/proyectos/LIVERPOOL.webp"
       }
     ]
   },
@@ -730,11 +730,11 @@
         "subEn": "Flame-retardant, thermal & washable"
       },
       {
-        "value": "100%",
-        "label": "Garantía de Fábrica",
-        "labelEn": "Direct Factory Warranty",
-        "sub": "Estructura, materiales y acabados de planta",
-        "subEn": "Full structural and finishes warranty"
+        "value": "3 Años",
+        "label": "Respaldo Estructural",
+        "labelEn": "Structural Warranty",
+        "sub": "En estructura y soldadura conforme a condiciones comerciales",
+        "subEn": "On framing and welds per applicable commercial terms"
       }
     ]
   },

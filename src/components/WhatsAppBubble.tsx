@@ -26,10 +26,10 @@ export default function WhatsAppBubble() {
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end select-none">
+    <div className="fixed bottom-[84px] right-4 sm:right-6 lg:bottom-6 lg:right-6 z-50 flex flex-col items-end select-none">
       {/* Floating Dual Sales / Rentals Selector Card */}
       {isOpen && (
-        <div className="mb-3 bg-white/95 backdrop-blur-xl border border-black/10 shadow-2xl rounded-3xl p-4 w-[290px] sm:w-[320px] animate-in fade-in slide-in-from-bottom-3 duration-300 relative">
+        <div className="mb-3 bg-white/95 backdrop-blur-xl border border-black/10 shadow-2xl rounded-3xl p-4 w-[290px] sm:w-[320px] max-h-[calc(100dvh-168px)] overflow-y-auto animate-in fade-in slide-in-from-bottom-3 duration-300 relative">
           <button
             type="button"
             onClick={() => setIsOpen(false)}

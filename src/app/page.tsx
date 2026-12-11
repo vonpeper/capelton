@@ -37,6 +37,7 @@ export default function HomePage() {
   return (
     <>
       <GoogleTagMexico />
+      {/* Capelton México Homepage — Etapa 1 (Puntos 01, 09, 19 y 20 en MainSiteContent / MexicoShell) */}
       <MainSiteContent />
     </>
   );

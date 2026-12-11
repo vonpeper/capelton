@@ -50,7 +50,7 @@ export const CONTACT_INFO = {
     telHref: "tel:+525579483632",
     waLink: "https://wa.link/x5qgqf",
     waNumber: "5215579483632",
-    description: "Renta mensual de casetas y oficinas con entrega inmediata",
+    description: "Renta de casetas y oficinas sujeta a disponibilidad y destino",
   },
 } as const;
 
@@ -58,6 +58,30 @@ export const SOCIAL_LINKS = {
   facebook: "https://www.facebook.com/capeltonmexico/",
   instagram: "https://www.instagram.com/capelton_co/",
 } as const;
+
+export const COMMERCIAL_WHATSAPP_NUMBER = "525529640104";
+
+export const COMMERCIAL_WHATSAPP_MESSAGES = {
+  venta: "Hola, me interesa información sobre la VENTA de oficinas móviles CAPELTON.",
+  renta: "Hola, me interesa información sobre la RENTA de oficinas móviles CAPELTON.",
+} as const;
+
+/**
+ * Generates a direct commercial WhatsApp URL with the standardized Etapa 1 prefilled message.
+ */
+export function getCommercialWhatsAppUrl(
+  mode: "venta" | "renta",
+  language: "es" | "en" = "es"
+): string {
+  const message =
+    language === "en"
+      ? mode === "venta"
+        ? "Hello, I would like information about PURCHASING CAPELTON mobile offices."
+        : "Hello, I would like information about RENTING CAPELTON mobile offices."
+      : COMMERCIAL_WHATSAPP_MESSAGES[mode];
+
+  return `https://wa.me/${COMMERCIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
 
 export function getWhatsAppUrl(type: "ventas" | "rentas", customMessage?: string): string {
   const info = CONTACT_INFO[type];

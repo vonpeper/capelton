@@ -57,13 +57,13 @@ const threePillars: Pillar[] = [
     points: [
       "Distribuciones optimizadas para flujo de trabajo, puestos operativos y salas técnicas.",
       "Mobiliario de línea incluido según modelo y servicio de fabricación de mobiliario a la medida.",
-      "Piso laminado SPC antideslizante (aleación mineral con PVC) 100% resistente al agua.",
+      "Piso laminado SPC antideslizante (aleación mineral con PVC) de alta resistencia a humedad y tránsito rudo.",
       "Flexibilidad en venta y renta adaptable al tamaño, duración y exigencias de cada proyecto.",
     ],
     pointsEn: [
       "Floor plans optimized for workflow efficiency, technical stations, and circulation.",
       "Standard factory furnishings included per model with custom-built carpentry options.",
-      "Waterproof, slip-resistant SPC rigid-core mineral alloy flooring engineered for heavy traffic.",
+      "Moisture-resistant, slip-resistant SPC rigid-core mineral alloy flooring engineered for heavy traffic.",
       "Sale and rental flexibility scalable to project size, duration, and field requirements.",
     ],
     ctaText: "Cotizar unidad para mi operación",
@@ -94,7 +94,7 @@ const threePillars: Pillar[] = [
     ],
     pointsEn: [
       "High-strength structural steel chassis with automotive-grade protective coating.",
-      "3-inch sandwich wall panels: fire-retardant, thermal-insulating, sound-dampening, and waterproof.",
+      "3-inch sandwich wall panels: fire-retardant, thermal-insulating, sound-dampening, and weather-resistant.",
       "Continuous roof sheet and drop ceiling with concealed thermal insulation barrier.",
       "NOM-compliant electrical systems, efficient LED lighting, and high-efficiency minisplit climate control.",
     ],

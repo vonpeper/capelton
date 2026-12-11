@@ -3,173 +3,111 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  ArrowUpRight,
-  Building2,
-  Shield,
-  Bed,
-  Bath,
-  Utensils,
-  Box,
-  Warehouse,
-  HeartPulse,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
-import SciFiHeading from "@/components/SciFiHeading";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCMSContent } from "@/context/CMSContext";
 
-interface BentoCategory {
+interface CatalogCategoryItem {
   id: string;
-  name: string;
+  nameEs: string;
   nameEn: string;
-  badge: string;
-  badgeEn: string;
-  tagline: string;
+  taglineEs: string;
   taglineEn: string;
-  modelsLabel: string;
-  modelsLabelEn: string;
   image: string;
-  gridSpan: string;
-  icon: React.ReactNode;
+  altEs: string;
+  altEn: string;
+  isRealPhoto: boolean;
 }
 
-function toThumbUrl(url: string): string {
-  if (!url) return url;
-  if (url.includes("-thumb.") || url.includes("-mobile.") || url.includes("-720w.")) {
-    return url;
-  }
-  return url.replace(/(\.webp)(\?.*)?$/, "-thumb$1$2");
-}
-
-const bentoCategories: BentoCategory[] = [
+const CATALOG_CATEGORIES: CatalogCategoryItem[] = [
   {
     id: "oficinas",
-    name: "Oficinas Móviles",
-    nameEn: "Mobile Offices",
-    badge: "Línea Insignia",
-    badgeEn: "Flagship Line",
-    tagline:
-      "Oficinas móviles diseñadas para adaptarse a tu proyecto y entorno, combinando comodidad, funcionalidad y acabados ejecutivos.",
-    taglineEn:
-      "Mobile offices engineered to adapt to your project and environment, combining comfort, functionality, and executive finishes.",
-    modelsLabel: "8 modelos",
-    modelsLabelEn: "CM-6M & CM-8M",
-    image: "/images/models/cm10m-thumb.webp?v=2027",
-    gridSpan: "col-span-1 sm:col-span-2 lg:col-span-2",
-    icon: <Building2 className="w-5 h-5 text-capelton-green" />,
+    nameEs: "OFICINAS MÓVILES",
+    nameEn: "MOBILE OFFICES",
+    taglineEs: "Tu espacio de trabajo, donde lo necesites.",
+    taglineEn: "Your workspace, wherever your operation goes.",
+    image: "/images/proyectos/AIFA.webp",
+    altEs: "Oficina móvil CAPELTON instalada en operación en el aeropuerto AIFA",
+    altEn: "Real CAPELTON mobile office deployed at AIFA airfield",
+    isRealPhoto: true,
   },
   {
     id: "casetas",
-    name: "Casetas",
-    nameEn: "Portable Booths",
-    badge: "Control de Acceso",
-    badgeEn: "Access Control",
-    tagline:
-      "Casetas móviles de vigilancia y control perimetral equipadas con visibilidad panorámica, climatización e iluminación eficiente.",
-    taglineEn:
-      "Portable security and perimeter control booths equipped with panoramic visibility, climate control, and efficient lighting.",
-    modelsLabel: "2 modelos",
-    modelsLabelEn: "CMVC-6M2",
-    image: "/images/models/cmv6m2-thumb.webp?v=2027",
-    gridSpan: "col-span-1 lg:col-span-1",
-    icon: <Shield className="w-5 h-5 text-capelton-green" />,
+    nameEs: "CASETAS",
+    nameEn: "PORTABLE BOOTHS",
+    taglineEs: "Control y supervisión en sitio.",
+    taglineEn: "On-site access control and security.",
+    image: "/images/models/cmv6m2.webp?v=2027",
+    altEs: "Caseta móvil de vigilancia CAPELTON CMCV-6M2 con vista panorámica",
+    altEn: "CAPELTON CMCV-6M2 panoramic portable guard booth",
+    isRealPhoto: false,
   },
   {
     id: "dormitorios",
-    name: "Dormitorios Móviles",
-    nameEn: "Crew Quarters",
-    badge: "Campamentos",
-    badgeEn: "Workforce Housing",
-    tagline:
-      "Comodidad y funcionalidad en un solo espacio: diseñados para que tu equipo recupere energía y descanse en campo.",
-    taglineEn:
-      "Comfort and functionality in one space: engineered for crew rest, recovery, and optimal jobsite living.",
-    modelsLabel: "7 modelos",
-    modelsLabelEn: "Custom Engineered",
-    image: "/images/models/cmd12m-thumb.webp?v=2027",
-    gridSpan: "col-span-1 lg:col-span-1",
-    icon: <Bed className="w-5 h-5 text-capelton-green" />,
+    nameEs: "DORMITORIOS",
+    nameEn: "CREW QUARTERS",
+    taglineEs: "Espacios de descanso para tu equipo.",
+    taglineEn: "Comfortable rest quarters for your crew.",
+    image: "/images/proyectos/CFE.webp",
+    altEs: "Dormitorios móviles CAPELTON instalados en campamento de obra CFE",
+    altEn: "Real CAPELTON crew quarters camp deployed for CFE",
+    isRealPhoto: true,
   },
   {
     id: "sanitarios",
-    name: "Sanitarios Móviles",
-    nameEn: "Restroom Units",
-    badge: "Higiene en Obra",
-    badgeEn: "Site Hygiene",
-    tagline:
-      "Espacios de higiene listos para ser trasladados, instalados y operados de inmediato en cualquier frente de trabajo.",
-    taglineEn:
-      "Hygiene facilities ready for transport, installation, and immediate operation across any active project.",
-    modelsLabel: "3 modelos",
-    modelsLabelEn: "Custom Engineered",
-    image: "/images/models/cms10m-thumb.webp?v=2027",
-    gridSpan: "col-span-1 lg:col-span-1",
-    icon: <Bath className="w-5 h-5 text-capelton-green" />,
+    nameEs: "SANITARIOS",
+    nameEn: "RESTROOM UNITS",
+    taglineEs: "Servicios sanitarios donde tu operación los necesita.",
+    taglineEn: "Restroom facilities wherever work happens.",
+    image: "/images/models/cml6x16.webp?v=2027",
+    altEs: "Remolque sanitario móvil CAPELTON CML-6X16 de doble cabina",
+    altEn: "CAPELTON CML-6X16 dual-stall portable restroom trailer",
+    isRealPhoto: false,
   },
   {
     id: "comedores",
-    name: "Comedores Móviles",
-    nameEn: "Dining Units",
-    badge: "Servicio y Alimentos",
-    badgeEn: "Dining & Food Service",
-    tagline:
-      "Donde el trabajo se mueve, también lo hace el comedor: espacios higiénicos, cómodos y hechos para durar.",
-    taglineEn:
-      "Where work moves, dining follows: hygienic, comfortable spaces built for durable long-term performance.",
-    modelsLabel: "3 modelos",
-    modelsLabelEn: "Custom Engineered",
-    image: "/images/models/cmk8m-thumb.webp?v=2027",
-    gridSpan: "col-span-1 lg:col-span-1",
-    icon: <Utensils className="w-5 h-5 text-capelton-green" />,
+    nameEs: "COMEDORES",
+    nameEn: "DINING UNITS",
+    taglineEs: "Áreas prácticas para alimentación en campo.",
+    taglineEn: "Practical dining spaces built for the field.",
+    image: "/images/models/cmk8m.webp?v=2027",
+    altEs: "Comedor móvil industrial CAPELTON CMK-8M equipado para cuadrillas",
+    altEn: "CAPELTON CMK-8M industrial mobile dining trailer",
+    isRealPhoto: false,
   },
   {
     id: "contenedores",
-    name: "Minibodegas",
-    nameEn: "Storage Units",
-    badge: "Resguardo en Sitio",
-    badgeEn: "On-Site Storage",
-    tagline:
-      "Módulos que combinan versatilidad, resistencia y seguridad, listos para resguardo de herramienta y maquinaria en sitio.",
-    taglineEn:
-      "Heavy-duty secure modules combining versatility, strength, and protection for jobsite equipment and materials.",
-    modelsLabel: "3 modelos",
-    modelsLabelEn: "Custom Engineered",
-    image: "/images/categoria-almacenes-thumb.webp?v=2027",
-    gridSpan: "col-span-1 lg:col-span-1",
-    icon: <Box className="w-5 h-5 text-capelton-green" />,
+    nameEs: "MINIBODEGAS",
+    nameEn: "STORAGE UNITS",
+    taglineEs: "Resguardo seguro de herramienta y equipo.",
+    taglineEn: "Secure storage for tools and equipment.",
+    image: "/images/categoria-almacenes.webp?v=2027",
+    altEs: "Minibodega móvil CAPELTON de acero reforzado para resguardo en sitio",
+    altEn: "CAPELTON heavy-duty mobile storage unit",
+    isRealPhoto: false,
   },
   {
     id: "consultorios",
-    name: "Consultorios Móviles",
-    nameEn: "Mobile Medical Units",
-    badge: "Salud Ocupacional",
-    badgeEn: "Occupational Health",
-    tagline:
-      "Atención médica en campo con tecnología, diseño funcional, materiales asépticos y versatilidad eficiente.",
-    taglineEn:
-      "On-site occupational healthcare units featuring certified medical finishes, technology, and field agility.",
-    modelsLabel: "4 modelos",
-    modelsLabelEn: "Custom Engineered",
-    image: "/images/models/cm4m-thumb.webp?v=2027",
-    gridSpan: "col-span-1 lg:col-span-1",
-    icon: <HeartPulse className="w-5 h-5 text-capelton-green" />,
+    nameEs: "CONSULTORIOS",
+    nameEn: "MOBILE MEDICAL UNITS",
+    taglineEs: "Atención médica equipada en sitio.",
+    taglineEn: "Equipped on-site medical care units.",
+    image: "/images/proyectos/MASTO.webp",
+    altEs: "Unidad móvil médica y consultorio CAPELTON remolcada en campo",
+    altEn: "Real CAPELTON mobile medical trailer deployed in the field",
+    isRealPhoto: true,
   },
   {
     id: "edificios-modulares",
-    name: "Edificios Modulares",
-    nameEn: "Modular Buildings",
-    badge: "Multi-Módulo",
-    badgeEn: "Multi-Unit Complexes",
-    tagline:
-      "Espacios modulares ensamblando dos o más equipos para crear áreas más amplias y funcionales adaptadas a tu proyecto.",
-    taglineEn:
-      "Multi-unit modular assemblies engineered to create expansive, functional complexes tailored to your project.",
-    modelsLabel: "A la medida",
-    modelsLabelEn: "Engineered to Order",
-    image: "/images/models/hotel12x60-thumb.webp?v=2027",
-    gridSpan: "col-span-1 sm:col-span-2 lg:col-span-2 lg:col-start-2",
-    icon: <Warehouse className="w-5 h-5 text-capelton-green" />,
+    nameEs: "EDIFICIOS MODULARES",
+    nameEn: "MODULAR BUILDINGS",
+    taglineEs: "Complejos amplios ensamblados a tu proyecto.",
+    taglineEn: "Multi-unit complexes built to your scale.",
+    image: "/images/proyectos/LIVERPOOL.webp",
+    altEs: "Edificio modular comercial CAPELTON construido para Liverpool Car Center",
+    altEn: "Real CAPELTON multi-module commercial building for Liverpool Car Center",
+    isRealPhoto: true,
   },
 ];
 
@@ -177,124 +115,123 @@ export default function CategoryGrid() {
   const { t, language } = useLanguage();
   const { data } = useCMSContent();
   const cmsGrid = data.categoryGrid;
-  const cmsCats = cmsGrid?.categories || [];
 
-  // Merge CMS category modifications (custom images, titles, badges, taglines)
-  const sourceBentoCategories = bentoCategories;
-  const activeBentoCategories = sourceBentoCategories.map((bento) => {
-    const cmsMatch = cmsCats.find((c) => c.id === bento.id);
-    if (!cmsMatch) return bento;
+  const categories = CATALOG_CATEGORIES.map((cat) => {
+    const cmsMatch = cmsGrid?.categories?.find((c) => c.id === cat.id);
+    const resolvedImage = cmsMatch?.image || cat.image;
     return {
-      ...bento,
-      image: cmsMatch.image || bento.image,
-      name: cmsMatch.name || bento.name,
-      nameEn: cmsMatch.nameEn || bento.nameEn,
-      badge: cmsMatch.badge || bento.badge,
-      badgeEn: cmsMatch.badgeEn || bento.badgeEn,
-      tagline: cmsMatch.tagline || bento.tagline,
-      taglineEn: cmsMatch.taglineEn || bento.taglineEn,
+      ...cat,
+      nameEs: cat.nameEs,
+      nameEn: cmsMatch?.nameEn ? cmsMatch.nameEn.toUpperCase() : cat.nameEn,
+      taglineEs: cmsMatch?.tagline || cat.taglineEs,
+      taglineEn: cmsMatch?.taglineEn || cat.taglineEn,
+      image: resolvedImage,
+      // Flag whether current asset is a real field photograph or studio 3D render
+      isRealPhoto: cat.isRealPhoto || resolvedImage.includes("/images/proyectos/"),
     };
   });
 
   return (
-    <section id="categorias" className="py-24 sm:py-32 bg-white text-[#1d1d1f]">
+    <section
+      id="catalogo"
+      className="relative py-16 sm:py-24 bg-white text-[#1d1d1f] scroll-mt-24"
+    >
+      <span id="categorias" className="absolute -top-24 pointer-events-none" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header with FadeIn */}
+        {/* Section Header */}
         <FadeIn direction="up">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs sm:text-sm font-semibold text-capelton-green uppercase tracking-wider block mb-2">
-              {language === "en" ? cmsGrid?.eyebrowEn || "MOBILE SOLUTIONS" : cmsGrid?.eyebrow || "SOLUCIONES MÓVILES"}
+          <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-capelton-green block mb-2.5">
+              {t("LÍNEAS DE FABRICACIÓN", "MANUFACTURING LINES")}
             </span>
-            <SciFiHeading
-              text={language === "en"
-                ? cmsGrid?.headingEn || "Mobile solutions for every operation."
-                : cmsGrid?.heading || "Soluciones móviles para cada operación."}
-              as="h2"
-              className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1d1d1f] leading-[1.1] mb-3"
-              showLaser={false}
-              showHudTag={false}
-              duration={700}
-            />
-            <p className="text-sm sm:text-base text-[#6e6e73] font-normal leading-relaxed">
-              {language === "en"
-                ? cmsGrid?.subtitleEn || "From portable security booths and certified mobile offices to multi-unit modular complexes and custom-engineered structures."
-                : cmsGrid?.subtitle || "Desde casetas individuales y oficinas ejecutivas hasta campamentos habitacionales y comedores industriales."}
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#111827] uppercase leading-[1.08] mb-3.5">
+              {t("CATÁLOGO DE PRODUCTOS", "PRODUCT CATALOG")}
+            </h2>
+            <p className="text-sm sm:text-base text-[#515154] font-normal leading-relaxed">
+              {t(
+                "Oficinas móviles, casetas y soluciones modulares diseñadas para operar desde el primer día en cualquier frente de trabajo.",
+                "Mobile offices, booths, and modular workspaces engineered to operate from day one across any project site."
+              )}
             </p>
           </div>
         </FadeIn>
 
-        {/* Bento Grid with Allusive Imagery in Transparency */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-          {activeBentoCategories.map((cat, index) => {
-            const displayName = language === "en" && cat.nameEn ? cat.nameEn : cat.name;
-            const displayBadge = language === "en" && cat.badgeEn ? cat.badgeEn : cat.badge;
-            const displayTagline = language === "en" && cat.taglineEn ? cat.taglineEn : cat.tagline;
-            const displayModels = language === "en" && cat.modelsLabelEn ? cat.modelsLabelEn : cat.modelsLabel;
-            const cardHref = `/categorias/${cat.id}`;
-
-            return (
-              <FadeIn
-                key={cat.id}
-                delay={index * 60}
-                direction="up"
-                className={cat.gridSpan}
+        {/* Uniform 8-Category Photographic Card Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {categories.map((cat, idx) => (
+            <FadeIn key={cat.id} delay={idx * 45} direction="up">
+              <Link
+                href={`/categorias/${cat.id}`}
+                id={`cat-${cat.id}`}
+                className="group block rounded-2xl sm:rounded-[22px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-capelton-green focus-visible:ring-offset-2"
               >
-                <Link
-                  href={cardHref}
-                  id={`cat-${cat.id}`}
-                  className="group relative h-[320px] sm:h-[340px] w-full rounded-[28px] sm:rounded-[32px] p-7 sm:p-8 flex flex-col justify-between overflow-hidden bg-[#f5f5f7] hover:bg-white border border-black/[0.04] shadow-[0_4px_24px_rgba(0,0,0,0.02)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.07)] hover:-translate-y-1 transition-all duration-500 block select-none scroll-mt-28 target:ring-2 target:ring-capelton-green target:ring-offset-4"
+                <article
+                  className={`relative h-[245px] sm:h-[285px] lg:h-[300px] w-full rounded-2xl sm:rounded-[22px] overflow-hidden border border-black/10 shadow-[0_10px_28px_rgba(17,24,39,0.08)] group-hover:shadow-[0_18px_42px_rgba(17,24,39,0.16)] group-hover:border-capelton-green/60 transition-all duration-300 ${
+                    cat.isRealPhoto ? "bg-[#111827]" : "bg-[#e5e9ee]"
+                  }`}
                 >
-                  {/* Background Allusive Image with Elegant Transparency */}
-                  <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-[28px] sm:rounded-[32px]">
-                    <div className="absolute -right-4 sm:right-0 -bottom-4 sm:bottom-0 w-[68%] sm:w-[62%] h-[74%] sm:h-[68%]">
-                      <Image
-                        src={toThumbUrl(cat.image)}
-                        alt={displayName}
-                        fill
-                        loading="lazy"
-                        decoding="async"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 25vw, 200px"
-                        className="object-contain object-bottom-right opacity-20 group-hover:opacity-35 group-hover:scale-105 transition-all duration-700 ease-out filter contrast-110 drop-shadow-[0_12px_24px_rgba(0,0,0,0.06)]"
-                      />
-                    </div>
-                    {/* Subtle Gradient Scrim ensuring 100% typography legibility */}
-                    <div className="absolute inset-0 bg-gradient-to-tr from-[#f5f5f7]/95 via-[#f5f5f7]/65 to-transparent group-hover:from-white/95 group-hover:via-white/70 transition-colors duration-500" />
-                  </div>
+                  {/* Full Product Photography / Architectural Surface */}
+                  <Image
+                    src={cat.image}
+                    alt={language === "en" ? cat.altEn : cat.altEs}
+                    fill
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width: 640px) 94vw, (max-width: 1024px) 46vw, 23vw"
+                    className={`transition-transform duration-500 motion-safe:group-hover:scale-105 ${
+                      cat.isRealPhoto
+                        ? "object-cover object-center"
+                        : "object-contain scale-[1.08] px-3 pt-2 pb-12 -translate-y-2 mix-blend-multiply"
+                    }`}
+                  />
 
-                  {/* Foreground Card Content */}
-                  <div className="relative z-10">
-                    {/* Top Bar with Icon and Badge */}
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="w-10 h-10 rounded-2xl bg-white/90 backdrop-blur-md flex items-center justify-center shadow-sm border border-black/5 group-hover:scale-105 transition-transform duration-300">
-                        {cat.icon}
-                      </div>
-                      <span className="text-[11px] font-semibold tracking-wide text-[#86868b] bg-white/80 backdrop-blur-sm px-2.5 py-1 rounded-full border border-black/5">
-                        {displayBadge}
-                      </span>
-                    </div>
+                  {/* Contrast Scrims: Top (Category Title) & Bottom (Operational Copy + CTA) */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[42%]"
+                    style={{
+                      background:
+                        "linear-gradient(to bottom, rgba(9, 13, 18, 0.90) 0%, rgba(9, 13, 18, 0.56) 62%, rgba(9, 13, 18, 0) 100%)",
+                    }}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%]"
+                    style={{
+                      background:
+                        "linear-gradient(to top, rgba(9, 13, 18, 0.96) 0%, rgba(9, 13, 18, 0.88) 46%, rgba(9, 13, 18, 0.52) 76%, rgba(9, 13, 18, 0) 100%)",
+                    }}
+                  />
 
-                    {/* Title and Tagline */}
-                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f] group-hover:text-black transition-colors mb-2">
-                      {displayName}
+                  {/* Subtle Inner Highlight Border */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-2xl sm:rounded-[22px] ring-1 ring-inset ring-white/15 group-hover:ring-capelton-green/50 transition-colors duration-300"
+                  />
+
+                  {/* Top-Left Category Title in Uppercase */}
+                  <div className="absolute top-4 left-4 right-4 z-10 pointer-events-none">
+                    <span className="block w-7 h-1 rounded-full bg-capelton-green mb-2" />
+                    <h3 className="text-base sm:text-lg font-extrabold uppercase tracking-wide text-white leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]">
+                      {language === "en" ? cat.nameEn : cat.nameEs}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#6e6e73] font-normal leading-relaxed line-clamp-3">
-                      {displayTagline}
-                    </p>
                   </div>
 
-                  {/* Bottom Model Count and Apple Action Arrow */}
-                  <div className="relative z-10 pt-4 flex items-center justify-between text-xs font-semibold text-[#86868b] group-hover:text-black transition-colors">
-                    <span className="text-xs font-medium text-[#86868b] group-hover:text-[#1d1d1f]">
-                      {displayModels}
+                  {/* Bottom-Right Operational Copy & Visible Ver Modelos CTA */}
+                  <div className="absolute bottom-4 left-4 right-4 z-10 flex flex-col items-end text-right pointer-events-none">
+                    <p className="text-xs sm:text-[13px] font-medium text-white/95 leading-snug max-w-[92%] mb-2.5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+                      {language === "en" ? cat.taglineEn : cat.taglineEs}
+                    </p>
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-capelton-green group-hover:bg-capelton-darkgreen text-white text-xs font-bold tracking-wide shadow-md transition-colors duration-200">
+                      <span>{t("Ver modelos", "View models")}</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5" />
                     </span>
-                    <div className="w-8 h-8 rounded-full bg-white/90 group-hover:bg-capelton-green group-hover:text-white text-black flex items-center justify-center shadow-sm transition-all duration-300 group-hover:scale-105">
-                      <ArrowUpRight className="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </div>
                   </div>
-                </Link>
-              </FadeIn>
-            );
-          })}
+                </article>
+              </Link>
+            </FadeIn>
+          ))}
         </div>
       </div>
     </section>

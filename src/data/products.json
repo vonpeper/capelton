@@ -36,7 +36,12 @@
     "isFlagship": false,
     "taglineEn": "Compact 3m mobile office designed for individual technical supervision in tight footprint sites. Equipped with air conditioning, thermal insulation, and integrated electrical hookups.",
     "blueprintUrl": "/images/models/cm3m/planta_3d_operativa_2027.webp?v=2027",
-    "titleEn": "3-Meter Mobile Office | CM-3M"
+    "titleEn": "3-Meter Mobile Office | CM-3M",
+    "modality": "venta_y_renta",
+    "realPhotos": [
+      "/images/models/cm3m-interior-1.webp",
+      "/images/models/cm3m-interior-2.webp"
+    ]
   },
   {
     "id": 1590,
@@ -75,7 +80,12 @@
     "isFlagship": false,
     "taglineEn": "Standard 4m mobile office built for civil site supervision, contractors, and field managers. Accommodates 2 to 4 engineers with efficient climate control and LED lighting.",
     "blueprintUrl": "/images/models/cm4m/planta_3d_operativa_2027.webp?v=2027",
-    "titleEn": "4-Meter Mobile Office | CM-4M"
+    "titleEn": "4-Meter Mobile Office | CM-4M",
+    "modality": "venta_y_renta",
+    "realPhotos": [
+      "/images/models/cm3m-interior-1.webp",
+      "/images/models/cm3m-interior-2.webp"
+    ]
   },
   {
     "id": 1700,
@@ -117,7 +127,13 @@
     "taglineEn": "Executive mobile office for site supervision. Climate-controlled workspace engineered for field engineering, technical coordination, and jobsite administration.",
     "blueprintUrl": "/images/models/cm6m/planta_3d_operativa_2027.webp?v=2027",
     "technicalSheetUrlEn": "/fichas-tecnicas/CAP-US-Mobile-Office-8x20-Open.pdf",
-    "titleEn": "6-Meter Mobile Office | CM-6M"
+    "titleEn": "6-Meter Mobile Office | CM-6M",
+    "modality": "venta_y_renta",
+    "realPhotos": [
+      "/images/proyectos/MICHELIN.webp",
+      "/images/models/cm6m/office-8x20-real.webp",
+      "/images/models/cm6m/CM-6-BP-ret.webp"
+    ]
   },
   {
     "id": 1713,
@@ -160,7 +176,13 @@
     "taglineEn": "High-capacity multidisciplinary mobile office. Project control center with shared workstations engineered for engineering teams and site management.",
     "blueprintUrl": "/images/models/cm8m/planta_3d_operativa_2027.webp?v=2027",
     "technicalSheetUrlEn": "/fichas-tecnicas/CAP-US-Mobile-Office-8x28-Open.pdf",
-    "titleEn": "8-Meter Mobile Office | CM-8M"
+    "titleEn": "8-Meter Mobile Office | CM-8M",
+    "modality": "venta_y_renta",
+    "realPhotos": [
+      "/images/models/cm6m/CM-6-BP-ret.webp",
+      "/images/models/cm3m-interior-1.webp",
+      "/images/models/cm3m-interior-2.webp"
+    ]
   },
   {
     "id": 1728,
@@ -202,7 +224,12 @@
     "isFlagship": true,
     "taglineEn": "10-meter executive mobile office designed for site directors, infrastructure consortia, and field engineering teams. Features a private management office, 5 built-in workstations, minisplit HVAC, private restroom, and heavy-duty chassis.",
     "blueprintUrl": "/images/models/cm10m/planta_3d_operativa_2027.webp?v=2027",
-    "titleEn": "10-Meter Mobile Office | CM-10M"
+    "titleEn": "10-Meter Mobile Office | CM-10M",
+    "modality": "venta_y_renta",
+    "realPhotos": [
+      "/images/proyectos/JURADO.webp",
+      "/images/models/cm17bpp.jpg"
+    ]
   },
   {
     "id": 1740,
@@ -245,7 +272,12 @@
     "isFlagship": false,
     "taglineEn": "Heavy-duty 12m mobile office consolidating multiple engineering teams in one footprint. Equipped with high-efficiency HVAC, partitioned meeting zones, and rugged finishes.",
     "blueprintUrl": "/images/models/cm12m/planta_3d_operativa_2027.webp?v=2027",
-    "titleEn": "12-Meter Mobile Office | CM-12M"
+    "titleEn": "12-Meter Mobile Office | CM-12M",
+    "modality": "venta_y_renta",
+    "realPhotos": [
+      "/images/models/cm17bpp.jpg",
+      "/images/models/cm3m-interior-2.webp"
+    ]
   },
   {
     "id": 1751,
@@ -288,7 +320,12 @@
     "isFlagship": false,
     "taglineEn": "Corporate 14m mobile office for megaproject directorates and on-site audit teams. Configurable with dual executive suites, conference room, and restroom facilities.",
     "blueprintUrl": "/images/models/cm14m/planta_3d_operativa_2027.webp?v=2027",
-    "titleEn": "14-Meter Dual-Private Mobile Office | CM-14M"
+    "titleEn": "14-Meter Dual-Private Mobile Office | CM-14M",
+    "modality": "solo_venta",
+    "realPhotos": [
+      "/images/proyectos/LIVERPOOL.webp",
+      "/images/models/cm14m-tarja.webp"
+    ]
   },
   {
     "id": 1764,
@@ -331,7 +368,12 @@
     "isFlagship": false,
     "taglineEn": "Maximum-scale 17m mobile workspace for strategic command centers and multinational operations. Versatile layout with boardrooms, private offices, and complete utilities.",
     "blueprintUrl": "/images/models/cm17m/planta_3d_operativa_2027.webp?v=2027",
-    "titleEn": "17-Meter Master Mobile Office | CM-17M"
+    "titleEn": "17-Meter Master Mobile Office | CM-17M",
+    "modality": "solo_venta",
+    "realPhotos": [
+      "/images/proyectos/AIFA.webp",
+      "/images/models/cm17bpp.jpg"
+    ]
   },
   {
     "id": 2068,
@@ -364,7 +406,11 @@
     "isFlagship": false,
     "taglineEn": "Compact guard booth (2.4×1.2m) for access control, visitor registration, and perimeter security. Built for continuous exterior exposure with panoramic visibility for one operator.",
     "blueprintUrl": "/images/models/cmvc3m2/planta_3d_distribucion_2027.webp?v=2027",
-    "titleEn": "Compact Security Booth | CMVC-3M2"
+    "titleEn": "Compact Security Booth | CMVC-3M2",
+    "modality": "venta_y_renta",
+    "realPhotos": [
+      "/images/proyectos/oficinas-campo-real.png"
+    ]
   },
   {
     "id": 2045,
@@ -401,7 +447,11 @@
     "taglineEn": "Mobile security and access control booth. Secure, climate-controlled workspace for perimeter guards and gatekeeping at industrial plants, jobsites, and facilities.",
     "blueprintUrl": "/images/models/cmv6m2/planta_3d_distribucion_2027.webp?v=2027",
     "technicalSheetUrlEn": "/fichas-tecnicas/CAP-US-Portable-Booth-8x8.pdf",
-    "titleEn": "Panoramic Security Booth | CMCV-6M2"
+    "titleEn": "Panoramic Security Booth | CMCV-6M2",
+    "modality": "venta_y_renta",
+    "realPhotos": [
+      "/images/proyectos/oficinas-campo-real.png"
+    ]
   },
   {
     "id": 1984,
@@ -438,7 +488,11 @@
     "isFlagship": false,
     "taglineEn": "Dual independent station mobile restroom trailer. Autonomous, hygienic sanitary facilities for field workforces, industrial jobsites, and mobile operations.",
     "blueprintUrl": "/images/models/cml6x16/planta_3d_distribucion_2027.webp?v=2027",
-    "titleEn": "Dual-Cabin Restroom Trailer | CML-6X16"
+    "titleEn": "Dual-Cabin Restroom Trailer | CML-6X16",
+    "modality": "solo_venta",
+    "realPhotos": [
+      "/images/models/cms10m-ret.jpg"
+    ]
   },
   {
     "id": 2085,
@@ -471,7 +525,11 @@
     "isFlagship": false,
     "taglineEn": "Compact 4m crew quarters for field technicians. Configured with heavy-duty bunks, thermoacoustic insulation, and air conditioning for continuous rest comfort.",
     "blueprintUrl": "/images/models/cmd4ib/planta_3d_distribucion_2027.webp?v=2027",
-    "titleEn": "4-Bed Mobile Sleeper | CMD-4IB"
+    "titleEn": "4-Bed Mobile Sleeper | CMD-4IB",
+    "modality": "solo_venta",
+    "realPhotos": [
+      "/images/proyectos/CFE.webp"
+    ]
   },
   {
     "id": 2166,
@@ -509,7 +567,11 @@
     "isFlagship": false,
     "taglineEn": "Turnkey crew sleeper module with premium shower and kitchenette. Comfortable, self-contained living quarters for crews and specialists in remote camp sites.",
     "blueprintUrl": "/images/models/cmdbc6m/planta_3d_distribucion_2027.webp?v=2027",
-    "titleEn": "Mobile Sleeper with Restroom | CMDBC-6M"
+    "titleEn": "Mobile Sleeper with Restroom | CMDBC-6M",
+    "modality": "solo_venta",
+    "realPhotos": [
+      "/images/proyectos/CFE.webp"
+    ]
   },
   {
     "id": 2098,
@@ -542,7 +604,11 @@
     "isFlagship": true,
     "taglineEn": "10-meter mobile crew quarters with full en-suite bathroom, designed for workforce lodging in civil construction, mining base camps, and remote projects. Features bunk beds for up to 12 crew members, shower, toilet, sink, and continuous-duty minisplit HVAC.",
     "blueprintUrl": "/images/models/cmd10br/planta_3d_distribucion_2027.webp?v=2027",
-    "titleEn": "Mobile Sleeper with Private Bath | CMD-10BR"
+    "titleEn": "Mobile Sleeper with Private Bath | CMD-10BR",
+    "modality": "solo_venta",
+    "realPhotos": [
+      "/images/proyectos/CFE.webp"
+    ]
   },
   {
     "id": 2112,
@@ -575,7 +641,11 @@
     "isFlagship": false,
     "taglineEn": "Shared 10m crew quarters designed to optimize mid-sized workforce housing. Features reinforced bunks, individual lockers, LED lighting, and climate control.",
     "blueprintUrl": "/images/models/cmdc10m/planta_3d_distribucion_2027.webp?v=2027",
-    "titleEn": "10-Meter Shared Mobile Sleeper | CMDC-10M"
+    "titleEn": "10-Meter Shared Mobile Sleeper | CMDC-10M",
+    "modality": "solo_venta",
+    "realPhotos": [
+      "/images/proyectos/CFE.webp"
+    ]
   },
   {
     "id": 2127,
@@ -608,7 +678,11 @@
     "isFlagship": false,
     "taglineEn": "12m lodging module for civil works and infrastructure camps with rotating shifts. High sleeping capacity with acoustic insulation for day and night workers.",
     "blueprintUrl": "/images/models/cmd12m/planta_3d_distribucion_2027.webp?v=2027",
-    "titleEn": "12-Meter High-Capacity Mobile Sleeper | CMD-12M"
+    "titleEn": "12-Meter High-Capacity Mobile Sleeper | CMD-12M",
+    "modality": "solo_venta",
+    "realPhotos": [
+      "/images/proyectos/CFE.webp"
+    ]
   },
   {
     "id": 2140,
@@ -641,7 +715,11 @@
     "isFlagship": true,
     "taglineEn": "Modular 17m workforce camp unit for large-scale energy and mining projects. High livability with central corridor, bunk quarters, and multi-zone climate control.",
     "blueprintUrl": "/images/models/cmd12x60/planta_3d_distribucion_2027.webp?v=2027",
-    "titleEn": "Modular Sleeper Compound | CMD-12X60"
+    "titleEn": "Modular Sleeper Compound | CMD-12X60",
+    "modality": "solo_venta",
+    "realPhotos": [
+      "/images/proyectos/CFE.webp"
+    ]
   },
   {
     "id": 2139,
@@ -674,7 +752,11 @@
     "isFlagship": true,
     "taglineEn": "17m hotel-style modular camp unit with private rooms and upgraded finishes. Tailored for extended stays of project executives and specialized engineers.",
     "blueprintUrl": "/images/models/hotel12x60/planta_3d_distribucion_2027.webp?v=2027",
-    "titleEn": "Multi-Room Modular Housing | HOTEL-12X60"
+    "titleEn": "Multi-Room Modular Housing | HOTEL-12X60",
+    "modality": "solo_venta",
+    "realPhotos": [
+      "/images/proyectos/CFE.webp"
+    ]
   },
   {
     "id": 2027,
@@ -707,7 +789,11 @@
     "isFlagship": true,
     "taglineEn": "High-capacity 10-meter mobile restroom module designed for intensive jobsite crews, workforce camps, and industrial operations with 30+ workers. Features 8 independent toilet stalls, 4 urinals, 2 group wash stations, washable hygienic flooring, and forced ventilation.",
     "blueprintUrl": "/images/models/cms10m/planta_3d_distribucion_2027.webp?v=2027",
-    "titleEn": "10-Meter Mobile Restroom Unit | CMS-10M"
+    "titleEn": "10-Meter Mobile Restroom Unit | CMS-10M",
+    "modality": "solo_venta",
+    "realPhotos": [
+      "/images/models/cms10m-ret.jpg"
+    ]
   },
   {
     "id": 2013,
@@ -740,7 +826,11 @@
     "isFlagship": false,
     "taglineEn": "Combined 10m restroom and industrial shower module for continuous camp personnel. Includes private shower stalls, wash stations, and high-capacity water heating.",
     "blueprintUrl": "/images/models/cmb10m/planta_3d_distribucion_2027.webp?v=2027",
-    "titleEn": "10-Meter Restroom & Shower Unit | CMB-10M"
+    "titleEn": "10-Meter Restroom & Shower Unit | CMB-10M",
+    "modality": "solo_venta",
+    "realPhotos": [
+      "/images/models/cms10m-ret.jpg"
+    ]
   },
   {
     "id": 2221,
@@ -773,7 +863,8 @@
     "isFlagship": false,
     "taglineEn": "6m mobile dining unit seating 7 to 8 crew members simultaneously. Equipped with integrated tables and benches, sink counter, AC, and easy-clean surfaces.",
     "blueprintUrl": "/images/models/cmk6m/planta_3d_distribucion_2027.webp?v=2027",
-    "titleEn": "6-Meter Mobile Dining Unit | CMK-6M"
+    "titleEn": "6-Meter Mobile Dining Unit | CMK-6M",
+    "modality": "solo_venta"
   },
   {
     "id": 2237,
@@ -806,7 +897,8 @@
     "isFlagship": false,
     "taglineEn": "8m mobile dining unit serving 10 to 12 diners per shift. Features prep counter with sink, LED lighting, and heavy-duty SPC flooring.",
     "blueprintUrl": "/images/models/cmk8m/planta_3d_distribucion_2027.webp?v=2027",
-    "titleEn": "8-Meter Mobile Dining Unit | CMK-8M"
+    "titleEn": "8-Meter Mobile Dining Unit | CMK-8M",
+    "modality": "solo_venta"
   },
   {
     "id": 2238,
@@ -839,7 +931,8 @@
     "isFlagship": true,
     "taglineEn": "Massive 12m dining hall designed for workforce camps seating 35 to 37 per shift. Sanitary build, cross ventilation, air conditioning, and quick-clean finishes.",
     "blueprintUrl": "/images/models/cmm12co/planta_3d_distribucion_2027.webp?v=2027",
-    "titleEn": "12-Meter High-Capacity Dining Unit | CMM-12CO"
+    "titleEn": "12-Meter High-Capacity Dining Unit | CMM-12CO",
+    "modality": "solo_venta"
   },
   {
     "id": 2788,
@@ -880,7 +973,8 @@
     "isFlagship": false,
     "taglineEn": "Dry storage unit for jobsite tools, blueprints, and sensitive field equipment. Sealed against dust and moisture with high-security locking hardware.",
     "blueprintUrl": "/images/models/minibodega-casa-seca/caja_seca_6m_fija_2027.webp?v=2027",
-    "titleEn": "Dry Van Storage Unit | MB-CS4Y6"
+    "titleEn": "Dry Van Storage Unit | MB-CS4Y6",
+    "modality": "solo_venta"
   },
   {
     "id": 2790,
@@ -919,7 +1013,8 @@
     "isFlagship": false,
     "taglineEn": "Reinforced security storage unit for small machinery, supplies, and high-value tools. Maximum weather and impact resistance with wide cargo door access.",
     "blueprintUrl": "/images/models/minibodega-contenedor/bodega_contenedor_6m_fija_2027.webp?v=2027",
-    "titleEn": "Container-Style Storage Unit | MB-CON4Y6"
+    "titleEn": "Container-Style Storage Unit | MB-CON4Y6",
+    "modality": "solo_venta"
   },
   {
     "id": 2180,
@@ -952,7 +1047,8 @@
     "isFlagship": true,
     "taglineEn": "8.5m mobile warehouse for on-site inventory management and material control. Built with reinforced flooring for heavy shelving and full interior lighting.",
     "blueprintUrl": "",
-    "titleEn": "8×32 Mobile Inventory Storage | 8X32-BODEGA"
+    "titleEn": "8×32 Mobile Inventory Storage | 8X32-BODEGA",
+    "modality": "solo_venta"
   },
   {
     "id": 2713,
@@ -990,7 +1086,11 @@
     "isFlagship": false,
     "taglineEn": "Basic 4m mobile medical clinic for on-site first aid, triage, and employee health checkups. Equipped with exam table, sink, and climate control.",
     "blueprintUrl": "/images/models/cm4-mm/planta_3d_distribucion_2027.webp?v=2027",
-    "titleEn": "4-Meter Mobile Medical Clinic | CM-4MM"
+    "titleEn": "4-Meter Mobile Medical Clinic | CM-4MM",
+    "modality": "solo_venta",
+    "realPhotos": [
+      "/images/proyectos/MASTO.webp"
+    ]
   },
   {
     "id": 2743,
@@ -1029,7 +1129,11 @@
     "isFlagship": false,
     "taglineEn": "6m occupational health clinic designed for preventive care and industrial checkups. Features examination zone, doctor workstation, and aseptic finishes.",
     "blueprintUrl": "/images/models/cm6-mm/planta_3d_distribucion_2027.webp?v=2027",
-    "titleEn": "6-Meter Mobile Medical Clinic | CM-6MM"
+    "titleEn": "6-Meter Mobile Medical Clinic | CM-6MM",
+    "modality": "solo_venta",
+    "realPhotos": [
+      "/images/proyectos/MASTO.webp"
+    ]
   },
   {
     "id": 2745,
@@ -1068,7 +1172,11 @@
     "isFlagship": false,
     "taglineEn": "Comprehensive 8m mobile medical unit for routine health screenings and advanced first aid. Includes consultation office, triage area, and private restroom.",
     "blueprintUrl": "/images/models/cm8-mm/planta_3d_distribucion_2027.webp?v=2027",
-    "titleEn": "8-Meter Mobile Medical Clinic | CM-8MM"
+    "titleEn": "8-Meter Mobile Medical Clinic | CM-8MM",
+    "modality": "solo_venta",
+    "realPhotos": [
+      "/images/proyectos/MASTO.webp"
+    ]
   },
   {
     "id": 2747,
@@ -1107,6 +1215,10 @@
     "isFlagship": false,
     "taglineEn": "Full 10m mobile medical clinic for remote work camps and high-risk projects. Configured with exam room, stabilization beds, and basic dispensary.",
     "blueprintUrl": "/images/models/cm10-mm/planta_3d_distribucion_2027.webp?v=2027",
-    "titleEn": "10-Meter Mobile Medical Clinic | CM-10MM"
+    "titleEn": "10-Meter Mobile Medical Clinic | CM-10MM",
+    "modality": "solo_venta",
+    "realPhotos": [
+      "/images/proyectos/MASTO.webp"
+    ]
   }
 ]

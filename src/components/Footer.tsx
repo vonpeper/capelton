@@ -57,7 +57,7 @@ export default function Footer() {
   return (
     <footer
       style={{ backgroundColor: "#000000", color: "#ffffff" }}
-      className="bg-black !bg-black text-white !text-white border-t border-white/10 pt-16 pb-12 w-full relative z-10 overflow-hidden"
+      className="bg-black !bg-black text-white !text-white border-t border-white/10 pt-16 pb-24 lg:pb-12 w-full relative z-10 overflow-hidden"
     >
       {/* Dynamic SVG Grid Background with Vertical Line Pulses */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
@@ -223,12 +223,12 @@ export default function Footer() {
               </h4>
               <ul className="space-y-2 text-xs">
                 <li>
-                  <Link href="/#modalidades" className="text-neutral-300 hover:text-capelton-green transition-colors" style={{ color: "#d1d5db" }}>
+                  <Link href="/#venta-renta" className="text-neutral-300 hover:text-capelton-green transition-colors" style={{ color: "#d1d5db" }}>
                     {t("Venta Directa de Fábrica", "Direct Factory Purchase")}
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#modalidades" className="text-neutral-300 hover:text-capelton-green transition-colors" style={{ color: "#d1d5db" }}>
+                  <Link href="/#venta-renta" className="text-neutral-300 hover:text-capelton-green transition-colors" style={{ color: "#d1d5db" }}>
                     {t("Renta Flexible para Proyectos", "Flexible Rental for Projects")}
                   </Link>
                 </li>

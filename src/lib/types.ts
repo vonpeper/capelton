@@ -13,11 +13,13 @@ export interface ProductModel {
   peopleCapacity: string;
   features: string[];
   images: string[];
+  realPhotos?: string[];
   technicalSheetUrl: string;
   blueprintUrl?: string;
   tagline: string;
   taglineEn?: string;
   isFlagship?: boolean;
+  modality?: "venta_y_renta" | "solo_venta";
 }
 
 export interface Category {

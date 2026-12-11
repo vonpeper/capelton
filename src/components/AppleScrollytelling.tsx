@@ -3,9 +3,10 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Layers, ThermometerSnowflake, Zap, X, Eye } from "lucide-react";
+import { ArrowRight, Layers, ThermometerSnowflake, Zap, X, Eye, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { usePdfViewer } from "@/context/PdfViewerContext";
+import { COMMERCIAL_WHATSAPP_NUMBER } from "@/lib/data";
 import FadeIn from "@/components/FadeIn";
 
 interface Hotspot {
@@ -111,7 +112,7 @@ const hotspots: Hotspot[] = [
     description:
       "Panel sándwich de 3 pulgadas con cubierta de lámina pintro blanco brillante: ignífugo, aislante térmico, acústico y resistente al agua.",
     descriptionEn:
-      "3-inch sandwich panels with gloss white pre-painted steel facing: certified fire-retardant, thermal-insulating, sound-dampening, and waterproof.",
+      "3-inch sandwich panels with gloss white pre-painted steel facing: certified fire-retardant, thermal-insulating, sound-dampening, and weather-resistant.",
   },
   {
     id: "antitorsion",
@@ -126,7 +127,7 @@ const hotspots: Hotspot[] = [
     badge: "Soldadura Reforzada",
     badgeEn: "Reinforced Welds",
     description:
-      "Estructura de acero con soldadura reforzada en chasis y bastidor, diseñada para maniobras de izaje y traslados continuos en sitio sin deformarse.",
+      "Estructura de acero con soldadura reforzada en chasis y bastidor, diseñada para maniobras de izaje y traslados continuos en obra.",
     descriptionEn:
       "Reinforced steel framing with certified welds on chassis and subfloor, engineered for crane rigging and repeated jobsite transport.",
   },
@@ -206,12 +207,12 @@ const hotspots: Hotspot[] = [
     nameEn: "SPC Flooring",
     title: "Piso Laminado SPC Mineral",
     titleEn: "SPC Mineral Core Flooring",
-    badge: "Impermeable y Antiderrapante",
-    badgeEn: "Waterproof & Anti-Slip",
+    badge: "Antiderrapante y Lavable",
+    badgeEn: "Washable & Anti-Slip",
     description:
-      "Piso laminado SPC (aleación de minerales con PVC) 100% resistente al agua, antideslizante y de alta resistencia al tránsito en obra.",
+      "Piso laminado SPC (aleación de minerales con PVC) de superficie lavable resistente a la humedad, antideslizante y formulado para uso rudo en obra.",
     descriptionEn:
-      "Stone polymer composite (SPC) mineral-PVC alloy flooring: 100% waterproof, slip-resistant, and built for heavy jobsite foot traffic.",
+      "Stone polymer composite (SPC) mineral-PVC alloy flooring: washable, moisture-resistant, slip-resistant, and built for heavy jobsite foot traffic.",
   },
 ];
 
@@ -250,9 +251,9 @@ export default function AppleScrollytelling() {
       metricSubEn: "Chassis & automotive finish",
       icon: <Layers className="w-4 h-4 text-capelton-green" />,
       description:
-        "Estructura de acero con soldadura reforzada en chasis, bastidor y flecha. Diseñada para soportar izajes con grúa y caminos de terracería sin deformarse.",
+        "Estructura de acero con soldadura reforzada en chasis, bastidor y flecha, ensamblada para soportar maniobras de izaje con grúa y traslados en caminos de terracería.",
       descriptionEn:
-        "Heavy-duty structural steel frame with reinforced welds on chassis, subfloor, and tongue. Engineered for crane rigging and unpaved terrain without deformation.",
+        "Heavy-duty structural steel frame with reinforced welds on chassis, subfloor, and tongue. Engineered for crane rigging and unpaved jobsite transport.",
     },
     {
       id: 1,
@@ -303,17 +304,21 @@ export default function AppleScrollytelling() {
 
   return (
     <section
-      id="como-construimos"
-      className="relative w-full py-14 sm:py-20 bg-white text-[#1d1d1f] overflow-hidden"
+      id="como-fabricamos"
+      className="relative w-full py-16 sm:py-24 bg-white text-[#1d1d1f] overflow-hidden scroll-mt-24"
       onClick={() => setActiveHotspot(null)}
     >
+      <span id="como-construimos" className="absolute -top-24 pointer-events-none" />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center relative">
         {/* Apple Pearl Ambient Stage Lighting */}
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[700px] h-[350px] bg-gradient-to-b from-capelton-green/10 via-capelton-green/3 to-transparent rounded-full blur-[140px] pointer-events-none [contain:paint_layout]" />
 
-        {/* 1. Header & Stage Switcher (Clean, no duplicate green title) */}
+        {/* 1. Header & Stage Switcher */}
         <FadeIn direction="up">
           <div className="relative z-10 text-center max-w-3xl shrink-0">
+            <span className="text-xs sm:text-sm font-semibold text-capelton-green uppercase tracking-wider block mb-2">
+              {t("FICHAS TÉCNICAS Y FABRICACIÓN", "TECHNICAL SPECS & MANUFACTURING")}
+            </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#1d1d1f] leading-tight">
               {t(
                 "Fabricamos para las exigencias del trabajo diario.",
@@ -626,22 +631,44 @@ export default function AppleScrollytelling() {
               </div>
             </div>
 
-            <div className="flex items-center">
-              <button
-                type="button"
-                onClick={() =>
-                  openPdfViewer(
-                    "/fichas-tecnicas/CM-10M.pdf",
-                    "Ficha Técnica Oficial • CM-10M",
-                    "CM-10M"
-                  )
-                }
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0066cc] hover:underline cursor-pointer"
+            <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2">
+              {[
+                { label: "CM-6M", url: "/fichas-tecnicas/CM-6M.pdf" },
+                { label: "CM-8M", url: "/fichas-tecnicas/CM-8M.pdf" },
+                { label: "CM-10M", url: "/fichas-tecnicas/CM-10M.pdf" },
+                { label: "CMCV-6M2", url: "/fichas-tecnicas/CMCV-6M2.pdf" },
+              ].map((sheet) => (
+                <button
+                  key={sheet.label}
+                  type="button"
+                  onClick={() =>
+                    openPdfViewer(
+                      sheet.url,
+                      `Ficha Técnica Oficial • ${sheet.label}`,
+                      sheet.label
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-[#1d1d1f] bg-[#f5f5f7] hover:bg-capelton-green hover:text-white border border-black/8 transition-colors cursor-pointer group"
+                >
+                  <Eye className="w-3.5 h-3.5 text-capelton-green group-hover:text-white transition-colors" />
+                  <span>{t(`Ficha ${sheet.label}`, `${sheet.label} Spec`)}</span>
+                </button>
+              ))}
+              <a
+                href={`https://wa.me/${COMMERCIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                  language === "en"
+                    ? "Hello, I reviewed CAPELTON manufacturing specs and would like to request a quote."
+                    : "Hola, revisé las especificaciones y fichas técnicas de CAPELTON y me interesa cotizar una unidad."
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-department="ventas"
+                data-tracking-context="scrolly_cotizar_directo"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-capelton-green hover:bg-capelton-darkgreen transition-colors shadow-xs"
               >
-                <Eye className="w-3.5 h-3.5 text-capelton-green" />
-                <span>{t("Consultar Ficha Oficial CM-10M", "Consult Official CM-10M Spec Sheet")}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+                <MessageCircle className="w-3.5 h-3.5 fill-white" />
+                <span>{t("Cotizar", "Quote")}</span>
+              </a>
             </div>
           </div>
         </FadeIn>

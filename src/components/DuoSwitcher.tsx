@@ -22,7 +22,8 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { products, categories, getTechnicalSheetDetails, CONTACT_INFO } from "@/lib/data";
+import { products, categories, getTechnicalSheetDetails, COMMERCIAL_WHATSAPP_NUMBER } from "@/lib/data";
+import { getModelModality } from "@/lib/modality";
 import { ProductModel } from "@/lib/types";
 import FadeIn from "@/components/FadeIn";
 import SciFiHeading from "@/components/SciFiHeading";
@@ -670,19 +671,27 @@ export default function DuoSwitcher() {
 
         {/* Side-by-Side Model Comparison Matrix */}
         <FadeIn direction="up" delay={140}>
-          <div className="bg-[#fafafc] border border-black/8 rounded-[32px] sm:rounded-[40px] p-5 sm:p-8 lg:p-10 max-w-5xl mx-auto shadow-sm">
+          <div
+            role="region"
+            aria-label={t("Comparativa técnica lado a lado de modelos", "Side-by-side technical model comparison")}
+            className="bg-[#fafafc] border border-black/8 rounded-[28px] sm:rounded-[40px] p-3.5 sm:p-8 lg:p-10 max-w-5xl mx-auto shadow-sm"
+          >
             {/* Top Products Comparison Row */}
-            <div className="grid grid-cols-2 gap-4 sm:gap-10 pb-8 border-b border-black/8">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-8 pb-6 sm:pb-8 border-b border-black/8">
               {/* Model A Card */}
-              <div className="flex flex-col items-center text-center">
-                <div className="mb-4 w-full max-w-xs">
-                  <label className="text-[10px] uppercase font-bold tracking-wider text-[#86868b] block mb-1.5">
+              <div className="flex flex-col items-center text-center min-w-0">
+                <div className="mb-3 sm:mb-4 w-full max-w-xs">
+                  <label
+                    htmlFor="comparator-select-a"
+                    className="text-[10px] uppercase font-bold tracking-wider text-[#6e6e73] block mb-1.5"
+                  >
                     {t("Modelo A", "Model A")}
                   </label>
                   <select
+                    id="comparator-select-a"
                     value={modelA.slug}
                     onChange={(e) => setModelAId(e.target.value)}
-                    className="w-full bg-white border border-black/12 rounded-full px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-black focus:outline-none focus:border-capelton-green transition-all shadow-2xs cursor-pointer"
+                    className="w-full min-h-[42px] bg-white border border-black/15 rounded-full px-2.5 sm:px-4 py-2 text-[11px] sm:text-sm font-semibold text-black focus:outline-none focus:border-capelton-green transition-all shadow-2xs cursor-pointer truncate"
                   >
                     {selectableModels.map((m) => (
                       <option key={m.slug} value={m.slug} className="text-black">
@@ -692,20 +701,35 @@ export default function DuoSwitcher() {
                   </select>
                 </div>
 
-                <div className="relative w-full h-48 sm:h-60 lg:h-68 mb-3 flex items-center justify-center">
+                <div className="mb-2">
+                  <span
+                    className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
+                      getModelModality(modelA) === "venta_y_renta"
+                        ? "bg-capelton-green/12 text-[#007a2c] border-capelton-green/35"
+                        : "bg-[#111827] text-white border-[#111827]"
+                    }`}
+                  >
+                    {getModelModality(modelA) === "venta_y_renta"
+                      ? t("Venta y Renta", "Sale & Rental")
+                      : t("Solo Venta", "Sale Only")}
+                  </span>
+                </div>
+
+                <div className="relative w-full h-36 sm:h-60 lg:h-68 mb-3 flex items-center justify-center">
                   {imagesA && imagesA[0] ? (
                     <Image
                       src={toThumbUrl(imagesA[0])}
                       alt={modelA.title}
                       fill
                       loading="lazy"
-                      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 450px, 300px"
+                      decoding="async"
+                      sizes="(max-width: 640px) 45vw, (max-width: 1024px) 320px, 340px"
                       className="object-contain filter drop-shadow-[0_10px_16px_rgba(0,0,0,0.06)]"
                     />
                   ) : (
-                    <div className="w-full h-full max-w-[260px] rounded-2xl bg-black/[0.03] border border-black/8 flex flex-col items-center justify-center p-3 text-center">
-                      <span className="text-sm font-bold text-black">{modelA.modelCode}</span>
-                      <span className="text-[11px] text-[#86868b] mt-0.5">{modelA.dimensions}</span>
+                    <div className="w-full h-full max-w-[260px] rounded-2xl bg-black/[0.03] border border-black/8 flex flex-col items-center justify-center p-2.5 text-center">
+                      <span className="text-xs sm:text-sm font-bold text-black">{modelA.modelCode}</span>
+                      <span className="text-[10px] sm:text-[11px] text-[#6e6e73] mt-0.5">{modelA.dimensions}</span>
                       <span className="text-[9px] font-semibold px-2 py-0.5 rounded-full mt-2 text-capelton-green bg-capelton-green/10 border border-capelton-green/20">
                         {t("Ficha Técnica Oficial", "Official Spec Sheet")}
                       </span>
@@ -713,28 +737,30 @@ export default function DuoSwitcher() {
                   )}
                 </div>
 
-                <h3 className="text-lg sm:text-xl font-bold tracking-tight text-black mb-3 leading-snug">
+                <h3 className="text-sm sm:text-xl font-bold tracking-tight text-black mb-3 leading-snug min-h-[2.6rem] flex items-center justify-center">
                   {language === "en" ? (modelA.titleEn || modelA.title || modelA.modelCode) : (modelA.title || modelA.modelCode)}
                 </h3>
 
-                <div className="w-full max-w-xs mt-1 flex flex-col gap-2">
+                <div className="w-full max-w-xs mt-auto flex flex-col gap-2">
                   <a
-                    href={`${CONTACT_INFO.ventas.waLink}?text=${encodeURIComponent(
+                    href={`https://wa.me/${COMMERCIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(
                       language === "en"
-                        ? `Hello, I am interested in quoting model ${modelA.titleEn || modelA.title || modelA.modelCode} seen in the CAPELTON comparator (Purchase / Rental options).`
-                        : `Hola, me interesa cotizar el modelo ${modelA.title || modelA.modelCode} visto en el comparador de CAPELTON (Opciones de Compra / Renta).`
+                        ? `Hello, I would like to quote ${modelA.titleEn || modelA.title || modelA.modelCode} (${modelA.modelCode}) from the CAPELTON comparator.`
+                        : `Hola, me interesa cotizar la ${modelA.title || modelA.modelCode} (${modelA.modelCode}) que revisé en el comparador de CAPELTON.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-department="ventas"
+                    data-tracking-context={`duo_quote_${modelA.slug}`}
                     onClick={() => trackWhatsAppClick("ventas", `duo_quote_${modelA.slug}`)}
-                    className="w-full py-2.5 px-4 rounded-full bg-capelton-green hover:bg-capelton-darkgreen text-white font-bold text-xs sm:text-sm text-center transition-all shadow-2xs hover:shadow flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
+                    className="w-full py-2.5 px-2.5 sm:px-4 rounded-full bg-capelton-green hover:bg-capelton-darkgreen text-white font-bold text-[11px] sm:text-sm text-center leading-tight transition-all shadow-2xs hover:shadow flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
                   >
                     <MessageCircle className="w-3.5 h-3.5 fill-white shrink-0" />
                     <span>{t("Cotizar este modelo", "Quote this model")}</span>
                   </a>
                   <Link
                     href={`/modelos/${modelA.slug}`}
-                    className="w-full py-2 px-4 rounded-full bg-white hover:bg-black hover:text-white border border-black/15 text-black font-semibold text-xs sm:text-sm text-center transition-all shadow-2xs flex items-center justify-center gap-1.5 group/btn"
+                    className="w-full py-2 px-2.5 sm:px-4 rounded-full bg-white hover:bg-black hover:text-white border border-black/15 text-black font-semibold text-[11px] sm:text-sm text-center transition-all shadow-2xs flex items-center justify-center gap-1 group/btn"
                   >
                     <span>{t("Ver detalles", "View details")}</span>
                     <ArrowRight className="w-3.5 h-3.5 opacity-60 group-hover/btn:opacity-100 group-hover/btn:translate-x-0.5 transition-all" />
@@ -743,15 +769,19 @@ export default function DuoSwitcher() {
               </div>
 
               {/* Model B Card */}
-              <div className="flex flex-col items-center text-center">
-                <div className="mb-4 w-full max-w-xs">
-                  <label className="text-[10px] uppercase font-bold tracking-wider text-[#86868b] block mb-1.5">
+              <div className="flex flex-col items-center text-center min-w-0">
+                <div className="mb-3 sm:mb-4 w-full max-w-xs">
+                  <label
+                    htmlFor="comparator-select-b"
+                    className="text-[10px] uppercase font-bold tracking-wider text-[#6e6e73] block mb-1.5"
+                  >
                     {t("Modelo B", "Model B")}
                   </label>
                   <select
+                    id="comparator-select-b"
                     value={modelB.slug}
                     onChange={(e) => setModelBId(e.target.value)}
-                    className="w-full bg-white border border-black/12 rounded-full px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-black focus:outline-none focus:border-capelton-green transition-all shadow-2xs cursor-pointer"
+                    className="w-full min-h-[42px] bg-white border border-black/15 rounded-full px-2.5 sm:px-4 py-2 text-[11px] sm:text-sm font-semibold text-black focus:outline-none focus:border-capelton-green transition-all shadow-2xs cursor-pointer truncate"
                   >
                     {selectableModels.map((m) => (
                       <option key={m.slug} value={m.slug} className="text-black">
@@ -761,20 +791,35 @@ export default function DuoSwitcher() {
                   </select>
                 </div>
 
-                <div className="relative w-full h-48 sm:h-60 lg:h-68 mb-3 flex items-center justify-center">
+                <div className="mb-2">
+                  <span
+                    className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
+                      getModelModality(modelB) === "venta_y_renta"
+                        ? "bg-capelton-green/12 text-[#007a2c] border-capelton-green/35"
+                        : "bg-[#111827] text-white border-[#111827]"
+                    }`}
+                  >
+                    {getModelModality(modelB) === "venta_y_renta"
+                      ? t("Venta y Renta", "Sale & Rental")
+                      : t("Solo Venta", "Sale Only")}
+                  </span>
+                </div>
+
+                <div className="relative w-full h-36 sm:h-60 lg:h-68 mb-3 flex items-center justify-center">
                   {imagesB && imagesB[0] ? (
                     <Image
                       src={toThumbUrl(imagesB[0])}
                       alt={modelB.title}
                       fill
                       loading="lazy"
-                      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 450px, 300px"
+                      decoding="async"
+                      sizes="(max-width: 640px) 45vw, (max-width: 1024px) 320px, 340px"
                       className="object-contain filter drop-shadow-[0_10px_16px_rgba(0,0,0,0.06)]"
                     />
                   ) : (
-                    <div className="w-full h-full max-w-[260px] rounded-2xl bg-black/[0.03] border border-black/8 flex flex-col items-center justify-center p-3 text-center">
-                      <span className="text-sm font-bold text-black">{modelB.modelCode}</span>
-                      <span className="text-[11px] text-[#86868b] mt-0.5">{modelB.dimensions}</span>
+                    <div className="w-full h-full max-w-[260px] rounded-2xl bg-black/[0.03] border border-black/8 flex flex-col items-center justify-center p-2.5 text-center">
+                      <span className="text-xs sm:text-sm font-bold text-black">{modelB.modelCode}</span>
+                      <span className="text-[10px] sm:text-[11px] text-[#6e6e73] mt-0.5">{modelB.dimensions}</span>
                       <span className="text-[9px] font-semibold px-2 py-0.5 rounded-full mt-2 text-capelton-green bg-capelton-green/10 border border-capelton-green/20">
                         {t("Ficha Técnica Oficial", "Official Spec Sheet")}
                       </span>
@@ -782,28 +827,30 @@ export default function DuoSwitcher() {
                   )}
                 </div>
 
-                <h3 className="text-lg sm:text-xl font-bold tracking-tight text-black mb-3 leading-snug">
+                <h3 className="text-sm sm:text-xl font-bold tracking-tight text-black mb-3 leading-snug min-h-[2.6rem] flex items-center justify-center">
                   {language === "en" ? (modelB.titleEn || modelB.title || modelB.modelCode) : (modelB.title || modelB.modelCode)}
                 </h3>
 
-                <div className="w-full max-w-xs mt-1 flex flex-col gap-2">
+                <div className="w-full max-w-xs mt-auto flex flex-col gap-2">
                   <a
-                    href={`${CONTACT_INFO.ventas.waLink}?text=${encodeURIComponent(
+                    href={`https://wa.me/${COMMERCIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(
                       language === "en"
-                        ? `Hello, I am interested in quoting model ${modelB.titleEn || modelB.title || modelB.modelCode} seen in the CAPELTON comparator (Purchase / Rental options).`
-                        : `Hola, me interesa cotizar el modelo ${modelB.title || modelB.modelCode} visto en el comparador de CAPELTON (Opciones de Compra / Renta).`
+                        ? `Hello, I would like to quote ${modelB.titleEn || modelB.title || modelB.modelCode} (${modelB.modelCode}) from the CAPELTON comparator.`
+                        : `Hola, me interesa cotizar la ${modelB.title || modelB.modelCode} (${modelB.modelCode}) que revisé en el comparador de CAPELTON.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-department="ventas"
+                    data-tracking-context={`duo_quote_${modelB.slug}`}
                     onClick={() => trackWhatsAppClick("ventas", `duo_quote_${modelB.slug}`)}
-                    className="w-full py-2.5 px-4 rounded-full bg-capelton-green hover:bg-capelton-darkgreen text-white font-bold text-xs sm:text-sm text-center transition-all shadow-2xs hover:shadow flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
+                    className="w-full py-2.5 px-2.5 sm:px-4 rounded-full bg-capelton-green hover:bg-capelton-darkgreen text-white font-bold text-[11px] sm:text-sm text-center leading-tight transition-all shadow-2xs hover:shadow flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
                   >
                     <MessageCircle className="w-3.5 h-3.5 fill-white shrink-0" />
                     <span>{t("Cotizar este modelo", "Quote this model")}</span>
                   </a>
                   <Link
                     href={`/modelos/${modelB.slug}`}
-                    className="w-full py-2 px-4 rounded-full bg-white hover:bg-black hover:text-white border border-black/15 text-black font-semibold text-xs sm:text-sm text-center transition-all shadow-2xs flex items-center justify-center gap-1.5 group/btn"
+                    className="w-full py-2 px-2.5 sm:px-4 rounded-full bg-white hover:bg-black hover:text-white border border-black/15 text-black font-semibold text-[11px] sm:text-sm text-center transition-all shadow-2xs flex items-center justify-center gap-1 group/btn"
                   >
                     <span>{t("Ver detalles", "View details")}</span>
                     <ArrowRight className="w-3.5 h-3.5 opacity-60 group-hover/btn:opacity-100 group-hover/btn:translate-x-0.5 transition-all" />
@@ -875,7 +922,7 @@ export default function DuoSwitcher() {
               </div>
 
               {/* Fila 5: Plano de Distribución Interior (Planta) */}
-              <div className="py-6 px-4 sm:px-6">
+              <div className="py-5 px-2.5 sm:px-6">
                 <div className="text-center mb-3">
                   <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-[#86868b] block">
                     {t("Plano de Distribución Interior (Planta Arquitectónica)", "Interior Architectural Floor Plan")}
@@ -884,7 +931,7 @@ export default function DuoSwitcher() {
                     {t("Distribución oficial a escala para revisión de ingeniería y espacio en sitio", "Official scaled layout for site layout and engineering review")}
                   </span>
                 </div>
-                <div className="grid grid-cols-2 gap-4 sm:gap-8 items-stretch">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-8 items-stretch">
                   {/* Planta Model A */}
                   <div
                     onClick={() => {
@@ -896,7 +943,7 @@ export default function DuoSwitcher() {
                         });
                       }
                     }}
-                    className={`relative w-full min-h-[260px] sm:min-h-[320px] lg:min-h-[380px] bg-white rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-between border border-black/10 shadow-2xs group/plan ${
+                    className={`relative w-full min-h-[200px] sm:min-h-[320px] lg:min-h-[380px] bg-white rounded-2xl p-2.5 sm:p-5 flex flex-col items-center justify-between border border-black/10 shadow-2xs group/plan ${
                       plantaA && !isModelAReview ? "cursor-pointer hover:border-capelton-green/50 hover:shadow-md transition-all" : ""
                     }`}
                   >
@@ -917,7 +964,7 @@ export default function DuoSwitcher() {
                         </span>
                       </div>
                     ) : plantaA ? (
-                      <div className="relative w-full h-56 sm:h-72 lg:h-84 flex items-center justify-center my-auto px-1 sm:px-2">
+                      <div className="relative w-full h-36 sm:h-72 lg:h-84 flex items-center justify-center my-auto px-1 sm:px-2">
                         <Image
                           src={plantaA}
                           alt={`Plano ${modelA.modelCode}`}
@@ -958,7 +1005,7 @@ export default function DuoSwitcher() {
                         });
                       }
                     }}
-                    className={`relative w-full min-h-[260px] sm:min-h-[320px] lg:min-h-[380px] bg-white rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-between border border-black/10 shadow-2xs group/plan ${
+                    className={`relative w-full min-h-[200px] sm:min-h-[320px] lg:min-h-[380px] bg-white rounded-2xl p-2.5 sm:p-5 flex flex-col items-center justify-between border border-black/10 shadow-2xs group/plan ${
                       plantaB && !isModelBReview ? "cursor-pointer hover:border-capelton-green/50 hover:shadow-md transition-all" : ""
                     }`}
                   >
@@ -979,7 +1026,7 @@ export default function DuoSwitcher() {
                         </span>
                       </div>
                     ) : plantaB ? (
-                      <div className="relative w-full h-56 sm:h-72 lg:h-84 flex items-center justify-center my-auto px-1 sm:px-2">
+                      <div className="relative w-full h-36 sm:h-72 lg:h-84 flex items-center justify-center my-auto px-1 sm:px-2">
                         <Image
                           src={plantaB}
                           alt={`Plano ${modelB.modelCode}`}
@@ -1012,34 +1059,44 @@ export default function DuoSwitcher() {
               </div>
 
               {/* Fila 6: Equipamiento base de serie */}
-              <div className="py-5 px-4 sm:px-6 bg-[#fbfbfd]">
+              <div className="py-5 px-3 sm:px-6 bg-[#fbfbfd]">
                 <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-[#86868b] block text-center mb-3">
                   {t("Equipamiento base de serie", "Standard Equipment")}
                 </span>
-                <div className="grid grid-cols-2 gap-4 sm:gap-8">
-                  <ul className="space-y-2 max-w-xs mx-auto text-left">
-                    {cleanDuoFeatures(modelA.features, language).map((f, i) => (
-                      <li key={i} className="flex items-start gap-2 text-xs text-[#333336]">
-                        <Check className="w-3.5 h-3.5 text-capelton-green shrink-0 mt-0.5" />
-                        <span className="leading-snug">{f}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8">
+                  <div className="rounded-xl bg-white p-3.5 sm:p-4 border border-black/6">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-capelton-green block mb-2 sm:hidden">
+                      {modelA.modelCode}
+                    </span>
+                    <ul className="space-y-2 text-left">
+                      {cleanDuoFeatures(modelA.features, language).map((f, i) => (
+                        <li key={i} className="flex items-start gap-2 text-xs text-[#333336]">
+                          <Check className="w-3.5 h-3.5 text-capelton-green shrink-0 mt-0.5" />
+                          <span className="leading-snug">{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-                  <ul className="space-y-2 max-w-xs mx-auto text-left">
-                    {cleanDuoFeatures(modelB.features, language).map((f, i) => (
-                      <li key={i} className="flex items-start gap-2 text-xs text-[#333336]">
-                        <Check className="w-3.5 h-3.5 text-capelton-green shrink-0 mt-0.5" />
-                        <span className="leading-snug">{f}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="rounded-xl bg-white p-3.5 sm:p-4 border border-black/6">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-capelton-green block mb-2 sm:hidden">
+                      {modelB.modelCode}
+                    </span>
+                    <ul className="space-y-2 text-left">
+                      {cleanDuoFeatures(modelB.features, language).map((f, i) => (
+                        <li key={i} className="flex items-start gap-2 text-xs text-[#333336]">
+                          <Check className="w-3.5 h-3.5 text-capelton-green shrink-0 mt-0.5" />
+                          <span className="leading-snug">{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </div>
 
               {/* Architectural layout & occupancy disclaimer note */}
               <div className="py-2.5 px-4 sm:px-6 bg-black/[0.02] border-t border-black/5 text-center">
-                <p className="text-[11px] text-neutral-400 max-w-2xl mx-auto leading-relaxed">
+                <p className="text-[11px] text-neutral-500 max-w-2xl mx-auto leading-relaxed">
                   {t(
                     "Nota: Las distribuciones arquitectónicas, mobiliario y aforos corresponden a configuraciones específicas de planta (operativa, privada o con sanitario). La unidad base estándar se suministra en planta abierta.",
                     "Notice: Architectural layouts, workstations, and recommended occupancy correspond to specific interior floor plans (open, private, or with restroom). Standard base units are delivered in open plan."
@@ -1048,29 +1105,31 @@ export default function DuoSwitcher() {
               </div>
 
               {/* Fila 7: Enlace directo y cotización de cada modelo */}
-              <div className="py-5 px-4 sm:px-6">
+              <div className="py-5 px-3 sm:px-6">
                 <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-[#86868b] block text-center mb-3">
                   {t("Cotización Directa y Ficha Técnica", "Direct Quote & Spec Sheet")}
                 </span>
-                <div className="grid grid-cols-2 gap-4 sm:gap-8 text-center items-center">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-8 text-center items-center">
                   <div className="flex flex-col items-center gap-2 max-w-xs mx-auto w-full">
                     <a
-                      href={`${CONTACT_INFO.ventas.waLink}?text=${encodeURIComponent(
+                      href={`https://wa.me/${COMMERCIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(
                         language === "en"
-                          ? `Hello, I am interested in quoting model ${modelA.titleEn || modelA.title || modelA.modelCode} seen in the CAPELTON comparator (Purchase / Rental options).`
-                          : `Hola, me interesa cotizar el modelo ${modelA.title || modelA.modelCode} visto en el comparador de CAPELTON (Opciones de Compra / Renta).`
+                          ? `Hello, I would like to quote ${modelA.titleEn || modelA.title || modelA.modelCode} (${modelA.modelCode}) from the CAPELTON comparator.`
+                          : `Hola, me interesa cotizar la ${modelA.title || modelA.modelCode} (${modelA.modelCode}) que revisé en el comparador de CAPELTON.`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
+                      data-department="ventas"
+                      data-tracking-context={`duo_quote_bottom_${modelA.slug}`}
                       onClick={() => trackWhatsAppClick("ventas", `duo_quote_bottom_${modelA.slug}`)}
-                      className="w-full py-2.5 px-4 rounded-full bg-capelton-green hover:bg-capelton-darkgreen text-white font-bold text-xs sm:text-sm text-center transition-all shadow-2xs hover:shadow flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
+                      className="w-full py-2.5 px-2.5 sm:px-4 rounded-full bg-capelton-green hover:bg-capelton-darkgreen text-white font-bold text-[11px] sm:text-sm text-center leading-tight transition-all shadow-2xs hover:shadow flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
                     >
                       <MessageCircle className="w-3.5 h-3.5 fill-white shrink-0" />
                       <span>{t("Cotizar este modelo", "Quote this model")}</span>
                     </a>
                     <Link
                       href={`/modelos/${modelA.slug}`}
-                      className="inline-flex items-center gap-1.5 py-1.5 px-3.5 rounded-full bg-white hover:bg-black hover:text-white border border-black/15 text-xs font-semibold text-black transition-all shadow-2xs group/btn"
+                      className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-white hover:bg-black hover:text-white border border-black/15 text-[11px] sm:text-xs font-semibold text-black transition-all shadow-2xs group/btn"
                     >
                       <span>{t("Ver ficha completa", "View full specs")}</span>
                       <ArrowRight className="w-3.5 h-3.5 opacity-60 group-hover/btn:opacity-100 group-hover/btn:translate-x-0.5 transition-all" />
@@ -1078,22 +1137,24 @@ export default function DuoSwitcher() {
                   </div>
                   <div className="flex flex-col items-center gap-2 max-w-xs mx-auto w-full">
                     <a
-                      href={`${CONTACT_INFO.ventas.waLink}?text=${encodeURIComponent(
+                      href={`https://wa.me/${COMMERCIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(
                         language === "en"
-                          ? `Hello, I am interested in quoting model ${modelB.titleEn || modelB.title || modelB.modelCode} seen in the CAPELTON comparator (Purchase / Rental options).`
-                          : `Hola, me interesa cotizar el modelo ${modelB.title || modelB.modelCode} visto en el comparador de CAPELTON (Opciones de Compra / Renta).`
+                          ? `Hello, I would like to quote ${modelB.titleEn || modelB.title || modelB.modelCode} (${modelB.modelCode}) from the CAPELTON comparator.`
+                          : `Hola, me interesa cotizar la ${modelB.title || modelB.modelCode} (${modelB.modelCode}) que revisé en el comparador de CAPELTON.`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
+                      data-department="ventas"
+                      data-tracking-context={`duo_quote_bottom_${modelB.slug}`}
                       onClick={() => trackWhatsAppClick("ventas", `duo_quote_bottom_${modelB.slug}`)}
-                      className="w-full py-2.5 px-4 rounded-full bg-capelton-green hover:bg-capelton-darkgreen text-white font-bold text-xs sm:text-sm text-center transition-all shadow-2xs hover:shadow flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
+                      className="w-full py-2.5 px-2.5 sm:px-4 rounded-full bg-capelton-green hover:bg-capelton-darkgreen text-white font-bold text-[11px] sm:text-sm text-center leading-tight transition-all shadow-2xs hover:shadow flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
                     >
                       <MessageCircle className="w-3.5 h-3.5 fill-white shrink-0" />
                       <span>{t("Cotizar este modelo", "Quote this model")}</span>
                     </a>
                     <Link
                       href={`/modelos/${modelB.slug}`}
-                      className="inline-flex items-center gap-1.5 py-1.5 px-3.5 rounded-full bg-white hover:bg-black hover:text-white border border-black/15 text-xs font-semibold text-black transition-all shadow-2xs group/btn"
+                      className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-white hover:bg-black hover:text-white border border-black/15 text-[11px] sm:text-xs font-semibold text-black transition-all shadow-2xs group/btn"
                     >
                       <span>{t("Ver ficha completa", "View full specs")}</span>
                       <ArrowRight className="w-3.5 h-3.5 opacity-60 group-hover/btn:opacity-100 group-hover/btn:translate-x-0.5 transition-all" />

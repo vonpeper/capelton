@@ -25,13 +25,16 @@ const COOKIE_BANNER_SELECTORS = [
 /**
  * ITEM Permanente de Cotización (Punto 09)
  * - Compact sticky bottom action bar optimized for mobile & tablet (< lg)
- * - Hidden on desktop (lg+) where Venta & Renta remain permanently visible in Navbar
- * - Coordinated z-index (z-40) and bottom clearance with WhatsAppBubble & cookie dialogs
+ * - On pages with Hero CTAs (Home), remains hidden while Hero VENTA/RENTA buttons are visible,
+ *   then appears persistently once the user scrolls past them
+ * - Coordinated z-index (z-40) and bottom clearance with cookie dialogs
  */
 export default function StickyQuoteBar() {
   const { t, language } = useLanguage();
   const pathname = usePathname();
+  const hasHeroCtasRoute = pathname === "/" || pathname === "/preview";
   const [cookieBannerActive, setCookieBannerActive] = useState(false);
+  const [heroCtasVisible, setHeroCtasVisible] = useState(hasHeroCtasRoute);
 
   const isExcluded = Boolean(
     pathname?.startsWith("/cms") ||
@@ -64,6 +67,47 @@ export default function StickyQuoteBar() {
     return () => observer.disconnect();
   }, [isExcluded]);
 
+  useEffect(() => {
+    if (isExcluded || typeof document === "undefined") {
+      setHeroCtasVisible(false);
+      return;
+    }
+
+    const heroCtasEl = document.querySelector('[data-hero-ctas="true"]');
+    if (!heroCtasEl) {
+      setHeroCtasVisible(false);
+      return;
+    }
+
+    const syncInitialVisibility = () => {
+      const rect = heroCtasEl.getBoundingClientRect();
+      const visibleBelowHeader = rect.bottom > 64 && rect.top < window.innerHeight;
+      setHeroCtasVisible(visibleBelowHeader);
+    };
+
+    syncInitialVisibility();
+
+    const heroObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        setHeroCtasVisible(entry.isIntersecting);
+      },
+      {
+        rootMargin: "-64px 0px 0px 0px",
+        threshold: 0.05,
+      }
+    );
+
+    heroObserver.observe(heroCtasEl);
+    window.addEventListener("resize", syncInitialVisibility, { passive: true });
+
+    return () => {
+      heroObserver.disconnect();
+      window.removeEventListener("resize", syncInitialVisibility);
+    };
+  }, [isExcluded, pathname]);
+
   if (isExcluded) {
     return null;
   }
@@ -91,13 +135,16 @@ export default function StickyQuoteBar() {
       )}`
     : getCommercialWhatsAppUrl("renta", language);
 
+  const isVisible = !cookieBannerActive && !heroCtasVisible;
+
   return (
     <aside
       aria-label={t("Acceso rápido de cotización Venta y Renta", "Quick Sale and Rental Quote Bar")}
+      aria-hidden={!isVisible}
       className={`fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-xl border-t border-black/10 shadow-[0_-8px_28px_rgba(0,0,0,0.08)] transition-all duration-200 select-none ${
-        cookieBannerActive
-          ? "translate-y-full opacity-0 pointer-events-none"
-          : "translate-y-0 opacity-100"
+        isVisible
+          ? "translate-y-0 opacity-100 visible"
+          : "translate-y-full opacity-0 pointer-events-none invisible"
       }`}
     >
       <div className="max-w-xl mx-auto px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))]">

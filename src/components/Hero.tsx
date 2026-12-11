@@ -70,7 +70,10 @@ export default function Hero() {
 
           {/* Right (Desktop) / Immediately Visible Below Unit Above-the-Fold (Mobile): VENTA & RENTA */}
           <div className="md:col-span-4 lg:col-span-4 flex flex-col items-center md:items-stretch justify-center w-full">
-            <div className="grid grid-cols-2 md:grid-cols-1 gap-2.5 sm:gap-3.5 w-full max-w-[420px] md:max-w-[320px] select-none">
+            <div
+              data-hero-ctas="true"
+              className="grid grid-cols-2 md:grid-cols-1 gap-2.5 sm:gap-3.5 w-full max-w-[420px] md:max-w-[320px] select-none"
+            >
               {/* Button 1: VENTA (Institutional Capelton Green #00B140) */}
               <a
                 href={ventaWaUrl}

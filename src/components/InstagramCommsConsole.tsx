@@ -129,8 +129,8 @@ const UPDATED_VIDEOS_DATA: VideoSpotlightItem[] = [
     channelEn: "Ownership & ROI",
     code: "BENEFICIOS DE COMPRA",
     codeEn: "PURCHASE BENEFITS",
-    title: "Compra tu oficina móvil con Alexis",
-    titleEn: "Why Buy a Mobile Office with Alexis",
+    title: "Compra tu oficina móvil",
+    titleEn: "Why Buy a Mobile Office",
     tagline: "Beneficios de adquirir una unidad CAPELTON como activo de empresa.",
     taglineEn: "Long-term advantages of owning a CAPELTON mobile unit.",
     quote:

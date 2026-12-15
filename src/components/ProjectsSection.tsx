@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MapPin, X, MessageCircle, CheckCircle2, ChevronDown } from "lucide-react";
+import { ArrowUpRight, MapPin, X, MessageCircle, CheckCircle2 } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCMSContent } from "@/context/CMSContext";
@@ -134,10 +134,6 @@ export default function ProjectsSection() {
   const { data } = useCMSContent();
   const cmsProjects = data.projectsSection?.projects || [];
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [expandedProjects, setExpandedProjects] = useState<Record<string, boolean>>({});
-  const toggleProjectDetails = (key: string) => {
-    setExpandedProjects((prev) => ({ ...prev, [key]: !prev[key] }));
-  };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -208,9 +204,6 @@ export default function ProjectsSection() {
           {activeProjects.map((proj, idx) => {
             const title = language === "en" && proj.titleEn ? proj.titleEn : proj.title;
             const location = language === "en" && proj.locationEn ? proj.locationEn : proj.location;
-            const needText = language === "en" && proj.needEn ? proj.needEn : proj.need;
-            const solutionText = language === "en" && proj.solutionEn ? proj.solutionEn : proj.solution;
-            const operationText = language === "en" && proj.operationEn ? proj.operationEn : proj.operation;
 
             return (
               <FadeIn key={idx} delay={idx * 60} direction="up">
@@ -252,57 +245,6 @@ export default function ProjectsSection() {
                       </div>
                     </div>
                   </button>
-
-                  {/* Collapsible Project Details Accordion */}
-                  <div className="px-4 py-3 sm:px-5 sm:py-3.5 flex-1 flex flex-col gap-3 text-left bg-white">
-                    <button
-                      type="button"
-                      onClick={() => toggleProjectDetails(proj.title)}
-                      aria-expanded={Boolean(expandedProjects[proj.title])}
-                      className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#fafafa] hover:bg-black/[0.04] border border-black/8 text-xs font-bold text-[#111827] transition-colors cursor-pointer"
-                    >
-                      <span>{t("Detalles", "Details")}</span>
-                      <ChevronDown
-                        className={`w-4 h-4 text-neutral-500 transition-transform duration-200 ${
-                          expandedProjects[proj.title] ? "rotate-180 text-capelton-green" : ""
-                        }`}
-                      />
-                    </button>
-
-                    {expandedProjects[proj.title] && (
-                      <div className="space-y-2.5 text-xs pt-0.5">
-                        <div className="p-2.5 rounded-xl bg-[#fafafa] border border-black/5">
-                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-capelton-green block mb-0.5">
-                            {t("1. Qué necesitaba el cliente", "1. Client Need")}
-                          </span>
-                          <p className="text-[#3a3a3c] leading-snug">{needText}</p>
-                        </div>
-
-                        <div className="p-2.5 rounded-xl bg-[#fafafa] border border-black/5">
-                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-capelton-green block mb-0.5">
-                            {t("2. Qué solución fabricamos", "2. Solution Built")}
-                          </span>
-                          <p className="text-[#3a3a3c] leading-snug">{solutionText}</p>
-                        </div>
-
-                        <div className="p-2.5 rounded-xl bg-[#fafafa] border border-black/5">
-                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-capelton-green block mb-0.5">
-                            {t("3. Uso operativo", "3. Operational Use")}
-                          </span>
-                          <p className="text-[#3a3a3c] leading-snug">{operationText}</p>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => setSelectedProject(proj)}
-                          className="text-xs font-bold text-[#111827] hover:text-capelton-green inline-flex items-center gap-1 self-start pt-1 cursor-pointer transition-colors"
-                        >
-                          <span>{t("Ampliar ficha del proyecto", "Expand project case")}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    )}
-                  </div>
                 </article>
               </FadeIn>
             );

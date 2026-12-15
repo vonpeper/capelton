@@ -264,28 +264,28 @@ export default function Hero() {
         </div>
 
         {/* Center Stage: Monumental CAPELTON Backdrop (z-0) + Auto-Looping Render (z-20) */}
-        <div className="relative w-full flex items-center justify-center pt-5 sm:pt-8 lg:pt-10">
-          {/* Layer 0: Monumental Ghosted Brand Wordmark rising clearly above unit roofline */}
+        <div className="relative w-full flex items-center justify-center">
+          {/* Layer 0: Monumental Ghosted Brand Wordmark fading into white */}
           <div
             aria-hidden="true"
-            className="pointer-events-none select-none absolute top-[28%] sm:top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-full flex justify-center z-0"
+            className="pointer-events-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center z-0"
           >
             <span
               style={{
                 backgroundImage:
-                  "linear-gradient(180deg, rgba(64, 88, 74, 0.56) 0%, rgba(96, 122, 108, 0.34) 64%, rgba(255, 255, 255, 0) 98%)",
+                  "linear-gradient(180deg, rgba(72, 95, 82, 0.58) 0%, rgba(110, 136, 121, 0.28) 54%, rgba(255, 255, 255, 0) 95%)",
                 WebkitBackgroundClip: "text",
                 backgroundClip: "text",
                 color: "transparent",
               }}
-              className="block font-kanit font-bold uppercase whitespace-nowrap leading-[0.84] tracking-[-0.04em] text-[clamp(4.75rem,20.5vw,18.4rem)] scale-y-[1.28] sm:scale-y-[1.22] origin-center"
+              className="block font-kanit font-bold uppercase whitespace-nowrap leading-none tracking-[-0.03em] text-[clamp(4.4rem,17.8vw,16.2rem)]"
             >
               CAPELTON
             </span>
           </div>
 
           {/* Layer 20: Foreground CM-10M Studio Render with Subtle Auto-Loop Crossfade */}
-          <div className="relative z-20 w-full max-w-[840px] h-[200px] sm:h-[265px] md:h-[300px] lg:h-[clamp(245px,34dvh,350px)] translate-y-4 sm:translate-y-6 flex items-center justify-center pointer-events-none select-none">
+          <div className="relative z-20 w-full max-w-[920px] h-[215px] sm:h-[295px] md:h-[335px] lg:h-[clamp(270px,38dvh,390px)] flex items-center justify-center pointer-events-none select-none">
             {HERO_RENDER_FRAMES.map((frame, idx) => {
               const isActive = activeIndex === idx;
               const isPrimary = idx === 0;

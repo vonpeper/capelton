@@ -92,7 +92,7 @@ export default function Hero() {
         "Presentación principal CAPELTON",
         "CAPELTON Hero Showcase"
       )}
-      className="relative w-full min-h-[100dvh] lg:h-[100dvh] overflow-hidden bg-gradient-to-b from-[#f3f3f6] via-[#f8f9fa] to-white text-[#1d1d1f] border-b border-black/[0.06] flex flex-col items-center justify-center pt-[124px] sm:pt-[136px] lg:pt-[144px] pb-[148px] sm:pb-20 lg:pb-12"
+      className="relative w-full min-h-[100dvh] lg:h-[100dvh] overflow-hidden bg-gradient-to-b from-[#f3f3f6] via-[#f8f9fa] to-white text-[#1d1d1f] flex flex-col items-center justify-center pt-[124px] sm:pt-[136px] lg:pt-[144px] pb-[148px] sm:pb-20 lg:pb-12"
     >
       {/* Subtle Architectural Studio Halo & Ambient Green Atmosphere */}
       <div
@@ -236,6 +236,16 @@ export default function Hero() {
           </svg>
         </div>
       )}
+
+      {/* Seamless Bottom White Gradient Fade into Next Section */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-x-0 bottom-0 h-[36%] sm:h-[40%] z-[5]"
+        style={{
+          background:
+            "linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.45) 45%, rgba(255, 255, 255, 0.88) 78%, #ffffff 100%)",
+        }}
+      />
 
       {/* Main Centered Column: Headline Above Render -> Render over Giant Backdrop -> CTAs Below Render */}
       <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 flex flex-col items-center justify-center gap-4 sm:gap-5 lg:gap-6">

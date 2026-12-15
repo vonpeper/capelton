@@ -4,56 +4,13 @@ import React from "react";
 import Image from "next/image";
 import {
   Camera,
-  Layers,
   MessageCircle,
-  Network,
-  Paintbrush,
   PhoneCall,
   Sparkles,
-  Zap,
 } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
 import { useLanguage } from "@/context/LanguageContext";
 import { COMMERCIAL_WHATSAPP_NUMBER, CONTACT_INFO } from "@/lib/data";
-
-const CUSTOM_PILLARS = [
-  {
-    icon: Layers,
-    titleEs: "Distribuciones y Privados",
-    titleEn: "Custom Layouts & Partitions",
-    descEs:
-      "Oficinas privadas, salas de juntas, sanitarios integrados, recepciones y ubicaciones específicas de puertas o ventanas.",
-    descEn:
-      "Private executive offices, conference zones, integrated restrooms, reception counters, and tailored door or window placements.",
-  },
-  {
-    icon: Paintbrush,
-    titleEs: "Acabados e Imagen Corporativa",
-    titleEn: "Interior & Exterior Finishes",
-    descEs:
-      "Pisos SPC de uso rudo, mobiliario a la medida en melamina, rotulación y acabados exteriores adaptados a tu marca.",
-    descEn:
-      "Heavy-duty SPC flooring, custom melamine workstations, and exterior finishes ready for corporate branding.",
-  },
-  {
-    icon: Zap,
-    titleEs: "Instalaciones Eléctricas y Clima",
-    titleEn: "Electrical & HVAC Systems",
-    descEs:
-      "Circuitos 127V/220V bajo norma NOM, voz y datos, iluminación LED y aire acondicionado minisplit según requerimiento.",
-    descEn:
-      "NOM-standard electrical circuits, voice & data cabling, LED lighting, and minisplit climate control tailored to your load.",
-  },
-  {
-    icon: Network,
-    titleEs: "Complejos Multi-Módulo",
-    titleEn: "Multi-Unit Complexes",
-    descEs:
-      "Interconexión de dos o más módulos para ampliar oficinas corporativas, campamentos, comedores o clínicas en sitio.",
-    descEn:
-      "Coordinated multi-module interconnections to expand corporate headquarters, base camps, dining halls, or clinics.",
-  },
-];
 
 const VISUAL_REFERENCES = [
   {
@@ -61,36 +18,36 @@ const VISUAL_REFERENCES = [
     altEs: "Interior ejecutivo personalizado CAPELTON con cocineta, TV, sala de juntas y clima",
     altEn: "Real custom CAPELTON executive interior with kitchenette, meeting area, TV & HVAC",
     badgeEs: "Proyecto real",
-    badgeEn: "Real Deployment",
+    badgeEn: "Real Build",
     isRealPhoto: true,
     titleEs: "Interior Ejecutivo Equipado",
     titleEn: "Custom Executive Interior",
-    subEs: "Cocineta, gabinetes, mesa técnica y clima integral",
-    subEn: "Fitted cabinetry, kitchenette, conference table & AC",
+    subEs: "Cocineta, mesa de juntas, muebles y aire acondicionado",
+    subEn: "Fitted kitchenette, meeting table, cabinetry & AC",
   },
   {
     src: "/images/proyectos/custom-terraza-negra-720w.webp",
     altEs: "Showroom negro CAPELTON con ventanería panorámica y terraza superior en planta",
     altEn: "Real custom CAPELTON black panoramic showroom with upper deck in plant",
     badgeEs: "Proyecto real",
-    badgeEn: "Real Deployment",
+    badgeEn: "Real Build",
     isRealPhoto: true,
     titleEs: "Showroom con Terraza Superior",
     titleEn: "Upper-Deck Panoramic Showroom",
-    subEs: "Estructura negra, doble puerta cristal y barandal roof",
-    subEn: "Black steel frame, full glass glazing & rooftop deck",
+    subEs: "Ventanales panorámicos, acceso doble y terraza superior",
+    subEn: "Full glass glazing, double doors & rooftop deck",
   },
   {
     src: "/images/proyectos/custom-showroom-madera-720w.webp",
     altEs: "Pabellón modular CAPELTON con fachada de madera, ventanal panorámico y acceso",
     altEn: "Real custom CAPELTON timber-cladding modular showroom pavilion",
     badgeEs: "Proyecto real",
-    badgeEn: "Real Deployment",
+    badgeEn: "Real Build",
     isRealPhoto: true,
     titleEs: "Pabellón Comercial Madera & Cristal",
     titleEn: "Timber & Glass Showroom Pavilion",
-    subEs: "Lambrín exterior, escalinatas y ventanales panorámicos",
-    subEn: "Exterior wood louvers, steel steps & wide glass storefront",
+    subEs: "Fachada en madera, ventanales y acceso con escalinata",
+    subEn: "Wood-clad exterior, wide windows & entry steps",
   },
 ];
 
@@ -119,42 +76,29 @@ export default function CustomProjectsBanner() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Top Two-Column Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-12">
-          <div className="lg:col-span-6 space-y-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-10 sm:mb-12">
+          <div className="lg:col-span-6 space-y-4">
             <FadeIn direction="up">
-              <div className="flex flex-wrap items-center gap-2 mb-3">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-black bg-capelton-green">
+              <div className="mb-3">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-black bg-capelton-green">
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>CUSTOM DESIGN · INGENIERÍA DIRECTA</span>
-                </span>
-                <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider text-capelton-green bg-capelton-green/10 border border-capelton-green/35">
-                  {t("CAPACIDAD DE FABRICACIÓN A LA MEDIDA", "BESPOKE MANUFACTURING")}
+                  <span>{t("CUSTOM DESIGN · A LA MEDIDA", "CUSTOM DESIGN · MADE TO ORDER")}</span>
                 </span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-capelton-green leading-[1.12] mb-4">
+              <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-bold tracking-tight text-capelton-green leading-[1.2] mb-3">
                 {t(
-                  "Diseñamos y fabricamos soluciones especiales de acuerdo con las necesidades de tu operación",
-                  "We engineer and build bespoke modular solutions tailored to your exact operation"
+                  "Diseñamos y fabricamos soluciones especiales a la medida de tu proyecto",
+                  "We design and build custom spaces tailored to your project"
                 )}
               </h2>
 
-              <p className="text-sm sm:text-base md:text-lg text-neutral-300 font-normal leading-relaxed mb-4">
+              <p className="text-sm sm:text-base text-neutral-300 font-normal leading-relaxed mb-6 max-w-lg">
                 {t(
-                  "Nuestro departamento de ingeniería y planta propia en Metepec desarrollan proyectos especiales desde el plano arquitectónico hasta el montaje en campo, integrando estructura reforzada, distribución operativa e imagen corporativa.",
-                  "Our in-house engineering and Metepec manufacturing plant build custom spaces from blueprint to site deployment—integrating reinforced framing, operational layouts, and corporate finishes."
+                  "Si tu proyecto necesita dimensiones, divisiones o acabados específicos distintos a los de catálogo, fabricamos una unidad adaptada a lo que buscas.",
+                  "If your project needs specific dimensions, interior partitions, or finishes beyond our standard catalog, we build a unit tailored to your needs."
                 )}
               </p>
-
-              <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/[0.04] border border-capelton-green/35 mb-6">
-                <span className="w-2 h-2 rounded-full bg-capelton-green shrink-0" />
-                <span className="text-xs sm:text-sm font-semibold text-white">
-                  {t(
-                    "Ingeniería estructural directa de fábrica, configurada 100% para tus procesos.",
-                    "Direct factory structural engineering configured 100% around your workflows."
-                  )}
-                </span>
-              </div>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
                 <a
@@ -191,10 +135,7 @@ export default function CustomProjectsBanner() {
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-capelton-green/20 text-capelton-green border border-capelton-green/40">
                     <Camera className="w-3 h-3" />
-                    <span>{t("Proyecto Real Fabricado · Custom Design", "Real Custom Build · Glass Showroom")}</span>
-                  </span>
-                  <span className="text-[11px] font-mono text-neutral-300">
-                    {t("Ingeniería Especial CAPELTON", "Custom Engineered")}
+                    <span>{t("Proyecto Real · Custom Design", "Real Build · Glass Showroom")}</span>
                   </span>
                 </div>
 
@@ -215,39 +156,14 @@ export default function CustomProjectsBanner() {
 
                 <p className="text-xs text-neutral-300 mt-3 leading-relaxed">
                   {t(
-                    "Pabellón Showroom Acristalado (Custom Design): estructura metálica en negro mate, fachadas completas de vidrio templado con acceso doble abatible y aleros metálicos abatibles con duela tipo madera.",
-                    "Glazed Showroom Pavilion (Custom Design): matte-black steel structure, floor-to-ceiling tempered glass facades, double entry doors, and overhead hydraulic timber louver canopies."
+                    "Showroom acristalado con estructura negra, puertas dobles y aleros abatibles con duela tipo madera.",
+                    "Glazed showroom with black steel frame, double glass doors, and wood-look louver canopies."
                   )}
                 </p>
               </div>
             </FadeIn>
           </div>
         </div>
-
-        {/* 4 Customization Pillars */}
-        <FadeIn direction="up" delay={120}>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-            {CUSTOM_PILLARS.map((pillar, idx) => {
-              const Icon = pillar.icon;
-              return (
-                <div
-                  key={idx}
-                  className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-capelton-green/40 transition-colors"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-capelton-green/15 text-capelton-green flex items-center justify-center mb-3">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-sm font-bold text-white mb-1.5 leading-snug">
-                    {language === "en" ? pillar.titleEn : pillar.titleEs}
-                  </h3>
-                  <p className="text-xs text-neutral-400 leading-relaxed">
-                    {language === "en" ? pillar.descEn : pillar.descEs}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </FadeIn>
 
         {/* Visual Reference Row */}
         <FadeIn direction="up" delay={160}>

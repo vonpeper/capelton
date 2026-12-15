@@ -62,8 +62,8 @@ const OFFICIAL_CATALOG_MODELS: OfficialModelData[] = [
     modality: "venta_y_renta",
     badgeEs: "CASETA",
     badgeEn: "SECURITY BOOTH",
-    titleEs: "Caseta de vigilancia panorámica | CMCV-6M2",
-    titleEn: "Panoramic Security Booth | CMCV-6M2",
+    titleEs: "Caseta de vigilancia | CMCV-6M2",
+    titleEn: "Security Booth | CMCV-6M2",
     queEsEs: "Caseta móvil de vigilancia y control perimetral compacta para operaciones de acceso continuo.",
     queEsEn: "Compact mobile security and perimeter access control booth for continuous checkpoint operations.",
     operacionEs: "Control perimetral, registro de accesos en obras, caseta de vigilancia 24/7 y control de contratistas.",
@@ -361,7 +361,17 @@ export default function ModelsCatalog({ products, categories }: ModelsCatalogPro
               language === "en"
                 ? `Hello, I would like to request a quote for model ${model.titleEn}.`
                 : `Hola, me interesa cotizar el modelo ${model.titleEs}.`;
+            const ventaMessage =
+              language === "en"
+                ? `Hello, I would like to buy model ${model.titleEn}.`
+                : `Hola, me interesa información sobre la VENTA del modelo ${model.titleEs}.`;
+            const rentaMessage =
+              language === "en"
+                ? `Hello, I would like to rent model ${model.titleEn}.`
+                : `Hola, me interesa información sobre la RENTA del modelo ${model.titleEs}.`;
             const quoteHref = `https://wa.me/${COMMERCIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(quoteMessage)}`;
+            const ventaHref = `https://wa.me/${COMMERCIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(ventaMessage)}`;
+            const rentaHref = `https://wa.me/${COMMERCIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(rentaMessage)}`;
 
             return (
               <FadeIn key={model.modelCode} delay={idx * 55} direction="up">
@@ -495,7 +505,7 @@ export default function ModelsCatalog({ products, categories }: ModelsCatalogPro
                     )}
                   </div>
 
-                  {/* Action Buttons: Ver modelo + Cotizar este modelo */}
+                  {/* Action Buttons: Ver modelo + (VENTA / RENTA para Venta y Renta, o Cotizar este modelo para Solo Venta) */}
                   <div className="space-y-2 pt-3 border-t border-black/6 mt-auto">
                     <Link
                       href={`/modelos/${model.slug}`}
@@ -506,18 +516,47 @@ export default function ModelsCatalog({ products, categories }: ModelsCatalogPro
                       <ChevronRight className="w-3.5 h-3.5 text-[#6e6e73] group-hover/details:text-white transition-colors" />
                     </Link>
 
-                    <a
-                      href={quoteHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-department="ventas"
-                      data-tracking-context={`catalog_${model.modelCode}`}
-                      onClick={() => trackWhatsAppClick("ventas", `catalog_${model.modelCode}`)}
-                      className="w-full py-2.5 px-4 rounded-full bg-capelton-green hover:bg-capelton-darkgreen text-white text-xs font-extrabold transition-all shadow-sm flex items-center justify-center gap-2"
-                    >
-                      <MessageCircle className="w-4 h-4 fill-white" />
-                      <span>{t("Cotizar este modelo", "Quote This Model")}</span>
-                    </a>
+                    {isRentable ? (
+                      <div className="grid grid-cols-2 gap-2">
+                        <a
+                          href={ventaHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-department="ventas"
+                          data-tracking-context={`catalog_venta_${model.modelCode}`}
+                          onClick={() => trackWhatsAppClick("ventas", `catalog_venta_${model.modelCode}`)}
+                          className="w-full py-2.5 px-3 rounded-full bg-capelton-green hover:bg-capelton-darkgreen text-white text-xs font-extrabold tracking-wide transition-all shadow-sm flex items-center justify-center gap-1.5"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5 fill-white shrink-0" />
+                          <span>{t("VENTA", "BUY")}</span>
+                        </a>
+                        <a
+                          href={rentaHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-department="rentas"
+                          data-tracking-context={`catalog_renta_${model.modelCode}`}
+                          onClick={() => trackWhatsAppClick("rentas", `catalog_renta_${model.modelCode}`)}
+                          className="w-full py-2.5 px-3 rounded-full bg-[#111827] hover:bg-black text-white border border-neutral-800 text-xs font-extrabold tracking-wide transition-all shadow-sm flex items-center justify-center gap-1.5"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5 text-capelton-green shrink-0" />
+                          <span>{t("RENTA", "RENT")}</span>
+                        </a>
+                      </div>
+                    ) : (
+                      <a
+                        href={quoteHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-department="ventas"
+                        data-tracking-context={`catalog_${model.modelCode}`}
+                        onClick={() => trackWhatsAppClick("ventas", `catalog_${model.modelCode}`)}
+                        className="w-full py-2.5 px-4 rounded-full bg-capelton-green hover:bg-capelton-darkgreen text-white text-xs font-extrabold transition-all shadow-sm flex items-center justify-center gap-2"
+                      >
+                        <MessageCircle className="w-4 h-4 fill-white" />
+                        <span>{t("Cotizar este modelo", "Quote This Model")}</span>
+                      </a>
+                    )}
                   </div>
                 </article>
               </FadeIn>

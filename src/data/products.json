@@ -422,7 +422,7 @@
   {
     "id": 2045,
     "slug": "cmv6m2",
-    "title": "Caseta de vigilancia panorámica | CMCV-6M2",
+    "title": "Caseta de vigilancia | CMCV-6M2",
     "modelCode": "CMCV-6M2",
     "category": "casetas",
     "categoryName": "Casetas",
@@ -454,7 +454,7 @@
     "taglineEn": "Mobile security and access control booth. Secure, climate-controlled workspace for perimeter guards and gatekeeping at industrial plants, jobsites, and facilities.",
     "blueprintUrl": "/images/models/cmv6m2/planta_3d_distribucion_2027.webp?v=2027",
     "technicalSheetUrlEn": "/fichas-tecnicas/CAP-US-Portable-Booth-8x8.pdf",
-    "titleEn": "Panoramic Security Booth | CMCV-6M2",
+    "titleEn": "Security Booth | CMCV-6M2",
     "modality": "venta_y_renta",
     "realPhotos": [
       "/images/unidades-reales/caseta-exterior-planta.webp",

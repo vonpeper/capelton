@@ -38,10 +38,7 @@
     "blueprintUrl": "/images/models/cm3m/planta_3d_operativa_2027.webp?v=2027",
     "titleEn": "3-Meter Mobile Office | CM-3M",
     "modality": "venta_y_renta",
-    "realPhotos": [
-      "/images/models/cm3m-interior-1.webp",
-      "/images/models/cm3m-interior-2.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 1590,
@@ -82,10 +79,7 @@
     "blueprintUrl": "/images/models/cm4m/planta_3d_operativa_2027.webp?v=2027",
     "titleEn": "4-Meter Mobile Office | CM-4M",
     "modality": "venta_y_renta",
-    "realPhotos": [
-      "/images/models/cm3m-interior-1.webp",
-      "/images/models/cm3m-interior-2.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 1700,
@@ -129,12 +123,7 @@
     "technicalSheetUrlEn": "/fichas-tecnicas/CAP-US-Mobile-Office-8x20-Open.pdf",
     "titleEn": "6-Meter Mobile Office | CM-6M",
     "modality": "venta_y_renta",
-    "realPhotos": [
-      "/images/proyectos/MICHELIN.webp",
-      "/images/proyectos/michelin-express-hd.webp",
-      "/images/models/cm6m/office-8x20-real.webp",
-      "/images/models/cm6m/CM-6-BP-ret.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 1713,
@@ -179,11 +168,7 @@
     "technicalSheetUrlEn": "/fichas-tecnicas/CAP-US-Mobile-Office-8x28-Open.pdf",
     "titleEn": "8-Meter Mobile Office | CM-8M",
     "modality": "venta_y_renta",
-    "realPhotos": [
-      "/images/models/cm6m/CM-6-BP-ret.webp",
-      "/images/models/cm3m-interior-1.webp",
-      "/images/models/cm3m-interior-2.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 1728,
@@ -227,11 +212,7 @@
     "blueprintUrl": "/images/models/cm10m/planta_3d_operativa_2027.webp?v=2027",
     "titleEn": "10-Meter Mobile Office | CM-10M",
     "modality": "venta_y_renta",
-    "realPhotos": [
-      "/images/proyectos/JURADO.webp",
-      "/images/proyectos/custom-interior-ejecutivo.webp",
-      "/images/models/cm17bpp.jpg"
-    ]
+    "realPhotos": []
   },
   {
     "id": 1740,
@@ -276,11 +257,7 @@
     "blueprintUrl": "/images/models/cm12m/planta_3d_operativa_2027.webp?v=2027",
     "titleEn": "12-Meter Mobile Office | CM-12M",
     "modality": "venta_y_renta",
-    "realPhotos": [
-      "/images/proyectos/custom-interior-ejecutivo.webp",
-      "/images/models/cm17bpp.jpg",
-      "/images/models/cm3m-interior-2.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 1751,
@@ -325,11 +302,7 @@
     "blueprintUrl": "/images/models/cm14m/planta_3d_operativa_2027.webp?v=2027",
     "titleEn": "14-Meter Dual-Private Mobile Office | CM-14M",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/proyectos/LIVERPOOL.webp",
-      "/images/proyectos/custom-interior-ejecutivo.webp",
-      "/images/models/cm14m-tarja.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 1764,
@@ -374,11 +347,7 @@
     "blueprintUrl": "/images/models/cm17m/planta_3d_operativa_2027.webp?v=2027",
     "titleEn": "17-Meter Master Mobile Office | CM-17M",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/proyectos/AIFA.webp",
-      "/images/proyectos/custom-interior-ejecutivo.webp",
-      "/images/models/cm17bpp.jpg"
-    ]
+    "realPhotos": []
   },
   {
     "id": 2068,
@@ -413,11 +382,7 @@
     "blueprintUrl": "/images/models/cmvc3m2/planta_3d_distribucion_2027.webp?v=2027",
     "titleEn": "Compact Security Booth | CMVC-3M2",
     "modality": "venta_y_renta",
-    "realPhotos": [
-      "/images/unidades-reales/caseta-exterior-planta.webp",
-      "/images/unidades-reales/caseta-exterior-lateral.webp",
-      "/images/unidades-reales/caseta-condensadora-ac.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 2045,
@@ -458,8 +423,7 @@
     "modality": "venta_y_renta",
     "realPhotos": [
       "/images/unidades-reales/caseta-exterior-planta.webp",
-      "/images/unidades-reales/caseta-exterior-lateral.webp",
-      "/images/unidades-reales/caseta-condensadora-ac.webp"
+      "/images/unidades-reales/caseta-exterior-lateral.webp"
     ]
   },
   {
@@ -502,8 +466,7 @@
     "realPhotos": [
       "/images/unidades-reales/sanitario-remolque-exterior.webp",
       "/images/unidades-reales/sanitario-interior-equipado.webp",
-      "/images/unidades-reales/sanitario-patio-operacion.webp",
-      "/images/models/cms10m-ret.jpg"
+      "/images/unidades-reales/sanitario-patio-operacion.webp"
     ]
   },
   {
@@ -539,11 +502,7 @@
     "blueprintUrl": "/images/models/cmd4ib/planta_3d_distribucion_2027.webp?v=2027",
     "titleEn": "4-Bed Mobile Sleeper | CMD-4IB",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/unidades-reales/dormitorio-literas-clima.webp",
-      "/images/unidades-reales/dormitorio-pasillo-campamento.webp",
-      "/images/proyectos/cfe-campamento-hd.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 2166,
@@ -583,11 +542,7 @@
     "blueprintUrl": "/images/models/cmdbc6m/planta_3d_distribucion_2027.webp?v=2027",
     "titleEn": "Mobile Sleeper with Restroom | CMDBC-6M",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/unidades-reales/dormitorio-literas-clima.webp",
-      "/images/unidades-reales/dormitorio-pasillo-campamento.webp",
-      "/images/proyectos/cfe-campamento-hd.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 2098,
@@ -622,11 +577,7 @@
     "blueprintUrl": "/images/models/cmd10br/planta_3d_distribucion_2027.webp?v=2027",
     "titleEn": "Mobile Sleeper with Private Bath | CMD-10BR",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/unidades-reales/dormitorio-literas-clima.webp",
-      "/images/unidades-reales/dormitorio-pasillo-campamento.webp",
-      "/images/proyectos/cfe-campamento-hd.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 2112,
@@ -661,11 +612,7 @@
     "blueprintUrl": "/images/models/cmdc10m/planta_3d_distribucion_2027.webp?v=2027",
     "titleEn": "10-Meter Shared Mobile Sleeper | CMDC-10M",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/unidades-reales/dormitorio-literas-clima.webp",
-      "/images/unidades-reales/dormitorio-pasillo-campamento.webp",
-      "/images/proyectos/cfe-campamento-hd.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 2127,
@@ -700,11 +647,7 @@
     "blueprintUrl": "/images/models/cmd12m/planta_3d_distribucion_2027.webp?v=2027",
     "titleEn": "12-Meter High-Capacity Mobile Sleeper | CMD-12M",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/unidades-reales/dormitorio-literas-clima.webp",
-      "/images/unidades-reales/dormitorio-pasillo-campamento.webp",
-      "/images/proyectos/cfe-campamento-hd.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 2140,
@@ -739,12 +682,7 @@
     "blueprintUrl": "/images/models/cmd12x60/planta_3d_distribucion_2027.webp?v=2027",
     "titleEn": "Modular Sleeper Compound | CMD-12X60",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/unidades-reales/dormitorio-literas-clima.webp",
-      "/images/unidades-reales/dormitorio-pasillo-campamento.webp",
-      "/images/proyectos/modular-complejo.webp",
-      "/images/proyectos/cfe-campamento-hd.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 2139,
@@ -779,12 +717,7 @@
     "blueprintUrl": "/images/models/hotel12x60/planta_3d_distribucion_2027.webp?v=2027",
     "titleEn": "Multi-Room Modular Housing | HOTEL-12X60",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/unidades-reales/dormitorio-literas-clima.webp",
-      "/images/unidades-reales/dormitorio-pasillo-campamento.webp",
-      "/images/proyectos/modular-complejo.webp",
-      "/images/proyectos/cfe-campamento-hd.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 2027,
@@ -819,12 +752,7 @@
     "blueprintUrl": "/images/models/cms10m/planta_3d_distribucion_2027.webp?v=2027",
     "titleEn": "10-Meter Mobile Restroom Unit | CMS-10M",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/unidades-reales/sanitario-remolque-exterior.webp",
-      "/images/unidades-reales/sanitario-interior-equipado.webp",
-      "/images/unidades-reales/sanitario-patio-operacion.webp",
-      "/images/models/cms10m-ret.jpg"
-    ]
+    "realPhotos": []
   },
   {
     "id": 2013,
@@ -859,12 +787,7 @@
     "blueprintUrl": "/images/models/cmb10m/planta_3d_distribucion_2027.webp?v=2027",
     "titleEn": "10-Meter Restroom & Shower Unit | CMB-10M",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/unidades-reales/sanitario-remolque-exterior.webp",
-      "/images/unidades-reales/sanitario-interior-equipado.webp",
-      "/images/unidades-reales/sanitario-patio-operacion.webp",
-      "/images/models/cms10m-ret.jpg"
-    ]
+    "realPhotos": []
   },
   {
     "id": 2221,
@@ -899,10 +822,7 @@
     "blueprintUrl": "/images/models/cmk6m/planta_3d_distribucion_2027.webp?v=2027",
     "titleEn": "6-Meter Mobile Dining Unit | CMK-6M",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/unidades-reales/cocina-industrial-acero.webp",
-      "/images/unidades-reales/comedor-cocineta-interior.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 2237,
@@ -937,10 +857,7 @@
     "blueprintUrl": "/images/models/cmk8m/planta_3d_distribucion_2027.webp?v=2027",
     "titleEn": "8-Meter Mobile Dining Unit | CMK-8M",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/unidades-reales/cocina-industrial-acero.webp",
-      "/images/unidades-reales/comedor-cocineta-interior.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 2238,
@@ -975,10 +892,7 @@
     "blueprintUrl": "/images/models/cmm12co/planta_3d_distribucion_2027.webp?v=2027",
     "titleEn": "12-Meter High-Capacity Dining Unit | CMM-12CO",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/unidades-reales/cocina-industrial-acero.webp",
-      "/images/unidades-reales/comedor-cocineta-interior.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 2788,
@@ -1021,9 +935,7 @@
     "blueprintUrl": "/images/models/minibodega-casa-seca/caja_seca_6m_fija_2027.webp?v=2027",
     "titleEn": "Dry Van Storage Unit | MB-CS4Y6",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/unidades-reales/minibodega-interior-led.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 2790,
@@ -1101,9 +1013,7 @@
     "blueprintUrl": "",
     "titleEn": "8×32 Mobile Inventory Storage | 8X32-BODEGA",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/unidades-reales/minibodega-interior-led.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 2713,
@@ -1143,9 +1053,7 @@
     "blueprintUrl": "/images/models/cm4-mm/planta_3d_distribucion_2027.webp?v=2027",
     "titleEn": "4-Meter Mobile Medical Clinic | CM-4MM",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/proyectos/MASTO.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 2743,
@@ -1186,9 +1094,7 @@
     "blueprintUrl": "/images/models/cm6-mm/planta_3d_distribucion_2027.webp?v=2027",
     "titleEn": "6-Meter Mobile Medical Clinic | CM-6MM",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/proyectos/MASTO.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 2745,
@@ -1229,9 +1135,7 @@
     "blueprintUrl": "/images/models/cm8-mm/planta_3d_distribucion_2027.webp?v=2027",
     "titleEn": "8-Meter Mobile Medical Clinic | CM-8MM",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/proyectos/MASTO.webp"
-    ]
+    "realPhotos": []
   },
   {
     "id": 2747,
@@ -1272,8 +1176,6 @@
     "blueprintUrl": "/images/models/cm10-mm/planta_3d_distribucion_2027.webp?v=2027",
     "titleEn": "10-Meter Mobile Medical Clinic | CM-10MM",
     "modality": "solo_venta",
-    "realPhotos": [
-      "/images/proyectos/MASTO.webp"
-    ]
+    "realPhotos": []
   }
 ]

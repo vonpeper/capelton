@@ -18,13 +18,12 @@ import {
   Box,
   Warehouse,
   HeartPulse,
-  Phone,
 } from "lucide-react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useLanguage } from "@/context/LanguageContext";
 import { usePathname } from "next/navigation";
 import { SITE_CONFIG } from "@/config/site";
-import { CONTACT_INFO, getCommercialWhatsAppUrl } from "@/lib/data";
+import { getCommercialWhatsAppUrl } from "@/lib/data";
 import { trackWhatsAppClick } from "@/lib/analytics";
 
 interface NavCategoryItem {
@@ -348,17 +347,6 @@ export default function Navbar() {
           {/* Desktop Commercial Sticky CTAs (Venta & Renta) & Language Switcher */}
           <div className="hidden lg:flex items-center gap-2 shrink-0">
             <a
-              href={CONTACT_INFO.ventas.telHref}
-              data-department="ventas"
-              data-tracking-context="navbar_desktop_phone"
-              title={language === "en" ? "Call Sales: +52 55 2964 0104" : "Llamar directo: 55 2964 0104"}
-              className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-[#1d1d1f] bg-black/[0.04] hover:bg-black/[0.08] border border-black/8 transition-all whitespace-nowrap"
-            >
-              <Phone className="w-3.5 h-3.5 text-capelton-green" />
-              <span>{CONTACT_INFO.ventas.phone}</span>
-            </a>
-
-            <a
               href={ventaWaUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -540,15 +528,6 @@ export default function Navbar() {
                   <span>{t("Renta", "Rentals")}</span>
                 </a>
               </div>
-              <a
-                href={CONTACT_INFO.ventas.telHref}
-                data-department="ventas"
-                data-tracking-context="navbar_mobile_phone"
-                className="w-full text-center py-2.5 rounded-full text-xs font-bold text-black bg-black/[0.04] hover:bg-black/[0.08] border border-black/10 transition-colors flex items-center justify-center gap-1.5"
-              >
-                <Phone className="w-3.5 h-3.5 text-capelton-green" />
-                <span>{t("Llamar al 55 2964 0104", "Call +52 55 2964 0104")}</span>
-              </a>
             </div>
           </div>
         )}

@@ -11,7 +11,6 @@ import {
   CheckCircle2,
   Maximize2,
   MessageCircle,
-  Film,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCMSContent } from "@/context/CMSContext";
@@ -86,8 +85,8 @@ const UPDATED_VIDEOS_DATA: VideoSpotlightItem[] = [
       "Explore our regional service in Jalisco & Western Mexico, modular options, and sales or rental availability.",
     specs: ["Atención Jalisco", "Venta y Renta", "Logística Regional"],
     specsEn: ["Jalisco Service", "Sale & Rental", "Regional Logistics"],
-    videoSrc: "",
-    posterSrc: "/images/proyectos/AIFA.webp",
+    videoSrc: "/videos/jalisco-venta-renta.mp4",
+    posterSrc: "/images/reels/jalisco-poster.webp",
     ctaText: "Consultar disponibilidad en Jalisco",
     ctaTextEn: "Check Availability in Jalisco",
     whatsappMessage:
@@ -95,7 +94,7 @@ const UPDATED_VIDEOS_DATA: VideoSpotlightItem[] = [
     whatsappMessageEn:
       "Hello, I watched the Jalisco video section and would like to check mobile office sale or rental availability in Jalisco.",
     instagramUrl: "https://www.instagram.com/capelton_co/",
-    duration: "Video Jalisco",
+    duration: "0:56",
   },
   {
     id: 2,
@@ -113,8 +112,8 @@ const UPDATED_VIDEOS_DATA: VideoSpotlightItem[] = [
       "Explore official exterior dimensions, standard workstations, private half-bath, and daily operational versatility of the CM-8M.",
     specs: ["8.00 × 2.50 × 3.42 m", "Medio Baño Privado", "9 Personas"],
     specsEn: ["8.00 × 2.50 × 3.42 m", "Private Half-Bath", "9 People"],
-    videoSrc: "",
-    posterSrc: "/images/models/cm8m.webp?v=2027",
+    videoSrc: "/videos/cm-8m-recorrido.mp4",
+    posterSrc: "/images/reels/cm8m-poster.webp",
     ctaText: "Cotizar CM-8M",
     ctaTextEn: "Quote CM-8M",
     whatsappMessage:
@@ -122,7 +121,7 @@ const UPDATED_VIDEOS_DATA: VideoSpotlightItem[] = [
     whatsappMessageEn:
       "Hello, I am interested in quoting the 8-Meter Mobile Office (CM-8M) from CAPELTON's video showcase.",
     instagramUrl: "https://www.instagram.com/capelton_co/",
-    duration: "Unidad 8m",
+    duration: "1:27",
   },
   {
     id: 3,
@@ -140,8 +139,8 @@ const UPDATED_VIDEOS_DATA: VideoSpotlightItem[] = [
       "Learn how owning your CAPELTON mobile office provides long-term operational value across multiple project sites.",
     specs: ["Activo Propio", "Uso Multiproyecto", "Fabricación Directa"],
     specsEn: ["Company Asset", "Multi-Project Use", "Direct Factory"],
-    videoSrc: "",
-    posterSrc: "/images/proyectos/JURADO.webp",
+    videoSrc: "/videos/alexis-compra-oficina.mp4",
+    posterSrc: "/images/reels/alexis-compra-poster.webp",
     ctaText: "Cotizar compra",
     ctaTextEn: "Quote Purchase",
     whatsappMessage:
@@ -149,7 +148,7 @@ const UPDATED_VIDEOS_DATA: VideoSpotlightItem[] = [
     whatsappMessageEn:
       "Hello, I watched the video about buying a CAPELTON mobile office and would like to request a purchase quote.",
     instagramUrl: "https://www.instagram.com/capelton_co/",
-    duration: "Video Compra",
+    duration: "0:47",
   },
 ];
 
@@ -322,7 +321,7 @@ export default function InstagramCommsConsole() {
                           className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25 pointer-events-none"
                         />
 
-                        {hasPlayableVideo ? (
+                        {hasPlayableVideo && (
                           <button
                             type="button"
                             onClick={(e) => {
@@ -336,13 +335,6 @@ export default function InstagramCommsConsole() {
                               <Play className="w-6 h-6 text-black fill-black ml-0.5" />
                             </span>
                           </button>
-                        ) : (
-                          <div className="absolute inset-x-3 bottom-3 z-10 flex flex-col items-start gap-2 pointer-events-none">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-bold uppercase tracking-wider text-white border border-white/15">
-                              <Film className="w-3 h-3 text-capelton-green" />
-                              <span>{t("Material de video en actualización", "Video material coming soon")}</span>
-                            </span>
-                          </div>
                         )}
                       </>
                     ) : (
@@ -353,7 +345,7 @@ export default function InstagramCommsConsole() {
                           }}
                           src={reel.videoSrc}
                           poster={reel.posterSrc}
-                          preload="metadata"
+                          preload="none"
                           playsInline
                           loop
                           muted={isMuted}

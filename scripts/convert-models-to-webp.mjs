@@ -31,22 +31,6 @@ const filesToConvert = [
     output: "public/images/models/cm6m/CM-6-BP-ret.webp",
     quality: 80,
   },
-  // Video posters
-  {
-    input: "public/videos/reel-1.jpg",
-    output: "public/videos/reel-1.webp",
-    quality: 80,
-  },
-  {
-    input: "public/videos/reel-2.jpg",
-    output: "public/videos/reel-2.webp",
-    quality: 80,
-  },
-  {
-    input: "public/videos/reel-3.jpg",
-    output: "public/videos/reel-3.webp",
-    quality: 80,
-  },
   {
     input: "public/images/CM_10M_Vista_01_cropped.png",
     output: "public/images/CM_10M_Vista_01_cropped.webp",

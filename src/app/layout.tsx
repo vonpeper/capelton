@@ -197,7 +197,7 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/images/models/cm10m-720w.webp?v=2027"
+          href="/images/models/cm10m.webp"
           fetchPriority="high"
           type="image/webp"
           media="(min-width: 769px)"

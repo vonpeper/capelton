@@ -108,6 +108,111 @@ function classifyMedia(
       type: "photo",
     };
   }
+  if (cleanUrl.includes("cfe-campamento-hd")) {
+    return {
+      label: "Fotografía real en campo · Campamento modular CAPELTON (CFE)",
+      labelEn: "Real Field Photo · CAPELTON Modular Camp (CFE)",
+      type: "photo",
+    };
+  }
+  if (cleanUrl.includes("michelin-express-hd")) {
+    return {
+      label: "Fotografía real en operación · Módulo comercial Michelin Express",
+      labelEn: "Real Commercial Photo · Michelin Express Installed Bay",
+      type: "photo",
+    };
+  }
+  if (cleanUrl.includes("modular-complejo")) {
+    return {
+      label: "Fotografía real en sitio · Complejo modular multi-módulo ensamblado",
+      labelEn: "Real Site Photo · Assembled Multi-Module Complex",
+      type: "photo",
+    };
+  }
+  if (cleanUrl.includes("custom-interior-ejecutivo")) {
+    return {
+      label: "Fotografía real interior · Acabados ejecutivos, cocineta, TV y climatización",
+      labelEn: "Real Executive Interior · Kitchenette, Meeting Area, TV & HVAC",
+      type: "interior",
+    };
+  }
+  if (cleanUrl.includes("caseta-exterior-planta")) {
+    return {
+      label: "Fotografía real exterior · Caseta fabricada en planta CAPELTON",
+      labelEn: "Real Exterior Photo · Factory-Built CAPELTON Guard Booth",
+      type: "photo",
+    };
+  }
+  if (cleanUrl.includes("caseta-exterior-lateral")) {
+    return {
+      label: "Fotografía real lateral · Acabado exterior, ventanería y acometida eléctrica",
+      labelEn: "Real Side View · Exterior Finish, Window & Electrical Inlet",
+      type: "photo",
+    };
+  }
+  if (cleanUrl.includes("caseta-condensadora-ac")) {
+    return {
+      label: "Fotografía real exterior · Condensadora de A/C instalada en caseta",
+      labelEn: "Real Exterior Photo · Installed AC Condenser & Access Door",
+      type: "photo",
+    };
+  }
+  if (cleanUrl.includes("cocina-industrial-acero")) {
+    return {
+      label: "Fotografía real interior · Cocina industrial en acero inoxidable y extractor",
+      labelEn: "Real Interior Photo · Stainless Steel Industrial Kitchen & Hood",
+      type: "photo",
+    };
+  }
+  if (cleanUrl.includes("comedor-cocineta-interior")) {
+    return {
+      label: "Fotografía real interior · Cocineta, gabinetes, tarja y aire acondicionado",
+      labelEn: "Real Interior Photo · Cabinetry, Sink Kitchenette & HVAC",
+      type: "photo",
+    };
+  }
+  if (cleanUrl.includes("dormitorio-literas-clima")) {
+    return {
+      label: "Fotografía real interior · Dormitorio equipado con literas y climatización",
+      labelEn: "Real Interior Photo · Equipped Bunk Beds & Climate Control",
+      type: "photo",
+    };
+  }
+  if (cleanUrl.includes("dormitorio-pasillo-campamento")) {
+    return {
+      label: "Fotografía real interior · Pasillo central de literas para campamento",
+      labelEn: "Real Interior Photo · Central Camp Dormitory Bunks Corridor",
+      type: "photo",
+    };
+  }
+  if (cleanUrl.includes("sanitario-remolque-exterior")) {
+    return {
+      label: "Fotografía real en traslado · Unidad sanitaria móvil de doble puerta",
+      labelEn: "Real Field Photo · Dual-Door Towable Portable Restroom Trailer",
+      type: "photo",
+    };
+  }
+  if (cleanUrl.includes("sanitario-interior-equipado")) {
+    return {
+      label: "Fotografía real interior · Lavamanos con mueble, WC y piso vinílico SPC",
+      labelEn: "Real Interior Photo · Vanity Sink, Toilet & SPC Flooring",
+      type: "photo",
+    };
+  }
+  if (cleanUrl.includes("sanitario-patio-operacion")) {
+    return {
+      label: "Fotografía real exterior · Módulo sanitario móvil CAPELTON en patio",
+      labelEn: "Real Exterior Photo · CAPELTON Mobile Restroom Unit in Yard",
+      type: "photo",
+    };
+  }
+  if (cleanUrl.includes("minibodega-interior-led")) {
+    return {
+      label: "Fotografía real interior · Muro metálico corrugado, iluminación LED y piso antiderrapante",
+      labelEn: "Real Interior Photo · Corrugated Steel Walls, LED Strips & Diamond Floor",
+      type: "photo",
+    };
+  }
   if (cleanUrl.includes("/videos/reel-2")) {
     return {
       label: "Fotografía real de chasis, neumático y condensadora Minisplit",

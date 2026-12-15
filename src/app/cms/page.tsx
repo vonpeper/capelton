@@ -1219,10 +1219,10 @@ function SectionReels({
       quoteEn: "Specialized manufacturing for industrial sites.",
       specs: ["Acero Reforzado", "Atención Regional"],
       specsEn: ["Reinforced Steel", "Regional Service"],
-      videoSrc: "/videos/reel-1.mp4",
-      posterSrc: "/videos/reel-1.jpg",
+      videoSrc: "/videos/jalisco-venta-renta.mp4",
+      posterSrc: "/images/reels/jalisco-poster.webp",
       instagramUrl: "https://www.instagram.com/capelton_co/",
-      duration: "0:30",
+      duration: "0:56",
     };
     onChange({ ...reelsSection, reels: [...reelsSection.reels, newReel] });
   };
@@ -1307,7 +1307,7 @@ function SectionReels({
                   type="text"
                   value={reel.videoSrc}
                   onChange={(e) => updateReel(reel.id, "videoSrc", e.target.value)}
-                  placeholder="/videos/reel-1.mp4 o https://.../video.mp4"
+                  placeholder="/videos/jalisco-venta-renta.mp4 o https://.../video.mp4"
                   className="w-full px-3 py-2 rounded-lg bg-black/40 border border-neutral-700 text-xs text-white font-mono"
                 />
                 <span className="text-[10px] text-neutral-500 block">

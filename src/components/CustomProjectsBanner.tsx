@@ -3,7 +3,6 @@
 import React from "react";
 import Image from "next/image";
 import {
-  Box,
   Camera,
   Layers,
   MessageCircle,
@@ -58,40 +57,40 @@ const CUSTOM_PILLARS = [
 
 const VISUAL_REFERENCES = [
   {
-    src: "/images/proyectos/MICHELIN.webp",
-    altEs: "Módulo comercial CAPELTON fabricado a la medida para Michelin Car Center en CDMX",
-    altEn: "Real custom CAPELTON commercial hub deployed for Michelin Car Center",
+    src: "/images/proyectos/custom-interior-ejecutivo-720w.webp",
+    altEs: "Interior ejecutivo personalizado CAPELTON con cocineta, TV, sala de juntas y clima",
+    altEn: "Real custom CAPELTON executive interior with kitchenette, meeting area, TV & HVAC",
     badgeEs: "Proyecto real",
     badgeEn: "Real Deployment",
     isRealPhoto: true,
-    titleEs: "Módulo Comercial Ejecutivo",
-    titleEn: "Executive Commercial Hub",
-    subEs: "Rotulación industrial y taller móvil para Michelin",
-    subEn: "Corporate branding & mobile workshop for Michelin",
+    titleEs: "Interior Ejecutivo Equipado",
+    titleEn: "Custom Executive Interior",
+    subEs: "Cocineta, gabinetes, mesa técnica y clima integral",
+    subEn: "Fitted cabinetry, kitchenette, conference table & AC",
   },
   {
-    src: "/images/proyectos/AIFA.webp",
-    altEs: "Módulo de mando operativo CAPELTON CM-17M entregado en Aeropuerto AIFA",
-    altEn: "Real custom CAPELTON CM-17M command module deployed at AIFA Airport",
+    src: "/images/proyectos/custom-terraza-negra-720w.webp",
+    altEs: "Showroom negro CAPELTON con ventanería panorámica y terraza superior en planta",
+    altEn: "Real custom CAPELTON black panoramic showroom with upper deck in plant",
     badgeEs: "Proyecto real",
     badgeEn: "Real Deployment",
     isRealPhoto: true,
-    titleEs: "Centro de Mando 17m (AIFA)",
-    titleEn: "17m Command Center (AIFA)",
-    subEs: "Unidad especial de gran escala en sitio",
-    subEn: "Large-scale command unit manufactured on order",
+    titleEs: "Showroom con Terraza Superior",
+    titleEn: "Upper-Deck Panoramic Showroom",
+    subEs: "Estructura negra, doble puerta cristal y barandal roof",
+    subEn: "Black steel frame, full glass glazing & rooftop deck",
   },
   {
-    src: "/images/models/hotel12x60/planta_3d_distribucion_2027.webp",
-    altEs: "Propuesta conceptual de distribución interior personalizada multi-módulo CAPELTON",
-    altEn: "Conceptual architectural layout proposal for multi-unit custom build",
-    badgeEs: "Propuesta conceptual",
-    badgeEn: "Conceptual Proposal",
-    isRealPhoto: false,
-    titleEs: "Complejo Multi-Privados",
-    titleEn: "Multi-Room Partitioned Complex",
-    subEs: "Propuesta conceptual sobre plano de ingeniería",
-    subEn: "Conceptual engineering floor plan",
+    src: "/images/proyectos/custom-showroom-madera-720w.webp",
+    altEs: "Pabellón modular CAPELTON con fachada de madera, ventanal panorámico y acceso",
+    altEn: "Real custom CAPELTON timber-cladding modular showroom pavilion",
+    badgeEs: "Proyecto real",
+    badgeEn: "Real Deployment",
+    isRealPhoto: true,
+    titleEs: "Pabellón Comercial Madera & Cristal",
+    titleEn: "Timber & Glass Showroom Pavilion",
+    subEs: "Lambrín exterior, escalinatas y ventanales panorámicos",
+    subEn: "Exterior wood louvers, steel steps & wide glass storefront",
   },
 ];
 
@@ -192,7 +191,7 @@ export default function CustomProjectsBanner() {
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-capelton-green/20 text-capelton-green border border-capelton-green/40">
                     <Camera className="w-3 h-3" />
-                    <span>{t("Proyecto Real Fabricado · Custom Design", "Real Custom Build · Liverpool Car Center")}</span>
+                    <span>{t("Proyecto Real Fabricado · Custom Design", "Real Custom Build · Glass Showroom")}</span>
                   </span>
                   <span className="text-[11px] font-mono text-neutral-300">
                     {t("Ingeniería Especial CAPELTON", "Custom Engineered")}
@@ -201,10 +200,10 @@ export default function CustomProjectsBanner() {
 
                 <div className="relative w-full h-[240px] sm:h-[310px] rounded-2xl bg-black overflow-hidden border border-white/10">
                   <Image
-                    src="/images/proyectos/LIVERPOOL.webp"
+                    src="/images/proyectos/custom-showroom-glass.webp"
                     alt={t(
-                      "Fotografía real de edificio modular especial fabricado por CAPELTON para Liverpool Car Center",
-                      "Real photograph of a custom CAPELTON modular complex built for Liverpool Car Center"
+                      "Fotografía real de pabellón showroom modular acristalado con pergolado de madera fabricado por CAPELTON",
+                      "Real photograph of a custom CAPELTON glass curtain-wall modular showroom with timber louvers"
                     )}
                     fill
                     loading="lazy"
@@ -216,8 +215,8 @@ export default function CustomProjectsBanner() {
 
                 <p className="text-xs text-neutral-300 mt-3 leading-relaxed">
                   {t(
-                    "Complejo especial Liverpool Car Center (CDMX): diseño modular a la medida con ventanería panorámica, cortinas metálicas de servicio, iluminación perimetral y señalética corporativa integrada.",
-                    "Liverpool Car Center special build (Mexico City): tailored multi-bay modular facility with panoramic storefront glazing, industrial roll-up doors, lighting, and integrated corporate identity."
+                    "Pabellón Showroom Acristalado (Custom Design): estructura metálica en negro mate, fachadas completas de vidrio templado con acceso doble abatible y aleros metálicos abatibles con duela tipo madera.",
+                    "Glazed Showroom Pavilion (Custom Design): matte-black steel structure, floor-to-ceiling tempered glass facades, double entry doors, and overhead hydraulic timber louver canopies."
                   )}
                 </p>
               </div>
@@ -267,18 +266,8 @@ export default function CustomProjectsBanner() {
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className={item.isRealPhoto ? "object-cover" : "object-contain p-3"}
                   />
-                  <span
-                    className={`absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider backdrop-blur-md border ${
-                      item.isRealPhoto
-                        ? "bg-capelton-green/85 text-white border-capelton-green"
-                        : "bg-black/75 text-neutral-200 border-white/20"
-                    }`}
-                  >
-                    {item.isRealPhoto ? (
-                      <Camera className="w-3 h-3" />
-                    ) : (
-                      <Box className="w-3 h-3 text-capelton-green" />
-                    )}
+                  <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider backdrop-blur-md border bg-capelton-green/85 text-white border-capelton-green">
+                    <Camera className="w-3 h-3" />
                     <span>{language === "en" ? item.badgeEn : item.badgeEs}</span>
                   </span>
                 </div>

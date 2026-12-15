@@ -50,10 +50,10 @@
           "Sale & Rental",
           "Regional Logistics"
         ],
-        "videoSrc": "",
-        "posterSrc": "/images/proyectos/AIFA.webp",
+        "videoSrc": "/videos/jalisco-venta-renta.mp4",
+        "posterSrc": "/images/reels/jalisco-poster.webp",
         "instagramUrl": "https://www.instagram.com/capelton_co/",
-        "duration": "Video Jalisco"
+        "duration": "0:56"
       },
       {
         "id": 2,
@@ -77,10 +77,10 @@
           "Private Half-Bath",
           "9 People"
         ],
-        "videoSrc": "",
-        "posterSrc": "/images/models/cm8m.webp?v=2027",
+        "videoSrc": "/videos/cm-8m-recorrido.mp4",
+        "posterSrc": "/images/reels/cm8m-poster.webp",
         "instagramUrl": "https://www.instagram.com/capelton_co/",
-        "duration": "Unidad 8m"
+        "duration": "1:27"
       },
       {
         "id": 3,
@@ -104,10 +104,10 @@
           "Multi-Project Use",
           "Direct Factory"
         ],
-        "videoSrc": "",
-        "posterSrc": "/images/proyectos/JURADO.webp",
+        "videoSrc": "/videos/alexis-compra-oficina.mp4",
+        "posterSrc": "/images/reels/alexis-compra-poster.webp",
         "instagramUrl": "https://www.instagram.com/capelton_co/",
-        "duration": "Video Compra"
+        "duration": "0:47"
       }
     ]
   },
@@ -482,7 +482,7 @@
         "taglineEn": "Your workspace, wherever your operation goes.",
         "modelsLabel": "8 modelos",
         "modelsLabelEn": "8 models",
-        "image": "/images/proyectos/AIFA.webp"
+        "image": "/images/proyectos/AIFA-720w.webp"
       },
       {
         "id": "casetas",
@@ -494,7 +494,7 @@
         "taglineEn": "On-site access control and security.",
         "modelsLabel": "2 modelos",
         "modelsLabelEn": "2 models",
-        "image": "/images/models/cmv6m2.webp?v=2027"
+        "image": "/images/unidades-reales/caseta-exterior-planta-720w.webp"
       },
       {
         "id": "dormitorios",
@@ -506,7 +506,7 @@
         "taglineEn": "Comfortable rest quarters for your crew.",
         "modelsLabel": "7 modelos",
         "modelsLabelEn": "7 models",
-        "image": "/images/proyectos/CFE.webp"
+        "image": "/images/unidades-reales/dormitorio-literas-clima-720w.webp"
       },
       {
         "id": "sanitarios",
@@ -518,7 +518,7 @@
         "taglineEn": "Restroom facilities wherever work happens.",
         "modelsLabel": "3 modelos",
         "modelsLabelEn": "3 models",
-        "image": "/images/models/cml6x16.webp?v=2027"
+        "image": "/images/unidades-reales/sanitario-remolque-exterior-720w.webp"
       },
       {
         "id": "comedores",
@@ -530,7 +530,7 @@
         "taglineEn": "Practical dining spaces built for the field.",
         "modelsLabel": "3 modelos",
         "modelsLabelEn": "3 models",
-        "image": "/images/models/cmk8m.webp?v=2027"
+        "image": "/images/unidades-reales/cocina-industrial-acero-720w.webp"
       },
       {
         "id": "contenedores",
@@ -542,7 +542,7 @@
         "taglineEn": "Secure storage for tools and equipment.",
         "modelsLabel": "3 modelos",
         "modelsLabelEn": "3 models",
-        "image": "/images/categoria-almacenes.webp?v=2027"
+        "image": "/images/unidades-reales/minibodega-interior-led-720w.webp"
       },
       {
         "id": "consultorios",
@@ -554,7 +554,7 @@
         "taglineEn": "Equipped on-site medical care units.",
         "modelsLabel": "4 modelos",
         "modelsLabelEn": "4 models",
-        "image": "/images/proyectos/MASTO.webp"
+        "image": "/images/proyectos/MASTO-720w.webp"
       },
       {
         "id": "edificios-modulares",
@@ -566,7 +566,7 @@
         "taglineEn": "Multi-unit complexes built to your scale.",
         "modelsLabel": "A la medida",
         "modelsLabelEn": "Engineered to Order",
-        "image": "/images/proyectos/LIVERPOOL.webp"
+        "image": "/images/proyectos/modular-complejo-720w.webp"
       }
     ]
   },
@@ -586,7 +586,7 @@
         "locationEn": "Peñitas Dam, Chiapas",
         "category": "Complejo Habitacional & Cocina",
         "categoryEn": "Housing Complex & Kitchen",
-        "image": "/images/proyectos/CFE.webp",
+        "image": "/images/proyectos/cfe-campamento-hd.webp",
         "status": "Proyecto concluido y entregado",
         "statusEn": "Completed and delivered project",
         "description": "Módulos de dormitorio masivo y cocina industrial CMK para cuadrillas de mantenimiento hidroeléctrico.",
@@ -626,7 +626,7 @@
         "locationEn": "Polanco, Mexico City",
         "category": "Comercial & Taller Móvil",
         "categoryEn": "Commercial & Mobile Workshop",
-        "image": "/images/proyectos/MICHELIN.webp",
+        "image": "/images/proyectos/michelin-express-hd.webp",
         "status": "Proyecto concluido y entregado",
         "statusEn": "Completed and delivered project",
         "description": "Módulo de atención corporativa y recepción de clientes con acabados ejecutivos.",

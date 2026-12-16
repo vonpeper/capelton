@@ -30,6 +30,8 @@ interface BentoCategory {
   modelsLabel: string;
   modelsLabelEn: string;
   image: string;
+  hoverImage: string;
+  hoverObjectPosition?: string;
   gridSpan: string;
   icon: React.ReactNode;
 }
@@ -56,6 +58,8 @@ const bentoCategories: BentoCategory[] = [
     modelsLabel: "8 modelos",
     modelsLabelEn: "CM-6M & CM-8M",
     image: "/images/models/cm10m-thumb.webp?v=2027",
+    hoverImage: "/images/proyectos/AIFA-720w.webp",
+    hoverObjectPosition: "object-[center_62%]",
     gridSpan: "col-span-1 sm:col-span-2 lg:col-span-2",
     icon: <Building2 className="w-5 h-5 text-capelton-green" />,
   },
@@ -72,6 +76,7 @@ const bentoCategories: BentoCategory[] = [
     modelsLabel: "2 modelos",
     modelsLabelEn: "CMVC-6M2",
     image: "/images/models/cmv6m2-thumb.webp?v=2027",
+    hoverImage: "/images/unidades-reales/caseta-exterior-planta-720w.webp",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <Shield className="w-5 h-5 text-capelton-green" />,
   },
@@ -88,6 +93,7 @@ const bentoCategories: BentoCategory[] = [
     modelsLabel: "7 modelos",
     modelsLabelEn: "Custom Engineered",
     image: "/images/models/cmd12m-thumb.webp?v=2027",
+    hoverImage: "/images/unidades-reales/dormitorio-literas-clima-720w.webp",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <Bed className="w-5 h-5 text-capelton-green" />,
   },
@@ -104,6 +110,7 @@ const bentoCategories: BentoCategory[] = [
     modelsLabel: "3 modelos",
     modelsLabelEn: "Custom Engineered",
     image: "/images/models/cms10m-thumb.webp?v=2027",
+    hoverImage: "/images/unidades-reales/sanitario-remolque-exterior-720w.webp",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <Bath className="w-5 h-5 text-capelton-green" />,
   },
@@ -120,6 +127,7 @@ const bentoCategories: BentoCategory[] = [
     modelsLabel: "3 modelos",
     modelsLabelEn: "Custom Engineered",
     image: "/images/models/cmk8m-thumb.webp?v=2027",
+    hoverImage: "/images/unidades-reales/cocina-industrial-acero-720w.webp",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <Utensils className="w-5 h-5 text-capelton-green" />,
   },
@@ -136,6 +144,7 @@ const bentoCategories: BentoCategory[] = [
     modelsLabel: "3 modelos",
     modelsLabelEn: "Custom Engineered",
     image: "/images/categoria-almacenes-thumb.webp?v=2027",
+    hoverImage: "/images/unidades-reales/minibodega-interior-led-720w.webp",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <Box className="w-5 h-5 text-capelton-green" />,
   },
@@ -152,6 +161,7 @@ const bentoCategories: BentoCategory[] = [
     modelsLabel: "4 modelos",
     modelsLabelEn: "Custom Engineered",
     image: "/images/models/cm4m-thumb.webp?v=2027",
+    hoverImage: "/images/proyectos/MASTO-720w.webp",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <HeartPulse className="w-5 h-5 text-capelton-green" />,
   },
@@ -168,6 +178,7 @@ const bentoCategories: BentoCategory[] = [
     modelsLabel: "A la medida",
     modelsLabelEn: "Engineered to Order",
     image: "/images/models/hotel12x60-thumb.webp?v=2027",
+    hoverImage: "/images/proyectos/modular-complejo-720w.webp",
     gridSpan: "col-span-1 sm:col-span-2 lg:col-span-2 lg:col-start-2",
     icon: <Warehouse className="w-5 h-5 text-capelton-green" />,
   },
@@ -243,11 +254,11 @@ export default function CategoryGrid() {
                 <Link
                   href={cardHref}
                   id={`cat-${cat.id}`}
-                  className="group relative h-[320px] sm:h-[340px] w-full rounded-[28px] sm:rounded-[32px] p-7 sm:p-8 flex flex-col justify-between overflow-hidden bg-[#f5f5f7] hover:bg-white border border-black/[0.04] shadow-[0_4px_24px_rgba(0,0,0,0.02)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.07)] hover:-translate-y-1 transition-all duration-500 block select-none scroll-mt-28 target:ring-2 target:ring-capelton-green target:ring-offset-4"
+                  className="group relative h-[320px] sm:h-[340px] w-full rounded-[28px] sm:rounded-[32px] p-7 sm:p-8 flex flex-col justify-between overflow-hidden bg-[#f5f5f7] hover:bg-[#111827] border border-black/[0.04] hover:border-black/15 shadow-[0_4px_24px_rgba(0,0,0,0.02)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.18)] hover:-translate-y-1 transition-all duration-500 block select-none scroll-mt-28 target:ring-2 target:ring-capelton-green target:ring-offset-4"
                 >
-                  {/* Background Allusive Image with Elegant Transparency */}
+                  {/* Background Layer: 3D Render Silhouette at Rest -> Real Unit Photo on Hover */}
                   <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-[28px] sm:rounded-[32px]">
-                    <div className="absolute -right-4 sm:right-0 -bottom-4 sm:bottom-0 w-[68%] sm:w-[62%] h-[74%] sm:h-[68%]">
+                    <div className="absolute -right-4 sm:right-0 -bottom-4 sm:bottom-0 w-[68%] sm:w-[62%] h-[74%] sm:h-[68%] transition-opacity duration-500 group-hover:opacity-0">
                       <Image
                         src={toThumbUrl(cat.image)}
                         alt={displayName}
@@ -255,37 +266,50 @@ export default function CategoryGrid() {
                         loading="lazy"
                         decoding="async"
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 25vw, 200px"
-                        className="object-contain object-bottom-right opacity-20 group-hover:opacity-35 group-hover:scale-105 transition-all duration-700 ease-out filter contrast-110 drop-shadow-[0_12px_24px_rgba(0,0,0,0.06)]"
+                        className="object-contain object-bottom-right opacity-20 group-hover:opacity-0 group-hover:scale-105 transition-all duration-500 ease-out filter contrast-110 drop-shadow-[0_12px_24px_rgba(0,0,0,0.06)]"
                       />
                     </div>
-                    {/* Subtle Gradient Scrim ensuring 100% typography legibility */}
-                    <div className="absolute inset-0 bg-gradient-to-tr from-[#f5f5f7]/95 via-[#f5f5f7]/65 to-transparent group-hover:from-white/95 group-hover:via-white/70 transition-colors duration-500" />
+                    {/* Subtle Light Scrim at Rest */}
+                    <div className="absolute inset-0 bg-gradient-to-tr from-[#f5f5f7]/95 via-[#f5f5f7]/65 to-transparent opacity-100 group-hover:opacity-0 transition-opacity duration-500" />
+
+                    {/* Real Unit Photo revealed on Hover */}
+                    <Image
+                      src={cat.hoverImage}
+                      alt={`${displayName} CAPELTON`}
+                      fill
+                      loading="lazy"
+                      decoding="async"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 480px"
+                      className={`object-cover ${cat.hoverObjectPosition ?? "object-center"} opacity-0 group-hover:opacity-100 scale-105 group-hover:scale-100 transition-all duration-500 ease-out`}
+                    />
+                    {/* Dark Gradient Scrim ensuring crisp typography contrast over real photo */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/60 to-black/55 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   </div>
 
                   {/* Foreground Card Content */}
                   <div className="relative z-10">
                     {/* Top Bar with Icon and Badge */}
                     <div className="flex items-center justify-between mb-5">
-                      <div className="w-10 h-10 rounded-2xl bg-white/90 backdrop-blur-md flex items-center justify-center shadow-sm border border-black/5 group-hover:scale-105 transition-transform duration-300">
+                      <div className="w-10 h-10 rounded-2xl bg-white/90 group-hover:bg-white/95 backdrop-blur-md flex items-center justify-center shadow-sm border border-black/5 group-hover:scale-105 transition-all duration-300">
                         {cat.icon}
                       </div>
-                      <span className="text-[11px] font-semibold tracking-wide text-[#86868b] bg-white/80 backdrop-blur-sm px-2.5 py-1 rounded-full border border-black/5">
+                      <span className="text-[11px] font-semibold tracking-wide text-[#86868b] group-hover:text-white bg-white/80 group-hover:bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full border border-black/5 group-hover:border-white/25 transition-colors duration-300">
                         {displayBadge}
                       </span>
                     </div>
 
                     {/* Title and Tagline */}
-                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f] group-hover:text-black transition-colors mb-2">
+                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f] group-hover:text-white transition-colors duration-300 mb-2">
                       {displayName}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#6e6e73] font-normal leading-relaxed line-clamp-3">
+                    <p className="text-xs sm:text-sm text-[#6e6e73] group-hover:text-white/90 font-normal leading-relaxed line-clamp-3 transition-colors duration-300">
                       {displayTagline}
                     </p>
                   </div>
 
                   {/* Bottom Model Count and Apple Action Arrow */}
-                  <div className="relative z-10 pt-4 flex items-center justify-between text-xs font-semibold text-[#86868b] group-hover:text-black transition-colors">
-                    <span className="text-xs font-medium text-[#86868b] group-hover:text-[#1d1d1f]">
+                  <div className="relative z-10 pt-4 flex items-center justify-between text-xs font-semibold text-[#86868b] group-hover:text-white transition-colors duration-300">
+                    <span className="text-xs font-medium text-[#86868b] group-hover:text-white transition-colors duration-300">
                       {displayModels}
                     </span>
                     <div className="w-8 h-8 rounded-full bg-white/90 group-hover:bg-capelton-green group-hover:text-white text-black flex items-center justify-center shadow-sm transition-all duration-300 group-hover:scale-105">

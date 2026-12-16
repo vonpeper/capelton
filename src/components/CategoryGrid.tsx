@@ -58,8 +58,8 @@ const bentoCategories: BentoCategory[] = [
     modelsLabel: "8 modelos",
     modelsLabelEn: "CM-6M & CM-8M",
     image: "/images/models/cm10m-thumb.webp?v=2027",
-    hoverImage: "/images/proyectos/AIFA-720w.webp",
-    hoverObjectPosition: "object-[center_62%]",
+    hoverImage: "/images/proyectos/cfe-campamento-hd-720w.webp",
+    hoverObjectPosition: "object-[center_64%]",
     gridSpan: "col-span-1 sm:col-span-2 lg:col-span-2",
     icon: <Building2 className="w-5 h-5 text-capelton-green" />,
   },
@@ -76,7 +76,8 @@ const bentoCategories: BentoCategory[] = [
     modelsLabel: "2 modelos",
     modelsLabelEn: "CMVC-6M2",
     image: "/images/models/cmv6m2-thumb.webp?v=2027",
-    hoverImage: "/images/unidades-reales/caseta-exterior-planta-720w.webp",
+    hoverImage: "/images/unidades-reales/caseta-exterior-lateral-720w.webp",
+    hoverObjectPosition: "object-center",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <Shield className="w-5 h-5 text-capelton-green" />,
   },
@@ -93,7 +94,8 @@ const bentoCategories: BentoCategory[] = [
     modelsLabel: "7 modelos",
     modelsLabelEn: "Custom Engineered",
     image: "/images/models/cmd12m-thumb.webp?v=2027",
-    hoverImage: "/images/unidades-reales/dormitorio-literas-clima-720w.webp",
+    hoverImage: "/images/unidades-reales/dormitorio-pasillo-campamento-720w.webp",
+    hoverObjectPosition: "object-[center_58%]",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <Bed className="w-5 h-5 text-capelton-green" />,
   },
@@ -110,7 +112,8 @@ const bentoCategories: BentoCategory[] = [
     modelsLabel: "3 modelos",
     modelsLabelEn: "Custom Engineered",
     image: "/images/models/cms10m-thumb.webp?v=2027",
-    hoverImage: "/images/unidades-reales/sanitario-remolque-exterior-720w.webp",
+    hoverImage: "/images/unidades-reales/sanitario-patio-operacion-720w.webp",
+    hoverObjectPosition: "object-[42%_center]",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <Bath className="w-5 h-5 text-capelton-green" />,
   },
@@ -128,6 +131,7 @@ const bentoCategories: BentoCategory[] = [
     modelsLabelEn: "Custom Engineered",
     image: "/images/models/cmk8m-thumb.webp?v=2027",
     hoverImage: "/images/unidades-reales/cocina-industrial-acero-720w.webp",
+    hoverObjectPosition: "object-[58%_55%]",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <Utensils className="w-5 h-5 text-capelton-green" />,
   },
@@ -145,6 +149,7 @@ const bentoCategories: BentoCategory[] = [
     modelsLabelEn: "Custom Engineered",
     image: "/images/categoria-almacenes-thumb.webp?v=2027",
     hoverImage: "/images/unidades-reales/minibodega-interior-led-720w.webp",
+    hoverObjectPosition: "object-center",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <Box className="w-5 h-5 text-capelton-green" />,
   },
@@ -162,6 +167,7 @@ const bentoCategories: BentoCategory[] = [
     modelsLabelEn: "Custom Engineered",
     image: "/images/models/cm4m-thumb.webp?v=2027",
     hoverImage: "/images/proyectos/MASTO-720w.webp",
+    hoverObjectPosition: "object-[28%_55%]",
     gridSpan: "col-span-1 lg:col-span-1",
     icon: <HeartPulse className="w-5 h-5 text-capelton-green" />,
   },
@@ -179,6 +185,7 @@ const bentoCategories: BentoCategory[] = [
     modelsLabelEn: "Engineered to Order",
     image: "/images/models/hotel12x60-thumb.webp?v=2027",
     hoverImage: "/images/proyectos/modular-complejo-720w.webp",
+    hoverObjectPosition: "object-[center_64%]",
     gridSpan: "col-span-1 sm:col-span-2 lg:col-span-2 lg:col-start-2",
     icon: <Warehouse className="w-5 h-5 text-capelton-green" />,
   },
@@ -272,7 +279,7 @@ export default function CategoryGrid() {
                     {/* Subtle Light Grey Scrim at Rest */}
                     <div className="absolute inset-0 bg-gradient-to-tr from-[#f5f5f7]/95 via-[#f5f5f7]/65 to-transparent opacity-100 group-hover:opacity-0 transition-opacity duration-500" />
 
-                    {/* Real Unit Photo revealed on Hover matching the translucent grey aesthetic */}
+                    {/* Real Unit Photo revealed on Hover with higher clarity and centered framing */}
                     <Image
                       src={cat.hoverImage}
                       alt={`${displayName} CAPELTON`}
@@ -280,10 +287,10 @@ export default function CategoryGrid() {
                       loading="lazy"
                       decoding="async"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 480px"
-                      className={`object-cover ${cat.hoverObjectPosition ?? "object-center"} opacity-0 group-hover:opacity-35 scale-105 group-hover:scale-100 transition-all duration-500 ease-out`}
+                      className={`object-cover ${cat.hoverObjectPosition ?? "object-center"} opacity-0 group-hover:opacity-75 scale-105 group-hover:scale-100 transition-all duration-500 ease-out`}
                     />
-                    {/* Matching Light Grey Gradient Scrim preserving Apple Bento typography legibility */}
-                    <div className="absolute inset-0 bg-gradient-to-tr from-[#f5f5f7]/95 via-[#f5f5f7]/65 to-[#f5f5f7]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    {/* Balanced Light Grey Translucent Scrim: keeps top text crisp while letting the photo stand out */}
+                    <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(245,245,247,0.92)_0%,rgba(245,245,247,0.72)_48%,rgba(245,245,247,0.20)_74%,rgba(245,245,247,0.38)_100%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   </div>
 
                   {/* Foreground Card Content */}
@@ -309,7 +316,7 @@ export default function CategoryGrid() {
 
                   {/* Bottom Model Count and Apple Action Arrow */}
                   <div className="relative z-10 pt-4 flex items-center justify-between text-xs font-semibold text-[#86868b] group-hover:text-black transition-colors duration-300">
-                    <span className="text-xs font-medium text-[#86868b] group-hover:text-[#1d1d1f] transition-colors duration-300">
+                    <span className="text-xs font-medium text-[#86868b] group-hover:text-[#1d1d1f] group-hover:bg-white/85 group-hover:backdrop-blur-sm group-hover:px-2.5 group-hover:py-1 group-hover:rounded-full group-hover:border group-hover:border-black/5 transition-all duration-300">
                       {displayModels}
                     </span>
                     <div className="w-8 h-8 rounded-full bg-white/90 group-hover:bg-capelton-green group-hover:text-white text-black flex items-center justify-center shadow-sm transition-all duration-300 group-hover:scale-105">
